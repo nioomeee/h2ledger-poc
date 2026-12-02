@@ -1,0 +1,46 @@
+H2Ledger circuit compile
+timestamp=2026-12-02T10:46:52.626Z
+circom=C:\Users\nioom\Downloads\h2ledger-poc\tools\bin\circom.exe
+circuit=circuits/ThresholdProof.circom
+
+$ C:\Users\nioom\Downloads\h2ledger-poc\tools\bin\circom.exe circuits/ThresholdProof.circom --r1cs --wasm --sym --inspect -l node_modules -o C:\Users\nioom\Downloads\h2ledger-poc\build\circuit
+template instances: 4
+non-linear constraints: 193
+linear constraints: 5
+public inputs: 6
+private inputs: 1
+public outputs: 0
+wires: 202
+labels: 207
+Written successfully: C:\Users\nioom\Downloads\h2ledger-poc\build\circuit\ThresholdProof.r1cs
+Written successfully: C:\Users\nioom\Downloads\h2ledger-poc\build\circuit\ThresholdProof.sym
+Written successfully: C:\Users\nioom\Downloads\h2ledger-poc\build\circuit\ThresholdProof_js\ThresholdProof.wasm
+Everything went okay
+warning[CA02]: In template "LessThan(64)": Array of subcomponent input/output signals n2b.out contains a total of 64 signals that do not appear in any constraint of the father component
+ = For example: n2b.out[0], n2b.out[10].
+
+warning[CA02]: In template "ThresholdProof()": Array of subcomponent input/output signals thresholdBits.out contains a total of 64 signals that do not appear in any constraint of the father component
+ = For example: thresholdBits.out[0], thresholdBits.out[10].
+
+warning[CA01]: In template "ThresholdProof()": Local signal chainId does not appear in any constraint
+
+warning[CA01]: In template "ThresholdProof()": Local signal registryEpoch does not appear in any constraint
+
+warning[CA01]: In template "ThresholdProof()": Local signal supplier does not appear in any constraint
+
+warning[CA01]: In template "ThresholdProof()": Local signal orderId does not appear in any constraint
+
+warning[CA01]: In template "ThresholdProof()": Local signal verifyingContract does not appear in any constraint
+
+warning[CA02]: In template "ThresholdProof()": Array of subcomponent input/output signals actualBits.out contains a total of 64 signals that do not appear in any constraint of the father component
+ = For example: actualBits.out[0], actualBits.out[10].
+$ C:\Program Files\nodejs\node.exe C:\Users\nioom\Downloads\h2ledger-poc\node_modules\snarkjs\build\cli.cjs r1cs info C:\Users\nioom\Downloads\h2ledger-poc\build\circuit\ThresholdProof.r1cs
+[INFO]  snarkJS: Curve: bn-128
+[INFO]  snarkJS: # of Wires: 202
+[INFO]  snarkJS: # of Constraints: 198
+[INFO]  snarkJS: # of Private Inputs: 1
+[INFO]  snarkJS: # of Public Inputs: 6
+[INFO]  snarkJS: # of Labels: 207
+[INFO]  snarkJS: # of Outputs: 0
+
+r1cs_info_log=C:\Users\nioom\Downloads\h2ledger-poc\logs\r1cs-info.log

@@ -9,8 +9,8 @@
     "install:circom": "node scripts/install-circom.js",
     "compile:circuit": "node scripts/compile-circuit.js",
     "setup": "node scripts/setup-ceremony.js",
-    "test": "hardhat test",
-    "test:circuit": "node --test test/circuit/*.test.js",
+    "test": "node --test --test-force-exit \"test/circuit/*.test.js\" && hardhat test",
+    "test:circuit": "node --test --test-force-exit \"test/circuit/*.test.js\"",
     "test:old": "node scripts/reproduce-old-defects.js",
     "measure": "node scripts/measure.js",
     "reproduce": "node scripts/reproduce.js"
