@@ -106,8 +106,8 @@ measured on the same circuit.
 | Operation | n | Min | Median | Mean | Max | Std. dev. |
 |---|---:|---:|---:|---:|---:|---:|
 | `createOrder` | 32 | 184,232 | 184,244 | 184,243.6 | 184,244 | 2.1 |
-| Valid `submitThresholdProof` | 32 | 297,801 | 297,825 | 298,359.8 | 314,925 | 2,975.2 |
-| Failed proof, well-formed but false | 1 | — | 264,929 | — | — | — |
+| Valid `submitThresholdProof` | 32 | 297,789 | 297,825 | 298,358.6 | 314,925 | 2,975.4 |
+| Failed proof, well-formed but false | 1 | — | 264,941 | — | — | — |
 | Failed proof, malformed G1 coordinate, 3,000,000 gas limit | 1 | — | 2,909,311 | — | — | — |
 | `cancelOrder` / forfeit | 1 | — | 86,018 | — | — | — |
 | `refundExpired` | 1 | — | 56,065 | — | — | — |
@@ -143,9 +143,9 @@ Measured in-process with `process.hrtime.bigint()`, after one warm-up proof, for
 
 | Phase | n | Min (ms) | Median (ms) | Mean (ms) | Max (ms) | Std. dev. (ms) |
 |---|---:|---:|---:|---:|---:|---:|
-| Witness generation (`snarkjs.wtns.calculate`) | 32 | 8.980 | 9.559 | 9.722 | 12.122 | 0.680 |
-| Groth16 proving (`snarkjs.groth16.prove`) | 32 | 28.484 | 33.235 | 33.166 | 41.092 | 2.863 |
-| Off-chain verification (`snarkjs.groth16.verify`) | 32 | 7.045 | 7.791 | 7.882 | 11.924 | 0.826 |
+| Witness generation (`snarkjs.wtns.calculate`) | 32 | 8.839 | 9.565 | 9.746 | 11.881 | 0.744 |
+| Groth16 proving (`snarkjs.groth16.prove`) | 32 | 28.986 | 32.067 | 33.266 | 41.501 | 2.816 |
+| Off-chain verification (`snarkjs.groth16.verify`) | 32 | 6.930 | 7.743 | 7.961 | 11.880 | 0.925 |
 
 These are single-process Node.js timings on the host above. They are not
 multi-threaded, GPU-accelerated, browser, mobile, or server benchmarks. A
@@ -169,9 +169,9 @@ example uses 30 gwei and ETH/USD 3000:
 | Verifier call (harness) | 252,485 | $22.723650 |
 | `createOrder`, median | 184,244 | $16.581960 |
 | Valid submit, median | 297,825 | $26.804250 |
-| Valid submit, min | 297,801 | $26.802090 |
+| Valid submit, min | 297,789 | $26.801010 |
 | Valid submit, max | 314,925 | $28.343250 |
-| Failed proof, well-formed | 264,929 | $23.843610 |
+| Failed proof, well-formed | 264,941 | $23.844690 |
 | Failed proof, malformed | 2,909,311 | $261.837990 |
 | Cancel / forfeit | 86,018 | $7.741620 |
 | Refund expired | 56,065 | $5.045850 |
@@ -194,9 +194,9 @@ Token deltas exclude ETH gas.
 | Strategy | n | Mean gas per probe | Token flow per probe | Information learned |
 |---|---:|---:|---|---|
 | Cancel before expiry | 10 | 250,060 | buyer −1 deposit; treasury +1 deposit | none |
-| Patient expiry | 10 | 235,493.4 | none | none |
-| Fulfil, 1-unit payment | 10 | 481,997 | buyer −1 unit; supplier +1 unit | `actual >= threshold` |
-| Fulfil, 1-token payment | 10 | 482,045 | buyer −1 token; supplier +1 token | `actual >= threshold` |
+| Patient expiry | 10 | 235,497 | none | none |
+| Fulfil, 1-unit payment | 10 | 481,993.4 | buyer −1 unit; supplier +1 unit | `actual >= threshold` |
+| Fulfil, 1-token payment | 10 | 482,055.8 | buyer −1 token; supplier +1 token | `actual >= threshold` |
 
 The important result is the third row: the deposit returns to the buyer on a
 successful proof, so a buyer can set `paymentAmount = 1` and learn a comparison
@@ -216,8 +216,8 @@ for the v1 implementation.
 | 193 wires | Old R1CS has 71 wires | v1 has 202 wires |
 | 2,850,000 verifier deployment gas | Not traceable; old deployment not reproduced here | v1 verifier deployment is 445,821 gas |
 | 289,096 gas per verification | Not traceable; old deployment not reproduced here | v1 valid submit median is 297,825 gas; harness verifier call is 252,485 gas |
-| ~100 ms off-chain verification | Not traceable | v1 median off-chain verification is 7.791 ms on this host |
-| ~1–2 s proof generation | Not traceable | v1 median proving is 33.235 ms on this host |
+| ~100 ms off-chain verification | Not traceable | v1 median off-chain verification is 7.743 ms on this host |
+| ~1–2 s proof generation | Not traceable | v1 median proving is 32.067 ms on this host |
 | 256-byte proof | Consistent with Groth16/BN254 | 256 bytes canonical; 480 bytes submit calldata |
 | ~$0.87 per verification at 30 gwei | Arithmetic does not follow from the claimed gas; also depends on ETH/USD | At assumed 30 gwei and $3000, v1 median submit is about $26.80 |
 | "Perfect ZK" / "zero information leakage" | Not claimed | Only `actualAmount` is private; metadata is public |

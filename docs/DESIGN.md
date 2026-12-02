@@ -221,7 +221,7 @@ implementation follows Option A. The residual probing weakness is documented in
 - **Cross-chain / cross-contract reuse:** rejected by `chainId` and
   `verifyingContract`.
 - **Stale proofs:** rejected after `registryEpoch` changes.
-- **Reentrancy:** `ReentrancyGuard` on all state-changing entry points; state is
+- **Reentrancy:** `ReentrancyGuard` on every token-moving entry point; state is
   updated before token transfers. The verifier call is `view` (staticcall).
 - **Unsafe ERC-20:** `SafeERC20`; incoming and outgoing fee-on-transfer are
   rejected by exact balance-delta checks. Rebasing tokens and tokens with

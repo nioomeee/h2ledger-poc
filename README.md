@@ -144,13 +144,13 @@ numbers. The host was a 13th Gen Intel Core i7-13650HX with 20 logical cores,
 | Verifier call gas (measurement harness) | 252,485 | `logs/measurements.json` |
 | `createOrder` gas, median (n=32) | 184,244 | `logs/measurements.json` |
 | Valid `submitThresholdProof` gas, median (n=32) | 297,825 | `logs/measurements.json` |
-| Failed-proof revert gas (well-formed) | 264,929 | `logs/measurements.json` |
+| Failed-proof revert gas (well-formed) | 264,941 | `logs/measurements.json` |
 | Malformed-proof revert gas (3,000,000 gas limit) | 2,909,311 | `logs/measurements.json` |
 | `cancelOrder` / forfeit gas | 86,018 | `logs/measurements.json` |
 | `refundExpired` gas | 56,065 | `logs/measurements.json` |
-| Witness generation, median (n=32) | 9.559 ms | `logs/measurements.json` |
-| Groth16 proving, median (n=32) | 33.235 ms | `logs/measurements.json` |
-| Off-chain verification, median (n=32) | 7.791 ms | `logs/measurements.json` |
+| Witness generation, median (n=32) | 9.565 ms | `logs/measurements.json` |
+| Groth16 proving, median (n=32) | 32.067 ms | `logs/measurements.json` |
+| Off-chain verification, median (n=32) | 7.743 ms | `logs/measurements.json` |
 | Proof size, canonical | 256 bytes | Groth16/BN254 |
 | Submit calldata (proof + order id + 6 signals) | 480 bytes | `logs/measurements.json` |
 

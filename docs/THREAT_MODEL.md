@@ -88,8 +88,9 @@ contract does not validate that the supplier is the entity that owns the credits
 
 **Threat:** A fulfilled order is paid twice, or a token callback re-enters.
 
-**v1 mitigation:** `OrderStatus` terminal state, `nonReentrant` on all state-
-changing entry points, effects before interactions, `SafeERC20`. Test: second
+**v1 mitigation:** `OrderStatus` terminal state, `nonReentrant` on every
+token-moving entry point (`createOrder`, `submitThresholdProof`, `cancelOrder`,
+`refundExpired`), effects before interactions, `SafeERC20`. Test: second
 fulfilment reverts; reentrant `createOrder` is blocked by a malicious token.
 
 **Residual:** A token with a transfer hook can still revert or consume gas. The
@@ -150,9 +151,9 @@ recorded local gas costs and N=10:
 | Strategy | Mean gas per probe | Token flow per probe | Information |
 |---|---:|---|---|
 | Cancel before expiry | 250,060 | buyer −1 deposit; treasury +1 deposit | none |
-| Patient expiry | 235,493.4 | none | none |
-| Fulfil with 1-unit payment | 481,997 | buyer −1 unit; supplier +1 unit | `actual >= threshold` |
-| Fulfil with 1-token payment | 482,045 | buyer −1 token; supplier +1 token | `actual >= threshold` |
+| Patient expiry | 235,497 | none | none |
+| Fulfil with 1-unit payment | 481,993.4 | buyer −1 unit; supplier +1 unit | `actual >= threshold` |
+| Fulfil with 1-token payment | 482,055.8 | buyer −1 token; supplier +1 token | `actual >= threshold` |
 
 The gas figures include `createOrder` and the terminal action. They are local
 Hardhat numbers, not mainnet. The table shows that the deposit does not price the
@@ -210,10 +211,10 @@ Groth16 construction and the circuit's public/private partition.
 **Threat:** A supplier submits a malformed proof that consumes a large amount of
 gas before reverting.
 
-**Observation:** In an early measurement run, a proof with an off-curve G1
-coordinate and a 3,000,000 gas limit consumed 2,909,311 gas before reverting. A
-well-formed but false proof consumed 264,929 gas. The final measurement uses the
-well-formed case.
+**Observation:** In the recorded run, a proof with an off-curve G1 coordinate and
+a 3,000,000 gas limit consumed 2,909,311 gas before reverting. A well-formed but
+false proof consumed 264,941 gas. Both are recorded in `logs/measurements.json`;
+the malformed case is a single observation, not a distribution.
 
 **Residual:** The submitter pays the gas, so this is self-griefing unless the
 submitter is subsidised or a relayer pays. The contract does not cap the gas
