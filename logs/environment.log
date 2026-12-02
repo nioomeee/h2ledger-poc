@@ -1,5 +1,5 @@
 H2Ledger environment
-timestamp=2026-12-02T10:30:10.915Z
+timestamp=2026-12-02T11:22:36.431Z
 os=Windows_NT 10.0.26300 x64
 platform=win32
 cpu=13th Gen Intel(R) Core(TM) i7-13650HX
@@ -15,7 +15,7 @@ openzeppelin_contracts=5.4.0
 ethers=6.15.0
 git: git version 2.54.0.windows.1
 circom: circom compiler 2.2.3
-slither: NOT RUN / NOT FOUND
+slither: 0.11.3
 circomspect: NOT RUN / NOT FOUND
 picus: NOT RUN / NOT FOUND
 

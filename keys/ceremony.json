@@ -1,7 +1,7 @@
 {
   "ceremony": "DEVELOPMENT-ONLY; public fixed entropy; not production-grade",
   "warning": "The contribution entropy is public. This setup provides no security against a setup compromise.",
-  "timestamp": "2026-12-02T10:48:01.160Z",
+  "timestamp": "2026-12-02T11:22:44.239Z",
   "circom": "2.2.3",
   "snarkjs": "0.7.6",
   "curve": "bn128",

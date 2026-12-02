@@ -1,5 +1,5 @@
 H2Ledger circuit compile
-timestamp=2026-12-02T10:46:52.626Z
+timestamp=2026-12-02T11:22:42.705Z
 circom=C:\Users\nioom\Downloads\h2ledger-poc\tools\bin\circom.exe
 circuit=circuits/ThresholdProof.circom
 
@@ -19,21 +19,21 @@ Everything went okay
 warning[CA02]: In template "LessThan(64)": Array of subcomponent input/output signals n2b.out contains a total of 64 signals that do not appear in any constraint of the father component
  = For example: n2b.out[0], n2b.out[10].
 
-warning[CA02]: In template "ThresholdProof()": Array of subcomponent input/output signals thresholdBits.out contains a total of 64 signals that do not appear in any constraint of the father component
- = For example: thresholdBits.out[0], thresholdBits.out[10].
-
-warning[CA01]: In template "ThresholdProof()": Local signal chainId does not appear in any constraint
-
-warning[CA01]: In template "ThresholdProof()": Local signal registryEpoch does not appear in any constraint
-
-warning[CA01]: In template "ThresholdProof()": Local signal supplier does not appear in any constraint
-
 warning[CA01]: In template "ThresholdProof()": Local signal orderId does not appear in any constraint
 
 warning[CA01]: In template "ThresholdProof()": Local signal verifyingContract does not appear in any constraint
 
 warning[CA02]: In template "ThresholdProof()": Array of subcomponent input/output signals actualBits.out contains a total of 64 signals that do not appear in any constraint of the father component
  = For example: actualBits.out[0], actualBits.out[10].
+
+warning[CA01]: In template "ThresholdProof()": Local signal chainId does not appear in any constraint
+
+warning[CA01]: In template "ThresholdProof()": Local signal registryEpoch does not appear in any constraint
+
+warning[CA02]: In template "ThresholdProof()": Array of subcomponent input/output signals thresholdBits.out contains a total of 64 signals that do not appear in any constraint of the father component
+ = For example: thresholdBits.out[0], thresholdBits.out[10].
+
+warning[CA01]: In template "ThresholdProof()": Local signal supplier does not appear in any constraint
 $ C:\Program Files\nodejs\node.exe C:\Users\nioom\Downloads\h2ledger-poc\node_modules\snarkjs\build\cli.cjs r1cs info C:\Users\nioom\Downloads\h2ledger-poc\build\circuit\ThresholdProof.r1cs
 [INFO]  snarkJS: Curve: bn-128
 [INFO]  snarkJS: # of Wires: 202
