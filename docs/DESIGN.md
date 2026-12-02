@@ -1,6 +1,12 @@
-# H2Ledger v1 design note (proposal, awaiting author approval)
+# H2Ledger v1 design note (historical)
 
-Status: **proposal only**. The settlement contract has not been written yet.
+Status: **historical**. This note records the design proposal that preceded the
+implementation. The authors approved Option A (deposit rule), a single ERC-20 per
+deployment, and forfeited deposits to a governance treasury. The implemented
+specification is `docs/SPEC.md`; this file is retained for provenance. Statements
+below about "proposed" or "awaiting approval" describe the design stage, not the
+current code.
+
 Everything marked VERIFIED below was run in this workspace; the raw output is in
 `logs/`.
 
@@ -198,8 +204,9 @@ whose supplier never responds loses the deposit.
 **Option C:** split the deposit on cancellation between supplier and treasury.
 Not recommended for v1: it gives a supplier an incentive to induce cancellation.
 
-The authors must choose A, B, or C. The implementation and the cost-of-probing
-simulation depend on this choice.
+**Decision (recorded after this proposal): Option A was approved.** The
+implementation follows Option A. The residual probing weakness is documented in
+`docs/THREAT_MODEL.md` and measured in `logs/probing-simulation.log`.
 
 ## 7. Security properties and residual risks (proposal)
 
@@ -216,9 +223,9 @@ simulation depend on this choice.
 - **Stale proofs:** rejected after `registryEpoch` changes.
 - **Reentrancy:** `ReentrancyGuard` on all state-changing entry points; state is
   updated before token transfers. The verifier call is `view` (staticcall).
-- **Unsafe ERC-20:** `SafeERC20`; incoming fee-on-transfer is rejected by a
-  balance-delta check. Outgoing fee-on-transfer cannot be detected generically;
-  v1 documents that such tokens are unsupported.
+- **Unsafe ERC-20:** `SafeERC20`; incoming and outgoing fee-on-transfer are
+  rejected by exact balance-delta checks. Rebasing tokens and tokens with
+  external balance changes are unsupported and documented as such.
 - **Escrow conservation:** for a standard token with no external balance changes,
   `token.balanceOf(contract) == sum(paymentAmount + depositAmount)` over
   `Created` orders. Tested with randomized operation sequences; not a formal
@@ -251,19 +258,24 @@ simulation depend on this choice.
 5. Fiat cost: explicit formula with dated or parameterised gas price and ETH
    price; arithmetic done by script, not by hand.
 
-## 9. Decisions requested from the authors
+## 9. Decisions requested from the authors (historical)
 
-1. **Deposit rule:** A, B, or C in section 6.
-2. **Payment token:** confirm v1 is single-token per deployment. If multi-token
-   is required, the deposit unit and accounting need a different design.
-3. **Treasury:** confirm forfeited deposits go to a governance-controlled
-   treasury address, not to the supplier.
-4. **Registry epoch:** confirm a governance-set monotonic counter is acceptable
-   as the v1 placeholder. No CertifHy/I-REC/GO integration is claimed.
-5. **Licensing:** confirm the repository can contain GPL-3.0 verifier files while
-   the rest is MIT, and whether the settlement contract may import the generated
-   verifier or must call it through an interface as a separate deployment.
-6. **Proof system scope:** confirm no PQC, recursion, aggregation, or
-   multi-attribute proofs are claimed in v1.
+The implementation stage resolved the first four items as follows:
 
-Until these are answered, I will not write the settlement contract.
+1. **Deposit rule:** Option A (approved).
+2. **Payment token:** single ERC-20 per deployment (approved).
+3. **Treasury:** forfeited deposits go to a governance-controlled treasury
+   address, not the supplier (approved).
+4. **Registry epoch:** a governance-set monotonic counter is the v1 placeholder.
+   No CertifHy/I-REC/GO integration is claimed.
+
+Still open for the authors:
+
+5. **Licensing:** the repository contains a GPL-3.0 generated verifier and MIT
+   code. The combined-work question is flagged, not resolved. See
+   `contracts/LICENSE`.
+6. **Proof system scope:** no PQC, recursion, aggregation, or multi-attribute
+   proofs are claimed in v1. This remains the v1 scope.
+7. **Probing economics:** whether to add a minimum payment or separate probe fee
+   to price micro-payment and patient-expiry probing. See
+   `docs/THREAT_MODEL.md`.
