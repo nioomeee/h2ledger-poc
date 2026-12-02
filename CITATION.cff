@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this reference implementation, cite it using this metadata."
+title: "H2Ledger v1: threshold proof and ERC-20 settlement reference implementation"
+abstract: >-
+  A reproducible reference implementation of a Groth16 threshold proof
+  (actualAmount >= threshold, 64-bit range-checked) and a hardened single-token
+  ERC-20 settlement contract with escrow, lifecycle, replay binding, and a
+  development-only trusted setup. The repository includes tests, gas and timing
+  measurements, a cost-of-probing simulation, and an evidence table. It is a
+  research artifact, not a production deployment.
+authors:
+  - family-names: "Langaliya"
+    given-names: "Niomi"
+    email: "nioomeee@gmail.com"
+version: "1.0.0"
+date-released: "2026-12-02"
+license: "MIT"
+license-url: "https://opensource.org/licenses/MIT"
+repository-code: "https://github.com/nioomeee/h2ledger-poc"
+keywords:
+  - "zero-knowledge proofs"
+  - "Groth16"
+  - "Circom"
+  - "green hydrogen"
+  - "ERC-20 escrow"
+  - "threshold proof"

@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-12-02T11:29:34.650Z",
+  "source": "logs/measurements.json",
+  "assumptions": {
+    "gasPriceGwei": 30,
+    "ethUsd": 3000,
+    "formula": "gasUsed * gasPriceGwei * 1e-9 * ethUsd",
+    "note": "Gas price and ETH/USD are caller-supplied inputs, not observed prices."
+  },
+  "measurementsMeta": {
+    "timestamp": "2026-12-02T11:29:34.104Z",
+    "gitCommit": "1e487d4140110d878401291b37b8555b8d3ef870",
+    "gitDirty": false,
+    "node": "v24.15.0",
+    "platform": "win32 x64",
+    "os": "Windows_NT 10.0.26300",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCores": 20,
+    "ramBytes": 16873545728,
+    "chainId": "31337",
+    "hardfork": "cancun",
+    "solc": "0.8.28",
+    "optimizerRuns": 200,
+    "evmVersion": "cancun",
+    "proofCount": 32,
+    "warmupCount": 1,
+    "proofSystem": "Groth16",
+    "curve": "BN254",
+    "note": "Local Hardhat network. Not mainnet. Timing varies by host."
+  },
+  "rows": [
+    {
+      "label": "verifier deployment",
+      "gas": 445821,
+      "usd": 40.12389,
+      "note": "one-time"
+    },
+    {
+      "label": "settlement deployment",
+      "gas": 1502338,
+      "usd": 135.21042,
+      "note": "one-time"
+    },
+    {
+      "label": "verifier call (measurement harness)",
+      "gas": 252485,
+      "usd": 22.72365,
+      "note": "excludes settlement logic"
+    },
+    {
+      "label": "createOrder (median)",
+      "gas": 184244,
+      "usd": 16.58196,
+      "note": "n=32"
+    },
+    {
+      "label": "submitThresholdProof valid (median)",
+      "gas": 297825,
+      "usd": 26.80425,
+      "note": "n=32"
+    },
+    {
+      "label": "submitThresholdProof valid (min)",
+      "gas": 297789,
+      "usd": 26.80101,
+      "note": ""
+    },
+    {
+      "label": "submitThresholdProof valid (max)",
+      "gas": 314925,
+      "usd": 28.34325,
+      "note": ""
+    },
+    {
+      "label": "failed proof revert (well-formed)",
+      "gas": 264941,
+      "usd": 23.84469,
+      "note": "VM Exception while processing transaction: reverted with reason string 'invalid proof'"
+    },
+    {
+      "label": "failed proof revert (malformed)",
+      "gas": 2909311,
+      "usd": 261.83799,
+      "note": "VM Exception while processing transaction: reverted with reason string 'invalid proof'"
+    },
+    {
+      "label": "cancelOrder / forfeit deposit",
+      "gas": 86018,
+      "usd": 7.74162,
+      "note": ""
+    },
+    {
+      "label": "refundExpired",
+      "gas": 56065,
+      "usd": 5.04585,
+      "note": ""
+    },
+    {
+      "label": "100 successful proofs (marginal)",
+      "gas": 29782500,
+      "usd": 2680.425,
+      "note": "excludes deployment and order creation"
+    }
+  ]
+}

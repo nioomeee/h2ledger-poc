@@ -1,0 +1,276 @@
+H2Ledger DEVELOPMENT-ONLY setup
+timestamp=2026-12-02T10:47:39.891Z
+warning=public fixed entropy; this is not a secure ceremony
+
+$ snarkjs powersoftau new bn128 12 C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_0000.ptau
+[INFO]  snarkJS: First Contribution Hash:
+		9e63a5f6 2b96538d aaed2372 481920d1
+		a40b9195 9ea38ef9 f5f6a303 3b886516
+		0710d067 c09d0961 5f928ea5 17bcdf49
+		ad75abd2 c8340b40 0e3b18e9 68b4ffef
+$ snarkjs powersoftau contribute C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_0000.ptau C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_0001.ptau --name=dev-ptau-1 -e=h2ledger dev ptau contribution 1
+[INFO]  snarkJS: Contribution Response Hash imported: 
+		47a8ac27 6c25dfc7 336d46d1 67e097e8
+		fc41b47e b309072b d9f5b59e f04f09a4
+		55442353 a0f13e21 1fb41280 ad7a7323
+		d7e3c429 519977eb 649cdc43 42b4a1da
+[INFO]  snarkJS: Next Challenge Hash: 
+		916c32ef 3b81c18e b15bb58f 3e314e31
+		93f4ce66 db517f04 d02f154e 51777671
+		0b5ff6fe 9bf55cdc eeba8378 b3c74d7b
+		c829a040 2a7e18c8 aa6a8130 3d186913
+$ snarkjs powersoftau contribute C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_0001.ptau C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_0002.ptau --name=dev-ptau-2 -e=h2ledger dev ptau contribution 2
+[INFO]  snarkJS: Contribution Response Hash imported: 
+		bd3a0fc6 92d1a254 6c9e0da5 ffd0fc78
+		85c99f29 47c59867 7eb7fb36 2d81115b
+		bd935aa8 81f7533a 7fb882cf 2a4acc3e
+		7ea488f7 ee0e9dfa f51bf977 4cd1e066
+[INFO]  snarkJS: Next Challenge Hash: 
+		c607154e 5dcd4c0f 9b4b4019 fa723fa1
+		c87ba6be 34eac829 7235bcab 627b2f38
+		412cf4b3 73646684 e62db76c 97b36576
+		3efe282b d218edaf 17a1e432 3c076386
+$ snarkjs powersoftau contribute C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_0002.ptau C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_0003.ptau --name=dev-ptau-3 -e=h2ledger dev ptau contribution 3
+[INFO]  snarkJS: Contribution Response Hash imported: 
+		6ede9eb7 0d763696 731f9917 fa2b63bd
+		868c1834 a6a287bd b7b97c77 1ac157c9
+		984162ee 8ec9fedf 18f476a1 486134b1
+		527627b0 e46996cb 7d0e1488 f55ea694
+[INFO]  snarkJS: Next Challenge Hash: 
+		a0cf36ae 3cd853d2 0e7a44e7 766fd5bf
+		6b749c02 10e2009a 41aa7866 91f4767d
+		4fab5865 c2cd307a 9e09b668 c6ea2567
+		0be8a539 41c2a74b e6fc9c8d d57eba57
+$ snarkjs powersoftau prepare phase2 C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_0003.ptau C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_final.ptau
+$ snarkjs powersoftau verify C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_final.ptau
+[INFO]  snarkJS: Powers Of tau file OK!
+[INFO]  snarkJS: Next challenge hash: 
+		a0cf36ae 3cd853d2 0e7a44e7 766fd5bf
+		6b749c02 10e2009a 41aa7866 91f4767d
+		4fab5865 c2cd307a 9e09b668 c6ea2567
+		0be8a539 41c2a74b e6fc9c8d d57eba57
+[INFO]  snarkJS: -----------------------------------------------------
+[INFO]  snarkJS: Contribution #3: dev-ptau-3
+[INFO]  snarkJS: Next Challenge: 
+		a0cf36ae 3cd853d2 0e7a44e7 766fd5bf
+		6b749c02 10e2009a 41aa7866 91f4767d
+		4fab5865 c2cd307a 9e09b668 c6ea2567
+		0be8a539 41c2a74b e6fc9c8d d57eba57
+[INFO]  snarkJS: Response Hash:
+		6ede9eb7 0d763696 731f9917 fa2b63bd
+		868c1834 a6a287bd b7b97c77 1ac157c9
+		984162ee 8ec9fedf 18f476a1 486134b1
+		527627b0 e46996cb 7d0e1488 f55ea694
+[INFO]  snarkJS: Response Hash:
+		c607154e 5dcd4c0f 9b4b4019 fa723fa1
+		c87ba6be 34eac829 7235bcab 627b2f38
+		412cf4b3 73646684 e62db76c 97b36576
+		3efe282b d218edaf 17a1e432 3c076386
+[INFO]  snarkJS: Powers Of tau file OK!
+[INFO]  snarkJS: -----------------------------------------------------
+[INFO]  snarkJS: Contribution #2: dev-ptau-2
+[INFO]  snarkJS: Next Challenge: 
+		c607154e 5dcd4c0f 9b4b4019 fa723fa1
+		c87ba6be 34eac829 7235bcab 627b2f38
+		412cf4b3 73646684 e62db76c 97b36576
+		3efe282b d218edaf 17a1e432 3c076386
+[INFO]  snarkJS: Response Hash:
+		bd3a0fc6 92d1a254 6c9e0da5 ffd0fc78
+		85c99f29 47c59867 7eb7fb36 2d81115b
+		bd935aa8 81f7533a 7fb882cf 2a4acc3e
+		7ea488f7 ee0e9dfa f51bf977 4cd1e066
+[INFO]  snarkJS: Response Hash:
+		916c32ef 3b81c18e b15bb58f 3e314e31
+		93f4ce66 db517f04 d02f154e 51777671
+		0b5ff6fe 9bf55cdc eeba8378 b3c74d7b
+		c829a040 2a7e18c8 aa6a8130 3d186913
+[INFO]  snarkJS: Powers Of tau file OK!
+[INFO]  snarkJS: -----------------------------------------------------
+[INFO]  snarkJS: Contribution #1: dev-ptau-1
+[INFO]  snarkJS: Next Challenge: 
+		916c32ef 3b81c18e b15bb58f 3e314e31
+		93f4ce66 db517f04 d02f154e 51777671
+		0b5ff6fe 9bf55cdc eeba8378 b3c74d7b
+		c829a040 2a7e18c8 aa6a8130 3d186913
+[INFO]  snarkJS: Response Hash:
+		47a8ac27 6c25dfc7 336d46d1 67e097e8
+		fc41b47e b309072b d9f5b59e f04f09a4
+		55442353 a0f13e21 1fb41280 ad7a7323
+		d7e3c429 519977eb 649cdc43 42b4a1da
+[INFO]  snarkJS: Response Hash:
+		9e63a5f6 2b96538d aaed2372 481920d1
+		a40b9195 9ea38ef9 f5f6a303 3b886516
+		0710d067 c09d0961 5f928ea5 17bcdf49
+		ad75abd2 c8340b40 0e3b18e9 68b4ffef
+[INFO]  snarkJS: -----------------------------------------------------
+[INFO]  snarkJS: Powers of Tau Ok!
+$ snarkjs groth16 setup C:\Users\nioom\Downloads\h2ledger-poc\build\circuit\ThresholdProof.r1cs C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_final.ptau C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0000.zkey
+[INFO]  snarkJS: Reading r1cs
+[INFO]  snarkJS: Reading tauG1
+[INFO]  snarkJS: Reading tauG2
+[INFO]  snarkJS: Reading alphatauG1
+[INFO]  snarkJS: Reading betatauG1
+[INFO]  snarkJS: Circuit hash: 
+		5eeab230 0360268e c63948cd 924f4001
+		a6720abd fef54aad e610403a fb65a73f
+		81293146 dea7ee5b f2714261 aef755b3
+		5901be03 1b0d52d4 1a5a949b c1bfef29
+$ snarkjs zkey contribute C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0000.zkey C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0001.zkey --name=dev-zkey-1 -e=h2ledger dev zkey contribution 1
+[INFO]  snarkJS: Circuit Hash: 
+		5eeab230 0360268e c63948cd 924f4001
+		a6720abd fef54aad e610403a fb65a73f
+		81293146 dea7ee5b f2714261 aef755b3
+		5901be03 1b0d52d4 1a5a949b c1bfef29
+[INFO]  snarkJS: Contribution Hash: 
+		dba2e9ce 759f87ab b9acc6c1 45c1c6e0
+		b0d5ccd3 c34a6321 f7396b0d 7d6a8fed
+		410b869b 61154e79 ab3e8347 01a25b2d
+		65cbe955 4751a078 3b38796b 74731d3a
+$ snarkjs zkey contribute C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0001.zkey C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0002.zkey --name=dev-zkey-2 -e=h2ledger dev zkey contribution 2
+[INFO]  snarkJS: Circuit Hash: 
+		5eeab230 0360268e c63948cd 924f4001
+		a6720abd fef54aad e610403a fb65a73f
+		81293146 dea7ee5b f2714261 aef755b3
+		5901be03 1b0d52d4 1a5a949b c1bfef29
+[INFO]  snarkJS: Contribution Hash: 
+		5f4a4f87 8f06f2bb 2c365dcc 01e31be0
+		0b481be2 1bb4e930 a2a9c86d acf7bafa
+		a86f89cc 3f3d249c daf8d21e 13217a8d
+		959a7521 dab1e746 f22fcb73 5108b988
+$ snarkjs zkey contribute C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0002.zkey C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey --name=dev-zkey-3 -e=h2ledger dev zkey contribution 3
+[INFO]  snarkJS: Circuit Hash: 
+		5eeab230 0360268e c63948cd 924f4001
+		a6720abd fef54aad e610403a fb65a73f
+		81293146 dea7ee5b f2714261 aef755b3
+		5901be03 1b0d52d4 1a5a949b c1bfef29
+[INFO]  snarkJS: Contribution Hash: 
+		85676b8e 1a71912d 9bf468a3 f40a86b7
+		e3c08748 282c6bdf 77518a94 96e1ad97
+		370f48d1 30891e3a 58016fce 1a7149af
+		6ecf8e18 d614841e 3e7d2cd5 7c635266
+$ snarkjs zkey verify C:\Users\nioom\Downloads\h2ledger-poc\build\circuit\ThresholdProof.r1cs C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_final.ptau C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey
+[INFO]  snarkJS: Reading r1cs
+[INFO]  snarkJS: Reading tauG1
+[INFO]  snarkJS: Reading tauG2
+[INFO]  snarkJS: Reading alphatauG1
+[INFO]  snarkJS: Reading betatauG1
+[INFO]  snarkJS: Circuit hash: 
+		5eeab230 0360268e c63948cd 924f4001
+		a6720abd fef54aad e610403a fb65a73f
+		81293146 dea7ee5b f2714261 aef755b3
+		5901be03 1b0d52d4 1a5a949b c1bfef29
+[INFO]  snarkJS: Circuit Hash: 
+		5eeab230 0360268e c63948cd 924f4001
+		a6720abd fef54aad e610403a fb65a73f
+		81293146 dea7ee5b f2714261 aef755b3
+		5901be03 1b0d52d4 1a5a949b c1bfef29
+[INFO]  snarkJS: -------------------------
+[INFO]  snarkJS: contribution #3 dev-zkey-3:
+		85676b8e 1a71912d 9bf468a3 f40a86b7
+		e3c08748 282c6bdf 77518a94 96e1ad97
+		370f48d1 30891e3a 58016fce 1a7149af
+		6ecf8e18 d614841e 3e7d2cd5 7c635266
+[INFO]  snarkJS: -------------------------
+[INFO]  snarkJS: contribution #2 dev-zkey-2:
+		5f4a4f87 8f06f2bb 2c365dcc 01e31be0
+		0b481be2 1bb4e930 a2a9c86d acf7bafa
+		a86f89cc 3f3d249c daf8d21e 13217a8d
+		959a7521 dab1e746 f22fcb73 5108b988
+[INFO]  snarkJS: -------------------------
+[INFO]  snarkJS: contribution #1 dev-zkey-1:
+		dba2e9ce 759f87ab b9acc6c1 45c1c6e0
+		b0d5ccd3 c34a6321 f7396b0d 7d6a8fed
+		410b869b 61154e79 ab3e8347 01a25b2d
+		65cbe955 4751a078 3b38796b 74731d3a
+[INFO]  snarkJS: -------------------------
+[INFO]  snarkJS: ZKey Ok!
+$ snarkjs zkey export verificationkey C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\keys\verification_key.json
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+$ snarkjs zkey export solidityverifier C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\contracts\Verifier.sol
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+
+ARTIFACT HASHES
+r1cs: sha256=4bf24a03f3205889a80a212f157b8faceaab7c824a1de0cab69a762cb4822c5a bytes=32220
+wasm: sha256=bc250c98a567115347146ed20c21cb03f03fe632578d86c76d5a8718dea1db5a bytes=38203
+ptau: sha256=1d9ed45c6a0520820520b345f20d8d5582c3510999cb2605f543d9a16c727ab2 bytes=4723076
+zkey: sha256=67615860300d84efbfda0033c3cb6d5fbe768f8fc3f533a7cd8aa2ac7a526c16 bytes=108888
+verificationKey: sha256=27c752e449cf65cffcb4d854c9cd0f33028b4a65f663e938f4e0919ff210a50d bytes=3844
+verifier: sha256=635888bd3d5578fc004a2934e2c48d9008ddaf756090495545c58d2ea063cefb bytes=9006
+ceremony_record=C:\Users\nioom\Downloads\h2ledger-poc\keys\ceremony.json
+log=C:\Users\nioom\Downloads\h2ledger-poc\logs\ceremony.log
+H2Ledger DEVELOPMENT-ONLY setup
+timestamp=2026-12-02T11:22:43.489Z
+warning=public fixed entropy; this is not a secure ceremony
+
+reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_final.ptau
+reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey
+$ snarkjs zkey export verificationkey C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\keys\verification_key.json
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+$ snarkjs zkey export solidityverifier C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\contracts\Verifier.sol
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+
+ARTIFACT HASHES
+r1cs: sha256=4bf24a03f3205889a80a212f157b8faceaab7c824a1de0cab69a762cb4822c5a bytes=32220
+wasm: sha256=bc250c98a567115347146ed20c21cb03f03fe632578d86c76d5a8718dea1db5a bytes=38203
+ptau: sha256=1d9ed45c6a0520820520b345f20d8d5582c3510999cb2605f543d9a16c727ab2 bytes=4723076
+zkey: sha256=67615860300d84efbfda0033c3cb6d5fbe768f8fc3f533a7cd8aa2ac7a526c16 bytes=108888
+verificationKey: sha256=27c752e449cf65cffcb4d854c9cd0f33028b4a65f663e938f4e0919ff210a50d bytes=3844
+verifier: sha256=635888bd3d5578fc004a2934e2c48d9008ddaf756090495545c58d2ea063cefb bytes=9006
+ceremony_record=C:\Users\nioom\Downloads\h2ledger-poc\keys\ceremony.json
+log=C:\Users\nioom\Downloads\h2ledger-poc\logs\ceremony.log
+H2Ledger DEVELOPMENT-ONLY setup
+timestamp=2026-12-02T11:28:26.858Z
+warning=public fixed entropy; this is not a secure ceremony
+
+reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_final.ptau
+reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey
+$ snarkjs zkey export verificationkey C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\keys\verification_key.json
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+$ snarkjs zkey export solidityverifier C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\contracts\Verifier.sol
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+
+ARTIFACT HASHES
+r1cs: sha256=4bf24a03f3205889a80a212f157b8faceaab7c824a1de0cab69a762cb4822c5a bytes=32220
+wasm: sha256=bc250c98a567115347146ed20c21cb03f03fe632578d86c76d5a8718dea1db5a bytes=38203
+ptau: sha256=1d9ed45c6a0520820520b345f20d8d5582c3510999cb2605f543d9a16c727ab2 bytes=4723076
+zkey: sha256=67615860300d84efbfda0033c3cb6d5fbe768f8fc3f533a7cd8aa2ac7a526c16 bytes=108888
+verificationKey: sha256=27c752e449cf65cffcb4d854c9cd0f33028b4a65f663e938f4e0919ff210a50d bytes=3844
+verifier: sha256=635888bd3d5578fc004a2934e2c48d9008ddaf756090495545c58d2ea063cefb bytes=9006
+ceremony_record=C:\Users\nioom\Downloads\h2ledger-poc\keys\ceremony.json
+log=C:\Users\nioom\Downloads\h2ledger-poc\logs\ceremony.log
+H2Ledger DEVELOPMENT-ONLY setup
+timestamp=2026-12-02T11:29:24.040Z
+warning=public fixed entropy; this is not a secure ceremony
+
+reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_final.ptau
+reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey
+$ snarkjs zkey export verificationkey C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\keys\verification_key.json
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+$ snarkjs zkey export solidityverifier C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\contracts\Verifier.sol
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+
+ARTIFACT HASHES
+r1cs: sha256=4bf24a03f3205889a80a212f157b8faceaab7c824a1de0cab69a762cb4822c5a bytes=32220
+wasm: sha256=bc250c98a567115347146ed20c21cb03f03fe632578d86c76d5a8718dea1db5a bytes=38203
+ptau: sha256=1d9ed45c6a0520820520b345f20d8d5582c3510999cb2605f543d9a16c727ab2 bytes=4723076
+zkey: sha256=67615860300d84efbfda0033c3cb6d5fbe768f8fc3f533a7cd8aa2ac7a526c16 bytes=108888
+verificationKey: sha256=27c752e449cf65cffcb4d854c9cd0f33028b4a65f663e938f4e0919ff210a50d bytes=3844
+verifier: sha256=635888bd3d5578fc004a2934e2c48d9008ddaf756090495545c58d2ea063cefb bytes=9006
+ceremony_record=C:\Users\nioom\Downloads\h2ledger-poc\keys\ceremony.json
+log=C:\Users\nioom\Downloads\h2ledger-poc\logs\ceremony.log
