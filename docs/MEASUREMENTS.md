@@ -126,7 +126,7 @@ Notes:
   external call and a return. It is not the same as the verifier's internal
   pairing cost in isolation.
 - `submitThresholdProof` includes the verifier call, six public-input checks,
-  one storage status write, two events, and two token transfers. It is therefore
+  one storage status write, one event, and two token transfers. It is therefore
   larger than the verifier-call number.
 
 ### Proof and calldata size
