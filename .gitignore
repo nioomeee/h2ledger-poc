@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
 yarn.lock
 
 # Circom compilation artifacts (very large, not needed in repo)
@@ -24,7 +23,13 @@ pot12_*.ptau
 # Build outputs
 dist/
 build/
+artifacts/
+cache/
+typechain-types/
 *.wasm
+
+# Local tool binaries (fetched by scripts/install-circom.js)
+tools/bin/
 
 # Environment
 .env
@@ -35,8 +40,9 @@ build/
 Thumbs.db
 .DS_Store
 
-# Logs
+# Logs (raw measurement logs are part of the deliverable)
 *.log
+!logs/*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
