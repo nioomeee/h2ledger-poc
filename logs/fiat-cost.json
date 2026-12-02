@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-02T11:22:54.101Z",
+  "timestamp": "2026-12-02T11:29:34.650Z",
   "source": "logs/measurements.json",
   "assumptions": {
     "gasPriceGwei": 30,
@@ -8,9 +8,9 @@
     "note": "Gas price and ETH/USD are caller-supplied inputs, not observed prices."
   },
   "measurementsMeta": {
-    "timestamp": "2026-12-02T11:22:53.555Z",
-    "gitCommit": "9d91822855c1ec0600b76d94973b88d763705a1e",
-    "gitDirty": true,
+    "timestamp": "2026-12-02T11:29:34.104Z",
+    "gitCommit": "1e487d4140110d878401291b37b8555b8d3ef870",
+    "gitDirty": false,
     "node": "v24.15.0",
     "platform": "win32 x64",
     "os": "Windows_NT 10.0.26300",
@@ -61,8 +61,8 @@
     },
     {
       "label": "submitThresholdProof valid (min)",
-      "gas": 297801,
-      "usd": 26.80209,
+      "gas": 297789,
+      "usd": 26.80101,
       "note": ""
     },
     {
@@ -73,8 +73,8 @@
     },
     {
       "label": "failed proof revert (well-formed)",
-      "gas": 264929,
-      "usd": 23.84361,
+      "gas": 264941,
+      "usd": 23.84469,
       "note": "VM Exception while processing transaction: reverted with reason string 'invalid proof'"
     },
     {

@@ -226,3 +226,51 @@ verificationKey: sha256=27c752e449cf65cffcb4d854c9cd0f33028b4a65f663e938f4e0919f
 verifier: sha256=635888bd3d5578fc004a2934e2c48d9008ddaf756090495545c58d2ea063cefb bytes=9006
 ceremony_record=C:\Users\nioom\Downloads\h2ledger-poc\keys\ceremony.json
 log=C:\Users\nioom\Downloads\h2ledger-poc\logs\ceremony.log
+H2Ledger DEVELOPMENT-ONLY setup
+timestamp=2026-12-02T11:28:26.858Z
+warning=public fixed entropy; this is not a secure ceremony
+
+reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_final.ptau
+reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey
+$ snarkjs zkey export verificationkey C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\keys\verification_key.json
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+$ snarkjs zkey export solidityverifier C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\contracts\Verifier.sol
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+
+ARTIFACT HASHES
+r1cs: sha256=4bf24a03f3205889a80a212f157b8faceaab7c824a1de0cab69a762cb4822c5a bytes=32220
+wasm: sha256=bc250c98a567115347146ed20c21cb03f03fe632578d86c76d5a8718dea1db5a bytes=38203
+ptau: sha256=1d9ed45c6a0520820520b345f20d8d5582c3510999cb2605f543d9a16c727ab2 bytes=4723076
+zkey: sha256=67615860300d84efbfda0033c3cb6d5fbe768f8fc3f533a7cd8aa2ac7a526c16 bytes=108888
+verificationKey: sha256=27c752e449cf65cffcb4d854c9cd0f33028b4a65f663e938f4e0919ff210a50d bytes=3844
+verifier: sha256=635888bd3d5578fc004a2934e2c48d9008ddaf756090495545c58d2ea063cefb bytes=9006
+ceremony_record=C:\Users\nioom\Downloads\h2ledger-poc\keys\ceremony.json
+log=C:\Users\nioom\Downloads\h2ledger-poc\logs\ceremony.log
+H2Ledger DEVELOPMENT-ONLY setup
+timestamp=2026-12-02T11:29:24.040Z
+warning=public fixed entropy; this is not a secure ceremony
+
+reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_final.ptau
+reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey
+$ snarkjs zkey export verificationkey C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\keys\verification_key.json
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+$ snarkjs zkey export solidityverifier C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\contracts\Verifier.sol
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+
+ARTIFACT HASHES
+r1cs: sha256=4bf24a03f3205889a80a212f157b8faceaab7c824a1de0cab69a762cb4822c5a bytes=32220
+wasm: sha256=bc250c98a567115347146ed20c21cb03f03fe632578d86c76d5a8718dea1db5a bytes=38203
+ptau: sha256=1d9ed45c6a0520820520b345f20d8d5582c3510999cb2605f543d9a16c727ab2 bytes=4723076
+zkey: sha256=67615860300d84efbfda0033c3cb6d5fbe768f8fc3f533a7cd8aa2ac7a526c16 bytes=108888
+verificationKey: sha256=27c752e449cf65cffcb4d854c9cd0f33028b4a65f663e938f4e0919ff210a50d bytes=3844
+verifier: sha256=635888bd3d5578fc004a2934e2c48d9008ddaf756090495545c58d2ea063cefb bytes=9006
+ceremony_record=C:\Users\nioom\Downloads\h2ledger-poc\keys\ceremony.json
+log=C:\Users\nioom\Downloads\h2ledger-poc\logs\ceremony.log
