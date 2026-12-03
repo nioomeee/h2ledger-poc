@@ -1,0 +1,51 @@
+F1 verification under WSL Ubuntu
+date=2026-12-03T20:34:25+00:00
+uname=Linux pyrus 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025 x86_64 GNU/Linux
+node=v20.20.2
+npm=11.15.0
+git=git version 2.53.0
+source_commit=3ae29a1f613dbced67c65fdffdbc8017747f02df
+--- clone ---
+Cloning into '/home/niomi/h2ledger-f1-wsl'...
+done.
+--- build/ present after clone? ---
+build/ absent (expected)
+keys/: ThresholdProof.r1cs ThresholdProof.wasm ThresholdProof.zkey ceremony.json verification_key.json 
+--- git status after clone (must be empty) ---
+--- npm ci ---
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 282 packages, and audited 283 packages in 32s
+
+69 packages are looking for funding
+  run `npm fund` for details
+
+23 vulnerabilities (10 low, 3 moderate, 10 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm notice
+npm notice New minor version of npm available! 11.15.0 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+npm ci exit=0
+--- npm test ---
+
+> h2ledger-poc@1.0.0 test
+> node --test --test-force-exit "test/circuit/*.test.js" && hardhat test
+
+Could not find '/home/niomi/h2ledger-f1-wsl/test/circuit/*.test.js'
+npm test exit=1
+--- git status after test (must be empty) ---
+--- commit of clone ---
+3ae29a1f613dbced67c65fdffdbc8017747f02df
+WSL VERIFICATION COMPLETE
