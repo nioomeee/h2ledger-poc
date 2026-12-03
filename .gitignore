@@ -43,6 +43,7 @@ Thumbs.db
 # Logs (raw measurement logs are part of the deliverable)
 *.log
 !logs/*.log
+!logs/fixes/*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

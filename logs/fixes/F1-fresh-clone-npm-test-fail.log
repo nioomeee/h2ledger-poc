@@ -1,0 +1,100 @@
+﻿
+> h2ledger-poc@1.0.0 test
+> node --test --test-force-exit "test/circuit/*.test.js" && hardhat test
+
+Γû╢ ThresholdProof circuit
+  Γ£û has the expected R1CS shape
+  Γ£û accepts actual > threshold
+  Γ£û accepts actual == threshold
+  Γ£û accepts zero >= zero
+  Γ£û accepts max64 >= max64
+  Γ£û rejects at witness generation: actual < threshold (old false statement)
+  Γ£û rejects at witness generation: actual = 2^64
+  Γ£û rejects at witness generation: threshold = 2^64
+  Γ£û rejects at witness generation: threshold = p-1
+  Γ£û rejects at witness generation: actual = p-1
+  Γ£û rejects every mutated public input
+  Γ£û rejects a tampered proof
+  Γ£û rejects a tampered witness binary
+Γ£û ThresholdProof circuit (1.2361ms)
+Γä╣ tests 13
+Γä╣ suites 1
+Γä╣ pass 0
+Γä╣ fail 0
+Γä╣ cancelled 13
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 135.6549
+
+Γ£û failing tests:
+
+test at test\circuit\threshold.test.js:48:3
+Γ£û has the expected R1CS shape
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:67:5
+Γ£û accepts actual > threshold
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:67:5
+Γ£û accepts actual == threshold
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:67:5
+Γ£û accepts zero >= zero
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:67:5
+Γ£û accepts max64 >= max64
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:82:5
+Γ£û rejects at witness generation: actual < threshold (old false statement)
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:82:5
+Γ£û rejects at witness generation: actual = 2^64
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:82:5
+Γ£û rejects at witness generation: threshold = 2^64
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:82:5
+Γ£û rejects at witness generation: threshold = p-1
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:82:5
+Γ£û rejects at witness generation: actual = p-1
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:87:3
+Γ£û rejects every mutated public input
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:111:3
+Γ£û rejects a tampered proof
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:119:3
+Γ£û rejects a tampered witness binary
+  'test did not finish before its parent and was cancelled'
+
+test at test\circuit\threshold.test.js:40:1
+Γ£û ThresholdProof circuit (1.2361ms)
+  AssertionError [ERR_ASSERTION]: missing C:\Users\nioom\AppData\Local\Temp\h2ledger-fresh\build\circuit\ThresholdProof_js\ThresholdProof.wasm; run npm run setup
+      at SuiteContext.<anonymous> (C:\Users\nioom\AppData\Local\Temp\h2ledger-fresh\test\circuit\threshold.test.js:43:14)
+      at TestHook.runInAsyncScope (node:async_hooks:227:14)
+      at TestHook.run (node:internal/test_runner/test:1201:25)
+      at TestHook.run (node:internal/test_runner/test:1528:18)
+      at TestHook.run (node:internal/util:602:20)
+      at Suite.runHook (node:internal/test_runner/test:1117:20)
+      at Suite.run (node:internal/test_runner/test:1613:18)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
