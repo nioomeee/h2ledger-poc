@@ -6,3 +6,8 @@
 *.circom text eol=lf
 *.md text eol=lf
 *.yml text eol=lf
+
+# Key material must never be subject to line-ending conversion.
+*.zkey binary
+*.r1cs binary
+*.wasm binary

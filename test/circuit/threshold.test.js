@@ -8,11 +8,11 @@ const { describe, it, before } = require('node:test');
 const snarkjs = require('snarkjs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const BUILD = path.join(ROOT, 'build', 'circuit');
-const WASM = path.join(BUILD, 'ThresholdProof_js', 'ThresholdProof.wasm');
-const R1CS = path.join(BUILD, 'ThresholdProof.r1cs');
-const ZKEY = path.join(ROOT, 'build', 'ceremony', 'ThresholdProof_0003.zkey');
-const VKEY = path.join(ROOT, 'keys', 'verification_key.json');
+const KEYS = path.join(ROOT, 'keys');
+const WASM = path.join(KEYS, 'ThresholdProof.wasm');
+const R1CS = path.join(KEYS, 'ThresholdProof.r1cs');
+const ZKEY = path.join(KEYS, 'ThresholdProof.zkey');
+const VKEY = path.join(KEYS, 'verification_key.json');
 const SNARKJS = path.join(ROOT, 'node_modules', 'snarkjs', 'build', 'cli.cjs');
 const TMP = path.join(ROOT, 'build', 'circuit-test');
 const P = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;

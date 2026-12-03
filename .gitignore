@@ -56,3 +56,12 @@ temp/
 # Rust build artifacts (if building locally)
 target/
 Cargo.lock
+
+# F1: the DEVELOPMENT-ONLY proving key is committed on purpose.
+# A fresh clone must be able to run `npm ci && npm test` without rebuilding the
+# ceremony, and the suite must exercise the committed contracts/Verifier.sol.
+# It has no security value - see docs/LIMITATIONS.md. Regenerate only with
+# `npm run setup -- --write-repo`.
+!keys/ThresholdProof.zkey
+!keys/ThresholdProof.r1cs
+!keys/ThresholdProof.wasm

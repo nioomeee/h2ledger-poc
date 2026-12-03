@@ -6,13 +6,14 @@ const snarkjs = require('snarkjs');
 const { ethers } = require('hardhat');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const WASM = path.join(ROOT, 'build', 'circuit', 'ThresholdProof_js', 'ThresholdProof.wasm');
-const ZKEY = path.join(ROOT, 'build', 'ceremony', 'ThresholdProof_0003.zkey');
+const KEYS = path.join(ROOT, 'keys');
+const WASM = path.join(KEYS, 'ThresholdProof.wasm');
+const ZKEY = path.join(KEYS, 'ThresholdProof.zkey');
 
 function assertArtifacts() {
   for (const file of [WASM, ZKEY]) {
     if (!fs.existsSync(file)) {
-      throw new Error(`missing ${file}; run: npm run setup`);
+      throw new Error(`missing ${file}; the development key is committed under keys/`);
     }
   }
 }

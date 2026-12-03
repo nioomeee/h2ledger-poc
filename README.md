@@ -100,13 +100,21 @@ Prerequisites: Node.js 24.x (recorded with 24.15.0), npm, and a C++ toolchain is
 
 ```bash
 npm ci
-npm run install:circom       # pinned Circom 2.2.3 binary; Windows hash pinned
-npm run compile:circuit      # writes build/circuit and logs/circuit-compile.log
-npm run setup                # DEVELOPMENT-ONLY ptau + zkey; writes keys/ceremony.json
-npm test                     # 13 circuit tests + 27 Hardhat tests
+npm test                     # 19 circuit tests + 43 Hardhat tests; uses committed key material
 npm run measure              # 32 distinct proofs, gas, timing; logs/measurements.*
 npm run fiat                 # illustrative fiat conversion; logs/fiat-cost.*
 npm run simulate:probing     # cost-of-probing simulation; logs/probing-simulation.*
+```
+
+The proving key, the r1cs and the wasm are committed under `keys/`, so a fresh
+clone runs the whole suite with no Circom download and no ceremony. To
+regenerate the DEVELOPMENT-ONLY key - which rewrites `keys/*` and
+`contracts/Verifier.sol` and therefore invalidates every recorded gas figure:
+
+```bash
+npm run install:circom       # pinned Circom 2.2.3 binary; Windows hash pinned
+npm run compile:circuit      # writes build/circuit and logs/circuit-compile.log
+npm run setup                # DEVELOPMENT-ONLY ptau + zkey; rewrites keys/ and contracts/Verifier.sol
 ```
 
 `npm run setup` is intentionally reproducible rather than trustworthy: the
@@ -165,9 +173,12 @@ market data. See `logs/fiat-cost.log`.
 npm test
 ```
 
-Recorded result: **40 passing** (13 circuit tests via `node:test`, 27 Hardhat
+Recorded result: **62 passing** (19 circuit tests via `node:test`, 43 Hardhat
 tests). Raw output: `logs/tests.log`. The suite includes:
 
+- committed-key self-checks: artifact presence, `keys/ceremony.json` hashes,
+  circuit-source hash, `Verifier.sol` vs `verification_key.json`, and a proof
+  generated and verified from committed material only;
 - circuit acceptance/rejection cases, including `actual < threshold`,
   `actual = 2^64`, `threshold = 2^64`, `threshold = p-1`, `actual = p-1`;
 - mutation of each of the six public inputs;
