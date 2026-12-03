@@ -135,9 +135,9 @@ terminal state.
 | Transition | Caller | Preconditions | Token movements |
 |---|---|---|---|
 | `createOrder` | buyer | valid addresses, `paymentAmount > 0`, `threshold < 2^64`, `expiry > now` | buyer -> contract: `paymentAmount + probeDeposit` |
-| `submitThresholdProof` | supplier only | `Created`, `now <= expiry`, all six public signals match, verifier returns true | contract -> supplier: `paymentAmount`; contract -> buyer: `probeDeposit` |
-| `cancelOrder` | buyer only | `Created`, `now <= expiry` | contract -> buyer: `paymentAmount`; contract -> treasury: `probeDeposit` |
-| `refundExpired` | anyone | `Created`, `now > expiry` | contract -> buyer: `paymentAmount + probeDeposit` |
+| `submitThresholdProof` | supplier only | `Created`, `now < expiry`, all six public signals match, verifier returns true | contract -> supplier: `paymentAmount`; contract -> buyer: `probeDeposit` |
+| `cancelOrder` | buyer only | `Created`, `now < expiry` | contract -> buyer: `paymentAmount`; contract -> treasury: `probeDeposit` |
+| `refundExpired` | anyone | `Created`, `now >= expiry` | contract -> buyer: `paymentAmount + probeDeposit` |
 
 `submitThresholdProof` is one-shot: the first successful call sets `Fulfilled`.
 A replayed proof for the same order reverts. A proof for order `O1` cannot be used

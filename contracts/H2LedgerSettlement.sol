@@ -148,7 +148,7 @@ contract H2LedgerSettlement is Ownable2Step, ReentrancyGuard {
         Order storage order = orders[orderId];
         require(order.status == OrderStatus.Created, "order not open");
         require(msg.sender == order.supplier, "not supplier");
-        require(block.timestamp <= order.expiry, "order expired");
+        require(block.timestamp < order.expiry, "order expired");
 
         require(pubSignals[0] == order.threshold, "threshold mismatch");
         require(pubSignals[1] == orderId, "orderId mismatch");
@@ -187,7 +187,7 @@ contract H2LedgerSettlement is Ownable2Step, ReentrancyGuard {
     function refundExpired(uint256 orderId) external nonReentrant {
         Order storage order = orders[orderId];
         require(order.status == OrderStatus.Created, "order not open");
-        require(block.timestamp > order.expiry, "not expired");
+        require(block.timestamp >= order.expiry, "not expired");
 
         order.status = OrderStatus.Expired;
         emit OrderExpired(orderId, order.buyer, order.paymentAmount, order.depositAmount);

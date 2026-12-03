@@ -140,9 +140,9 @@ so later `setProbeDeposit` calls do not change existing orders.
 ### 4.4 State machine
 
 ```
-Created -> Fulfilled   submitThresholdProof, supplier only, now <= expiry, valid proof
+Created -> Fulfilled   submitThresholdProof, supplier only, now < expiry, valid proof
 Created -> Cancelled   cancelOrder, buyer only, now < expiry
-Created -> Expired     refundExpired, anyone, now > expiry
+Created -> Expired     refundExpired, anyone, now >= expiry
 ```
 
 `Fulfilled`, `Cancelled`, and `Expired` are terminal. There is no transition out
@@ -151,12 +151,14 @@ of a terminal state.
 Boundary semantics:
 
 - `createOrder` requires `expiry > block.timestamp`.
-- `submitThresholdProof` requires `block.timestamp <= expiry`.
+- `submitThresholdProof` requires `block.timestamp < expiry`.
 - `cancelOrder` requires `block.timestamp < expiry`.
-- `refundExpired` requires `block.timestamp > expiry`.
+- `refundExpired` requires `block.timestamp >= expiry`.
 
-At exactly `expiry`, only proof submission is allowed. This avoids a gap where
-neither submission nor refund is possible.
+An order is live while `block.timestamp < expiry` and expired when
+`block.timestamp >= expiry`. At exactly `expiry` the order is expired: proof
+submission and cancellation are rejected and the refund is available. There is
+no timestamp at which no action is possible.
 
 ### 4.5 Functions
 
@@ -197,7 +199,7 @@ balance delta smaller than the requested amount and the call reverts with
 
 1. order status is `Created`;
 2. caller is `order.supplier`;
-3. `block.timestamp <= order.expiry`;
+3. `block.timestamp < order.expiry`;
 4. `pubSignals[0] == order.threshold`;
 5. `pubSignals[1] == orderId`;
 6. `pubSignals[2] == uint256(uint160(order.supplier))`;

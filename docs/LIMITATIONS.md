@@ -110,8 +110,9 @@ implemented. They need author approval because they change the commercial flow.
 ## 8. Liveness and expiry
 
 - Expiry uses `block.timestamp`. Miner or sequencer drift affects the exact
-  boundary. At exactly `expiry`, only proof submission is allowed; cancellation
-  requires `< expiry` and refund requires `> expiry`.
+  boundary. An order is live while `block.timestamp < expiry` and expired when
+  `block.timestamp >= expiry`: at exactly `expiry`, submission and cancellation
+  are rejected and the refund is available.
 - If the token blocks a transfer to the buyer or treasury, the terminal action
   reverts and the order stays `Created`.
 - If the chain censors the refund transaction, funds stay escrowed.
