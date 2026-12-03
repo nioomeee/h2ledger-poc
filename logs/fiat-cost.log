@@ -1,5 +1,5 @@
 H2Ledger fiat-cost illustration
-timestamp=2026-12-03T20:31:33.958Z
+timestamp=2026-12-03T21:06:38.010Z
 gas_price_gwei=30
 eth_usd=3000
 formula=gasUsed * gasPriceGwei * 1e-9 * ethUsd
@@ -9,14 +9,14 @@ verifier deployment: gas=445,773 usd=$40.119570 (one-time)
 settlement deployment: gas=1,536,308 usd=$138.267720 (one-time)
 verifier call (measurement harness): gas=252,497 usd=$22.724730 (excludes settlement logic)
 createOrder (median): gas=184,266 usd=$16.583940 (n=32)
-submitThresholdProof valid (median): gas=297,733 usd=$26.795970 (n=32)
+submitThresholdProof valid (median): gas=297,745 usd=$26.797050 (n=32)
 submitThresholdProof valid (min): gas=297,709 usd=$26.793810
 submitThresholdProof valid (max): gas=314,845 usd=$28.336050
-failed proof revert (well-formed): gas=264,801 usd=$23.832090 (VM Exception while processing transaction: reverted with reason string 'invalid proof')
-failed proof revert (malformed): gas=2,909,307 usd=$261.837630 (VM Exception while processing transaction: reverted with reason string 'invalid proof')
+failed proof revert (well-formed): gas=264,813 usd=$23.833170 (VM Exception while processing transaction: reverted with reason string 'invalid proof')
+failed proof revert (malformed): gas=2,909,308 usd=$261.837720 (VM Exception while processing transaction: reverted with reason string 'invalid proof')
 cancelOrder / forfeit deposit: gas=86,040 usd=$7.743600
 refundExpired: gas=56,068 usd=$5.046120
-100 successful proofs (marginal): gas=29,773,300 usd=$2679.597000 (excludes deployment and order creation)
+100 successful proofs (marginal): gas=29,774,500 usd=$2679.705000 (excludes deployment and order creation)
 
 json=C:\Users\nioom\h2ledger-poc\logs\fiat-cost.json
 log=C:\Users\nioom\h2ledger-poc\logs\fiat-cost.log

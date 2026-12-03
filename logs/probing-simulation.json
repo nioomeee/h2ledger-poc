@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-03T20:31:37.500Z",
+  "timestamp": "2026-12-03T21:06:41.307Z",
   "meta": {
     "nPerStrategy": 10,
     "probeDeposit": "1000000000000000000",
@@ -361,8 +361,8 @@
     {
       "strategy": "fulfil_micro_payment",
       "count": 10,
-      "gasUsedTotal": 4819222,
-      "gasUsedAverage": 481922.2,
+      "gasUsedTotal": 4819270,
+      "gasUsedAverage": 481927,
       "tokenDeltaTotals": {
         "buyer": "-10",
         "supplier": "10",
@@ -376,8 +376,8 @@
           "threshold": "3000",
           "paymentAmount": "1",
           "createGasUsed": 184194,
-          "actionGasUsed": 297745,
-          "gasUsed": 481939,
+          "actionGasUsed": 297733,
+          "gasUsed": 481927,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
           "tokenDelta": {
@@ -393,8 +393,8 @@
           "threshold": "3001",
           "paymentAmount": "1",
           "createGasUsed": 184194,
-          "actionGasUsed": 297745,
-          "gasUsed": 481939,
+          "actionGasUsed": 297733,
+          "gasUsed": 481927,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
           "tokenDelta": {
@@ -410,8 +410,8 @@
           "threshold": "3002",
           "paymentAmount": "1",
           "createGasUsed": 184194,
-          "actionGasUsed": 297697,
-          "gasUsed": 481891,
+          "actionGasUsed": 297733,
+          "gasUsed": 481927,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
           "tokenDelta": {
@@ -427,8 +427,8 @@
           "threshold": "3003",
           "paymentAmount": "1",
           "createGasUsed": 184194,
-          "actionGasUsed": 297733,
-          "gasUsed": 481927,
+          "actionGasUsed": 297721,
+          "gasUsed": 481915,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
           "tokenDelta": {
@@ -444,8 +444,8 @@
           "threshold": "3004",
           "paymentAmount": "1",
           "createGasUsed": 184194,
-          "actionGasUsed": 297745,
-          "gasUsed": 481939,
+          "actionGasUsed": 297721,
+          "gasUsed": 481915,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
           "tokenDelta": {
@@ -478,8 +478,8 @@
           "threshold": "3006",
           "paymentAmount": "1",
           "createGasUsed": 184194,
-          "actionGasUsed": 297733,
-          "gasUsed": 481927,
+          "actionGasUsed": 297721,
+          "gasUsed": 481915,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
           "tokenDelta": {
@@ -495,8 +495,8 @@
           "threshold": "3007",
           "paymentAmount": "1",
           "createGasUsed": 184194,
-          "actionGasUsed": 297685,
-          "gasUsed": 481879,
+          "actionGasUsed": 297745,
+          "gasUsed": 481939,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
           "tokenDelta": {
@@ -512,8 +512,8 @@
           "threshold": "3008",
           "paymentAmount": "1",
           "createGasUsed": 184194,
-          "actionGasUsed": 297733,
-          "gasUsed": 481927,
+          "actionGasUsed": 297745,
+          "gasUsed": 481939,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
           "tokenDelta": {
@@ -529,8 +529,8 @@
           "threshold": "3009",
           "paymentAmount": "1",
           "createGasUsed": 184194,
-          "actionGasUsed": 297721,
-          "gasUsed": 481915,
+          "actionGasUsed": 297733,
+          "gasUsed": 481927,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
           "tokenDelta": {
@@ -545,8 +545,8 @@
     {
       "strategy": "fulfil_normal_payment",
       "count": 10,
-      "gasUsedTotal": 4819882,
-      "gasUsedAverage": 481988.2,
+      "gasUsedTotal": 4819846,
+      "gasUsedAverage": 481984.6,
       "tokenDeltaTotals": {
         "buyer": "-10000000000000000000",
         "supplier": "10000000000000000000",
@@ -560,8 +560,8 @@
           "threshold": "4000",
           "paymentAmount": "1000000000000000000",
           "createGasUsed": 184254,
-          "actionGasUsed": 297745,
-          "gasUsed": 481999,
+          "actionGasUsed": 297733,
+          "gasUsed": 481987,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold and pays a normal payment",
           "tokenDelta": {
@@ -577,8 +577,8 @@
           "threshold": "4001",
           "paymentAmount": "1000000000000000000",
           "createGasUsed": 184254,
-          "actionGasUsed": 297721,
-          "gasUsed": 481975,
+          "actionGasUsed": 297709,
+          "gasUsed": 481963,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold and pays a normal payment",
           "tokenDelta": {
@@ -594,8 +594,8 @@
           "threshold": "4002",
           "paymentAmount": "1000000000000000000",
           "createGasUsed": 184254,
-          "actionGasUsed": 297709,
-          "gasUsed": 481963,
+          "actionGasUsed": 297733,
+          "gasUsed": 481987,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold and pays a normal payment",
           "tokenDelta": {
@@ -628,8 +628,8 @@
           "threshold": "4004",
           "paymentAmount": "1000000000000000000",
           "createGasUsed": 184254,
-          "actionGasUsed": 297733,
-          "gasUsed": 481987,
+          "actionGasUsed": 297745,
+          "gasUsed": 481999,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold and pays a normal payment",
           "tokenDelta": {
@@ -645,8 +645,8 @@
           "threshold": "4005",
           "paymentAmount": "1000000000000000000",
           "createGasUsed": 184254,
-          "actionGasUsed": 297745,
-          "gasUsed": 481999,
+          "actionGasUsed": 297733,
+          "gasUsed": 481987,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold and pays a normal payment",
           "tokenDelta": {
@@ -662,8 +662,8 @@
           "threshold": "4006",
           "paymentAmount": "1000000000000000000",
           "createGasUsed": 184254,
-          "actionGasUsed": 297721,
-          "gasUsed": 481975,
+          "actionGasUsed": 297709,
+          "gasUsed": 481963,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold and pays a normal payment",
           "tokenDelta": {
@@ -696,8 +696,8 @@
           "threshold": "4008",
           "paymentAmount": "1000000000000000000",
           "createGasUsed": 184254,
-          "actionGasUsed": 297745,
-          "gasUsed": 481999,
+          "actionGasUsed": 297733,
+          "gasUsed": 481987,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold and pays a normal payment",
           "tokenDelta": {
@@ -713,8 +713,8 @@
           "threshold": "4009",
           "paymentAmount": "1000000000000000000",
           "createGasUsed": 184254,
-          "actionGasUsed": 297745,
-          "gasUsed": 481999,
+          "actionGasUsed": 297733,
+          "gasUsed": 481987,
           "learnedProof": true,
           "note": "buyer learns actual >= threshold and pays a normal payment",
           "tokenDelta": {
