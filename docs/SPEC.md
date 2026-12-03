@@ -110,7 +110,7 @@ a new deployment.
 |---|---|---|---|
 | `treasury` | `address` | `setTreasury` | non-zero, not the contract |
 | `probeDeposit` | `uint256` | `setProbeDeposit` | non-zero; applies to future orders only |
-| `registryEpoch` | `uint256` | `setRegistryEpoch` | strictly increasing |
+| `registryEpoch` | `uint256` | `setRegistryEpoch` | strictly increasing and `< SNARK_SCALAR_FIELD` |
 | `nextOrderId` | `uint256` | internal | starts at 1, increments per order |
 
 Governance uses OpenZeppelin `Ownable2Step`. Ownership transfer is two-step.
@@ -118,6 +118,13 @@ There is no timelock, multisig requirement, or pause in v1. The owner can change
 the treasury, change the deposit for future orders, and advance the epoch. It
 cannot move funds out of an open order, change an existing order's supplier or
 amount, or bypass proof verification.
+
+`registryEpoch` is also bounded by `SNARK_SCALAR_FIELD` (the BN254 scalar field
+modulus `r`, the same constant as in `contracts/Verifier.sol`) in both the
+constructor and `setRegistryEpoch`. The generated verifier rejects public
+signals `>= r`, so an epoch `>= r` would make every subsequent
+`submitThresholdProof` revert while the epoch can only increase. The bound
+keeps governance from bricking fulfilment by misconfiguration.
 
 ### 4.3 Order storage
 
@@ -199,7 +206,7 @@ balance delta smaller than the requested amount and the call reverts with
 
 1. order status is `Created`;
 2. caller is `order.supplier`;
-3. `block.timestamp < order.expiry`;
+3. `block.timestamp <= order.expiry`;
 4. `pubSignals[0] == order.threshold`;
 5. `pubSignals[1] == orderId`;
 6. `pubSignals[2] == uint256(uint160(order.supplier))`;

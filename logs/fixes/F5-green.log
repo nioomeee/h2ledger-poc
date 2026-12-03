@@ -1,0 +1,18 @@
+﻿Compiled 1 Solidity file successfully (evm target: cancun).
+
+
+  F5: registry epoch bound (epoch < SNARK_SCALAR_FIELD)
+    constructor
+      Γ£ö accepts epoch = r - 1 (434ms)
+      Γ£ö rejects epoch = r
+      Γ£ö rejects epoch = r + 1
+    setRegistryEpoch
+      Γ£ö accepts epoch = r - 1
+      Γ£ö rejects epoch = r
+      Γ£ö rejects epoch = r + 1
+    submissions remain possible after a max valid epoch
+      Γ£ö a proof verifies at epoch r - 1 (276ms)
+
+
+  7 passing (824ms)
+

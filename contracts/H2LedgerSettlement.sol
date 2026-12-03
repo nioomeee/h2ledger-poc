@@ -23,6 +23,13 @@ contract H2LedgerSettlement is Ownable2Step, ReentrancyGuard {
     /// @notice Maximum threshold accepted by the contract and the circuit.
     uint256 public constant MAX_THRESHOLD = type(uint64).max; // 2^64 - 1
 
+    /// @notice BN254/BN128 scalar field modulus r (matches `r` in Verifier.sol).
+    /// @dev The generated verifier rejects public signals >= r, so a registry
+    ///      epoch >= r would make every subsequent proof submission revert while
+    ///      setRegistryEpoch only increases. Bound it at the source.
+    uint256 public constant SNARK_SCALAR_FIELD =
+        21888242871839275222246405745257275088548364400416034343698204186575808495617;
+
     enum OrderStatus {
         None,
         Created,
@@ -93,6 +100,7 @@ contract H2LedgerSettlement is Ownable2Step, ReentrancyGuard {
         require(address(verifier_) != address(0), "zero verifier");
         require(treasury_ != address(0) && treasury_ != address(this), "bad treasury");
         require(probeDeposit_ > 0, "zero deposit");
+        require(registryEpoch_ < SNARK_SCALAR_FIELD, "epoch out of field");
 
         paymentToken = paymentToken_;
         verifier = verifier_;
@@ -208,6 +216,7 @@ contract H2LedgerSettlement is Ownable2Step, ReentrancyGuard {
     /// @dev Proofs generated for an older epoch stop verifying after this call.
     function setRegistryEpoch(uint256 newEpoch) external onlyOwner {
         require(newEpoch > registryEpoch, "epoch must increase");
+        require(newEpoch < SNARK_SCALAR_FIELD, "epoch out of field");
         uint256 old = registryEpoch;
         registryEpoch = newEpoch;
         emit RegistryEpochUpdated(old, newEpoch);
