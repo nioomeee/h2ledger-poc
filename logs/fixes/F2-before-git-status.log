@@ -1,0 +1,19 @@
+﻿ M contracts/Verifier.sol
+ M keys/ceremony.json
+ M keys/verification_key.json
+ M logs/ceremony.log
+ M logs/circuit-compile.log
+ M logs/environment.log
+ M logs/fiat-cost.json
+ M logs/fiat-cost.log
+ M logs/measurements.json
+ M logs/measurements.log
+ M logs/old-defects.log
+ M logs/probing-simulation.json
+ M logs/probing-simulation.log
+ M logs/r1cs-info.log
+ M logs/reproduce.log
+?? git_tree.txt
+?? reproduce_output.txt
+?? test_r1.js
+?? verify-logs/

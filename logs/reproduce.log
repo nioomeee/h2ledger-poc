@@ -1,8 +1,8 @@
 H2Ledger reproduction
-timestamp=2026-12-02T11:29:16.860Z
+timestamp=2026-12-03T20:31:17.074Z
 node=v24.15.0
 platform=win32 x64
-cwd=C:\Users\nioom\Downloads\h2ledger-poc
+cwd=C:\Users\nioom\h2ledger-poc
 skipping npm ci (use --fresh to run it)
 
 === environment record ===
@@ -12,7 +12,7 @@ $ npm run env
 > node scripts/print-environment.js
 
 H2Ledger environment
-timestamp=2026-12-02T11:29:17.219Z
+timestamp=2026-12-03T20:31:17.413Z
 os=Windows_NT 10.0.26300 x64
 platform=win32
 cpu=13th Gen Intel(R) Core(TM) i7-13650HX
@@ -43,7 +43,7 @@ $ npm run install:circom
 > h2ledger-poc@1.0.0 install:circom
 > node scripts/install-circom.js
 
-circom already present: C:\Users\nioom\Downloads\h2ledger-poc\tools\bin\circom.exe
+circom already present: C:\Users\nioom\h2ledger-poc\tools\bin\circom.exe
 sha256=e43f132ee6f0aa79b705beceb59c2a7e6a54d7bdeab917ca34e9fc1951d185e1
 OK install pinned Circom
 
@@ -54,11 +54,11 @@ $ npm run test:old
 > node scripts/reproduce-old-defects.js
 
 H2Ledger OLD-CIRCUIT DEFECT REPRODUCTION
-timestamp=2026-12-02T11:29:18.905Z
+timestamp=2026-12-03T20:31:18.999Z
 node=v24.15.0
 platform=win32 x64
 
-$ C:\Users\nioom\Downloads\h2ledger-poc\tools\bin\circom.exe circuits/credit_proof.circom --r1cs --wasm --sym -l node_modules -o C:\Users\nioom\Downloads\h2ledger-poc\build\old
+$ C:\Users\nioom\h2ledger-poc\tools\bin\circom.exe circuits/credit_proof.circom --r1cs --wasm --sym -l node_modules -o C:\Users\nioom\h2ledger-poc\build\old
 [32mtemplate instances[0m: 4
 non-linear constraints: 65
 linear constraints: 4
@@ -67,15 +67,15 @@ private inputs: 1
 public outputs: 1
 wires: 71
 labels: 75
-[32mWritten successfully:[0m C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof.r1cs
-[32mWritten successfully:[0m C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof.sym
-[32mWritten successfully:[0m C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof_js\credit_proof.wasm
+[32mWritten successfully:[0m C:\Users\nioom\h2ledger-poc\build\old\credit_proof.r1cs
+[32mWritten successfully:[0m C:\Users\nioom\h2ledger-poc\build\old\credit_proof.sym
+[32mWritten successfully:[0m C:\Users\nioom\h2ledger-poc\build\old\credit_proof_js\credit_proof.wasm
 [32mEverything went okay[0m
-$ zkey export verificationkey C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof_0001.zkey C:\Users\nioom\Downloads\h2ledger-poc\build\old\verification_key.json
+$ zkey export verificationkey C:\Users\nioom\h2ledger-poc\build\old\credit_proof_0001.zkey C:\Users\nioom\h2ledger-poc\build\old\verification_key.json
 [32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
 [32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: groth16
 [32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
-$ r1cs info C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof.r1cs
+$ r1cs info C:\Users\nioom\h2ledger-poc\build\old\credit_proof.r1cs
 [32;22m[INFO]  [39;1msnarkJS[0m: Curve: bn-128
 [32;22m[INFO]  [39;1msnarkJS[0m: # of Wires: 71
 [32;22m[INFO]  [39;1msnarkJS[0m: # of Constraints: 69
@@ -85,35 +85,35 @@ $ r1cs info C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof.r1cs
 [32;22m[INFO]  [39;1msnarkJS[0m: # of Outputs: 1
 
 === CASE false_statement: actualAmount=5 threshold=10 ===
-$ wtns calculate C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof_js\credit_proof.wasm C:\Users\nioom\Downloads\h2ledger-poc\build\old\false_statement.input.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\false_statement.wtns
-$ groth16 prove C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof_0001.zkey C:\Users\nioom\Downloads\h2ledger-poc\build\old\false_statement.wtns C:\Users\nioom\Downloads\h2ledger-poc\build\old\false_statement.proof.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\false_statement.public.json
+$ wtns calculate C:\Users\nioom\h2ledger-poc\build\old\credit_proof_js\credit_proof.wasm C:\Users\nioom\h2ledger-poc\build\old\false_statement.input.json C:\Users\nioom\h2ledger-poc\build\old\false_statement.wtns
+$ groth16 prove C:\Users\nioom\h2ledger-poc\build\old\credit_proof_0001.zkey C:\Users\nioom\h2ledger-poc\build\old\false_statement.wtns C:\Users\nioom\h2ledger-poc\build\old\false_statement.proof.json C:\Users\nioom\h2ledger-poc\build\old\false_statement.public.json
 PUBLIC_SIGNALS ["0","10"]
-$ groth16 verify C:\Users\nioom\Downloads\h2ledger-poc\build\old\verification_key.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\false_statement.public.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\false_statement.proof.json
+$ groth16 verify C:\Users\nioom\h2ledger-poc\build\old\verification_key.json C:\Users\nioom\h2ledger-poc\build\old\false_statement.public.json C:\Users\nioom\h2ledger-poc\build\old\false_statement.proof.json
 [32;22m[INFO]  [39;1msnarkJS[0m: OK!
 VERIFIED=true
-$ wtns export json C:\Users\nioom\Downloads\h2ledger-poc\build\old\false_statement.wtns C:\Users\nioom\Downloads\h2ledger-poc\build\old\false_statement.witness.json
+$ wtns export json C:\Users\nioom\h2ledger-poc\build\old\false_statement.wtns C:\Users\nioom\h2ledger-poc\build\old\false_statement.witness.json
 WITNESS_LENGTH=71
 WITNESS_HEAD=["1","0","10","5"]
 
 === CASE threshold_p_minus_1: actualAmount=5 threshold=21888242871839275222246405745257275088548364400416034343698204186575808495616 ===
-$ wtns calculate C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof_js\credit_proof.wasm C:\Users\nioom\Downloads\h2ledger-poc\build\old\threshold_p_minus_1.input.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\threshold_p_minus_1.wtns
-$ groth16 prove C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof_0001.zkey C:\Users\nioom\Downloads\h2ledger-poc\build\old\threshold_p_minus_1.wtns C:\Users\nioom\Downloads\h2ledger-poc\build\old\threshold_p_minus_1.proof.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\threshold_p_minus_1.public.json
+$ wtns calculate C:\Users\nioom\h2ledger-poc\build\old\credit_proof_js\credit_proof.wasm C:\Users\nioom\h2ledger-poc\build\old\threshold_p_minus_1.input.json C:\Users\nioom\h2ledger-poc\build\old\threshold_p_minus_1.wtns
+$ groth16 prove C:\Users\nioom\h2ledger-poc\build\old\credit_proof_0001.zkey C:\Users\nioom\h2ledger-poc\build\old\threshold_p_minus_1.wtns C:\Users\nioom\h2ledger-poc\build\old\threshold_p_minus_1.proof.json C:\Users\nioom\h2ledger-poc\build\old\threshold_p_minus_1.public.json
 PUBLIC_SIGNALS ["1","21888242871839275222246405745257275088548364400416034343698204186575808495616"]
-$ groth16 verify C:\Users\nioom\Downloads\h2ledger-poc\build\old\verification_key.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\threshold_p_minus_1.public.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\threshold_p_minus_1.proof.json
+$ groth16 verify C:\Users\nioom\h2ledger-poc\build\old\verification_key.json C:\Users\nioom\h2ledger-poc\build\old\threshold_p_minus_1.public.json C:\Users\nioom\h2ledger-poc\build\old\threshold_p_minus_1.proof.json
 [32;22m[INFO]  [39;1msnarkJS[0m: OK!
 VERIFIED=true
-$ wtns export json C:\Users\nioom\Downloads\h2ledger-poc\build\old\threshold_p_minus_1.wtns C:\Users\nioom\Downloads\h2ledger-poc\build\old\threshold_p_minus_1.witness.json
+$ wtns export json C:\Users\nioom\h2ledger-poc\build\old\threshold_p_minus_1.wtns C:\Users\nioom\h2ledger-poc\build\old\threshold_p_minus_1.witness.json
 WITNESS_LENGTH=71
 WITNESS_HEAD=["1","1","21888242871839275222246405745257275088548364400416034343698204186575808495616","5"]
 
 === CASE actual_2_pow_64: actualAmount=18446744073709551616 threshold=10 ===
-$ wtns calculate C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof_js\credit_proof.wasm C:\Users\nioom\Downloads\h2ledger-poc\build\old\actual_2_pow_64.input.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\actual_2_pow_64.wtns
-$ groth16 prove C:\Users\nioom\Downloads\h2ledger-poc\build\old\credit_proof_0001.zkey C:\Users\nioom\Downloads\h2ledger-poc\build\old\actual_2_pow_64.wtns C:\Users\nioom\Downloads\h2ledger-poc\build\old\actual_2_pow_64.proof.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\actual_2_pow_64.public.json
+$ wtns calculate C:\Users\nioom\h2ledger-poc\build\old\credit_proof_js\credit_proof.wasm C:\Users\nioom\h2ledger-poc\build\old\actual_2_pow_64.input.json C:\Users\nioom\h2ledger-poc\build\old\actual_2_pow_64.wtns
+$ groth16 prove C:\Users\nioom\h2ledger-poc\build\old\credit_proof_0001.zkey C:\Users\nioom\h2ledger-poc\build\old\actual_2_pow_64.wtns C:\Users\nioom\h2ledger-poc\build\old\actual_2_pow_64.proof.json C:\Users\nioom\h2ledger-poc\build\old\actual_2_pow_64.public.json
 PUBLIC_SIGNALS ["1","10"]
-$ groth16 verify C:\Users\nioom\Downloads\h2ledger-poc\build\old\verification_key.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\actual_2_pow_64.public.json C:\Users\nioom\Downloads\h2ledger-poc\build\old\actual_2_pow_64.proof.json
+$ groth16 verify C:\Users\nioom\h2ledger-poc\build\old\verification_key.json C:\Users\nioom\h2ledger-poc\build\old\actual_2_pow_64.public.json C:\Users\nioom\h2ledger-poc\build\old\actual_2_pow_64.proof.json
 [32;22m[INFO]  [39;1msnarkJS[0m: OK!
 VERIFIED=true
-$ wtns export json C:\Users\nioom\Downloads\h2ledger-poc\build\old\actual_2_pow_64.wtns C:\Users\nioom\Downloads\h2ledger-poc\build\old\actual_2_pow_64.witness.json
+$ wtns export json C:\Users\nioom\h2ledger-poc\build\old\actual_2_pow_64.wtns C:\Users\nioom\h2ledger-poc\build\old\actual_2_pow_64.witness.json
 WITNESS_LENGTH=71
 WITNESS_HEAD=["1","1","10","18446744073709551616"]
 
@@ -154,7 +154,7 @@ SUMMARY
 DEFECT_1_UNCONSTRAINED_OUTPUT=REPRODUCED
 DEFECT_2_NO_RANGE_CHECK=REPRODUCED
 DEFECT_2B_ACTUAL_2_POW_64=REPRODUCED
-log=C:\Users\nioom\Downloads\h2ledger-poc\logs\old-defects.log
+log=C:\Users\nioom\h2ledger-poc\logs\old-defects.log
 OK old-defect regression
 
 === compile v1 circuit ===
@@ -164,11 +164,11 @@ $ npm run compile:circuit
 > node scripts/compile-circuit.js
 
 H2Ledger circuit compile
-timestamp=2026-12-02T11:29:23.264Z
-circom=C:\Users\nioom\Downloads\h2ledger-poc\tools\bin\circom.exe
+timestamp=2026-12-03T20:31:23.130Z
+circom=C:\Users\nioom\h2ledger-poc\tools\bin\circom.exe
 circuit=circuits/ThresholdProof.circom
 
-$ C:\Users\nioom\Downloads\h2ledger-poc\tools\bin\circom.exe circuits/ThresholdProof.circom --r1cs --wasm --sym --inspect -l node_modules -o C:\Users\nioom\Downloads\h2ledger-poc\build\circuit
+$ C:\Users\nioom\h2ledger-poc\tools\bin\circom.exe circuits/ThresholdProof.circom --r1cs --wasm --sym --inspect -l node_modules -o C:\Users\nioom\h2ledger-poc\build\circuit
 [32mtemplate instances[0m: 4
 non-linear constraints: 193
 linear constraints: 5
@@ -177,29 +177,29 @@ private inputs: 1
 public outputs: 0
 wires: 202
 labels: 207
-[32mWritten successfully:[0m C:\Users\nioom\Downloads\h2ledger-poc\build\circuit\ThresholdProof.r1cs
-[32mWritten successfully:[0m C:\Users\nioom\Downloads\h2ledger-poc\build\circuit\ThresholdProof.sym
-[32mWritten successfully:[0m C:\Users\nioom\Downloads\h2ledger-poc\build\circuit\ThresholdProof_js\ThresholdProof.wasm
+[32mWritten successfully:[0m C:\Users\nioom\h2ledger-poc\build\circuit\ThresholdProof.r1cs
+[32mWritten successfully:[0m C:\Users\nioom\h2ledger-poc\build\circuit\ThresholdProof.sym
+[32mWritten successfully:[0m C:\Users\nioom\h2ledger-poc\build\circuit\ThresholdProof_js\ThresholdProof.wasm
 [32mEverything went okay[0m
 [0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(64)": Array of subcomponent input/output signals n2b.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
  [0m[36m=[0m For example: n2b.out[0], n2b.out[10].
 
-[0m[1m[38;5;11mwarning[CA01][0m[1m: In template "ThresholdProof()": Local signal supplier does not appear in any constraint[0m
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ThresholdProof()": Array of subcomponent input/output signals actualBits.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[36m=[0m For example: actualBits.out[0], actualBits.out[10].
+
+[0m[1m[38;5;11mwarning[CA01][0m[1m: In template "ThresholdProof()": Local signal chainId does not appear in any constraint[0m
+
+[0m[1m[38;5;11mwarning[CA01][0m[1m: In template "ThresholdProof()": Local signal orderId does not appear in any constraint[0m
 
 [0m[1m[38;5;11mwarning[CA01][0m[1m: In template "ThresholdProof()": Local signal registryEpoch does not appear in any constraint[0m
 
 [0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ThresholdProof()": Array of subcomponent input/output signals thresholdBits.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
  [0m[36m=[0m For example: thresholdBits.out[0], thresholdBits.out[10].
 
+[0m[1m[38;5;11mwarning[CA01][0m[1m: In template "ThresholdProof()": Local signal supplier does not appear in any constraint[0m
+
 [0m[1m[38;5;11mwarning[CA01][0m[1m: In template "ThresholdProof()": Local signal verifyingContract does not appear in any constraint[0m
-
-[0m[1m[38;5;11mwarning[CA01][0m[1m: In template "ThresholdProof()": Local signal chainId does not appear in any constraint[0m
-
-[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ThresholdProof()": Array of subcomponent input/output signals actualBits.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
- [0m[36m=[0m For example: actualBits.out[0], actualBits.out[10].
-
-[0m[1m[38;5;11mwarning[CA01][0m[1m: In template "ThresholdProof()": Local signal orderId does not appear in any constraint[0m
-$ C:\Program Files\nodejs\node.exe C:\Users\nioom\Downloads\h2ledger-poc\node_modules\snarkjs\build\cli.cjs r1cs info C:\Users\nioom\Downloads\h2ledger-poc\build\circuit\ThresholdProof.r1cs
+$ C:\Program Files\nodejs\node.exe C:\Users\nioom\h2ledger-poc\node_modules\snarkjs\build\cli.cjs r1cs info C:\Users\nioom\h2ledger-poc\build\circuit\ThresholdProof.r1cs
 [32;22m[INFO]  [39;1msnarkJS[0m: Curve: bn-128
 [32;22m[INFO]  [39;1msnarkJS[0m: # of Wires: 202
 [32;22m[INFO]  [39;1msnarkJS[0m: # of Constraints: 198
@@ -208,40 +208,8 @@ $ C:\Program Files\nodejs\node.exe C:\Users\nioom\Downloads\h2ledger-poc\node_mo
 [32;22m[INFO]  [39;1msnarkJS[0m: # of Labels: 207
 [32;22m[INFO]  [39;1msnarkJS[0m: # of Outputs: 0
 
-r1cs_info_log=C:\Users\nioom\Downloads\h2ledger-poc\logs\r1cs-info.log
+r1cs_info_log=C:\Users\nioom\h2ledger-poc\logs\r1cs-info.log
 OK compile v1 circuit
-
-=== development-only Groth16 setup ===
-$ npm run setup
-
-> h2ledger-poc@1.0.0 setup
-> node scripts/setup-ceremony.js
-
-H2Ledger DEVELOPMENT-ONLY setup
-timestamp=2026-12-02T11:29:24.040Z
-warning=public fixed entropy; this is not a secure ceremony
-
-reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\pot12_final.ptau
-reusing C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey
-$ snarkjs zkey export verificationkey C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\keys\verification_key.json
-[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
-[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: groth16
-[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
-$ snarkjs zkey export solidityverifier C:\Users\nioom\Downloads\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\Downloads\h2ledger-poc\contracts\Verifier.sol
-[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
-[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: groth16
-[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
-
-ARTIFACT HASHES
-r1cs: sha256=4bf24a03f3205889a80a212f157b8faceaab7c824a1de0cab69a762cb4822c5a bytes=32220
-wasm: sha256=bc250c98a567115347146ed20c21cb03f03fe632578d86c76d5a8718dea1db5a bytes=38203
-ptau: sha256=1d9ed45c6a0520820520b345f20d8d5582c3510999cb2605f543d9a16c727ab2 bytes=4723076
-zkey: sha256=67615860300d84efbfda0033c3cb6d5fbe768f8fc3f533a7cd8aa2ac7a526c16 bytes=108888
-verificationKey: sha256=27c752e449cf65cffcb4d854c9cd0f33028b4a65f663e938f4e0919ff210a50d bytes=3844
-verifier: sha256=635888bd3d5578fc004a2934e2c48d9008ddaf756090495545c58d2ea063cefb bytes=9006
-ceremony_record=C:\Users\nioom\Downloads\h2ledger-poc\keys\ceremony.json
-log=C:\Users\nioom\Downloads\h2ledger-poc\logs\ceremony.log
-OK development-only Groth16 setup
 
 === test suite ===
 $ npm run test
@@ -249,52 +217,62 @@ $ npm run test
 > h2ledger-poc@1.0.0 test
 > node --test --test-force-exit "test/circuit/*.test.js" && hardhat test
 
+▶ committed development key material (F1)
+  ✔ commits every artifact the test suite reads (0.8344ms)
+  ✔ records matching hashes and committed paths in keys/ceremony.json (1.4601ms)
+  ✔ records the circuit source the key was generated from (0.3137ms)
+  ✔ matches a locally compiled r1cs when build/circuit exists (0.4141ms)
+  ✔ embeds the committed verification key in contracts/Verifier.sol (1.1678ms)
+(node:12424) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✔ proves and verifies using only committed key material (239.0701ms)
+✔ committed development key material (F1) (244.0702ms)
 ▶ ThresholdProof circuit
-  ✔ has the expected R1CS shape (341.3976ms)
-  ✔ accepts actual > threshold (239.3723ms)
-  ✔ accepts actual == threshold (54.0338ms)
-  ✔ accepts zero >= zero (46.6577ms)
-  ✔ accepts max64 >= max64 (46.8196ms)
+  ✔ has the expected R1CS shape (368.9244ms)
+  ✔ accepts actual > threshold (233.0287ms)
+  ✔ accepts actual == threshold (47.0598ms)
+  ✔ accepts zero >= zero (43.9491ms)
+  ✔ accepts max64 >= max64 (45.8265ms)
 ERROR:  4 Error in template ThresholdProof_3 line: 57
 
-  ✔ rejects at witness generation: actual < threshold (old false statement) (8.2332ms)
+  ✔ rejects at witness generation: actual < threshold (old false statement) (8.1338ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 46
 
-  ✔ rejects at witness generation: actual = 2^64 (12.4869ms)
+  ✔ rejects at witness generation: actual = 2^64 (12.6432ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 49
 
-  ✔ rejects at witness generation: threshold = 2^64 (12.1778ms)
+  ✔ rejects at witness generation: threshold = 2^64 (11.4922ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 49
 
-  ✔ rejects at witness generation: threshold = p-1 (12.5214ms)
+  ✔ rejects at witness generation: threshold = p-1 (11.3802ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 46
 
-  ✔ rejects at witness generation: actual = p-1 (12.1047ms)
-  ✔ rejects every mutated public input (106.4933ms)
-(node:3440) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+  ✔ rejects at witness generation: actual = p-1 (11.3368ms)
+  ✔ rejects every mutated public input (90.5567ms)
+(node:13300) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ✔ rejects a tampered proof (43.8959ms)
-  ✔ rejects a tampered witness binary (503.258ms)
-✔ ThresholdProof circuit (1441.329ms)
-ℹ tests 13
-ℹ suites 1
-ℹ pass 13
+  ✔ rejects a tampered proof (38.8084ms)
+  ✔ rejects a tampered witness binary (485.1812ms)
+✔ ThresholdProof circuit (1410.0408ms)
+ℹ tests 19
+ℹ suites 2
+ℹ pass 19
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1590.7611
+ℹ duration_ms 1553.8159
 
 
   H2LedgerSettlement governance and configuration
     ✔ restricts configuration to the owner
     ✔ updates the probe deposit for future orders only
     ✔ rejects a zero probe deposit
-    ✔ advances the registry epoch and invalidates proofs for the old epoch (316ms)
+    ✔ advances the registry epoch and invalidates proofs for the old epoch (304ms)
     ✔ requires the registry epoch to increase monotonically
     ✔ routes future forfeited deposits to the updated treasury
     ✔ validates constructor arguments
@@ -302,31 +280,57 @@ Error in template ThresholdProof_3 line: 46
   H2LedgerSettlement escrow conservation (randomized stateful test)
     ✔ keeps contract balance equal to the sum of open orders (238ms)
 
+  F5: registry epoch bound (epoch < SNARK_SCALAR_FIELD)
+    constructor
+      ✔ accepts epoch = r - 1
+      ✔ rejects epoch = r
+      ✔ rejects epoch = r + 1
+    setRegistryEpoch
+      ✔ accepts epoch = r - 1
+      ✔ rejects epoch = r
+      ✔ rejects epoch = r + 1
+    submissions remain possible after a max valid epoch
+      ✔ a proof verifies at epoch r - 1 (72ms)
+
+  F3: expiry boundary (live while now < expiry, expired when now >= expiry)
+    at expiry - 1 (live)
+      ✔ submit succeeds
+      ✔ cancel succeeds
+      ✔ refund reverts with "not expired"
+    at expiry (expired)
+      ✔ submit reverts with "order expired"
+      ✔ cancel reverts with "expired; use refundExpired"
+      ✔ refund succeeds
+    at expiry + 1 (expired)
+      ✔ submit reverts with "order expired"
+      ✔ cancel reverts with "expired; use refundExpired"
+      ✔ refund succeeds
+
   H2LedgerSettlement proof binding and token handling
-    ✔ rejects a proof generated for a different order id (60ms)
-    ✔ rejects mutation of each public signal (50ms)
-    ✔ rejects a valid proof whose public signals were replaced with another order (50ms)
+    ✔ rejects a proof generated for a different order id (51ms)
+    ✔ rejects mutation of each public signal (48ms)
+    ✔ rejects a valid proof whose public signals were replaced with another order (49ms)
     ✔ rejects a malformed proof (44ms)
-    ✔ direct verifier call proves the generated ABI and signal order (54ms)
+    ✔ direct verifier call proves the generated ABI and signal order (50ms)
     ✔ blocks a reentrant createOrder from a malicious token
     ✔ rejects a fee-on-transfer pull
-    ✔ rejects a fee-on-transfer push and leaves the order open (81ms)
+    ✔ rejects a fee-on-transfer push and leaves the order open (78ms)
     ✔ rejects a false-returning token
 
   H2LedgerSettlement core lifecycle
-    ✔ fulfils an order with a valid proof and returns the deposit to the buyer (58ms)
-    ✔ accepts actualAmount == threshold and the 64-bit boundary (100ms)
-    ✔ rejects a second fulfilment of the same order (52ms)
-    ✔ refunds payment + deposit after expiry and rejects proof submission after expiry (50ms)
+    ✔ fulfils an order with a valid proof and returns the deposit to the buyer (52ms)
+    ✔ accepts actualAmount == threshold and the 64-bit boundary (96ms)
+    ✔ rejects a second fulfilment of the same order (47ms)
+    ✔ refunds payment + deposit after expiry and rejects proof submission after expiry (49ms)
     ✔ cancels before expiry, refunds payment, and forfeits the deposit to treasury
     ✔ rejects cancellation after expiry and refund before expiry
     ✔ rejects cancellation by anyone other than the buyer
     ✔ validates order creation inputs
-    ✔ rejects a proof submitted by someone other than the order supplier (46ms)
-    ✔ fails with an insufficient gas limit and succeeds on retry (118ms)
+    ✔ rejects a proof submitted by someone other than the order supplier (51ms)
+    ✔ fails with an insufficient gas limit and succeeds on retry (115ms)
 
 
-  27 passing (2s)
+  43 passing (3s)
 
 OK test suite
 
@@ -337,9 +341,10 @@ $ npm run measure
 > hardhat run scripts/measure.js
 
 H2Ledger measurements
-timestamp=2026-12-02T11:29:30.994Z
-git_commit=1e487d4140110d878401291b37b8555b8d3ef870
+timestamp=2026-12-03T20:31:30.412Z
+git_commit=04478fc7639cbaa12a7dc0c4e6858d39c6d0b03f
 git_dirty=no
+git_dirty_policy=tracked files outside logs/; untracked files excluded
 node=v24.15.0
 platform=win32 x64
 os=Windows_NT 10.0.26300
@@ -356,69 +361,69 @@ warmup_count=1
 
 DEPLOYMENT
 token: gasUsed=512905 bytecodeBytes=1862 address=0x5FbDB2315678afecb367f032d93F642f64180aa3
-verifier: gasUsed=445821 bytecodeBytes=1816 address=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
-settlement: gasUsed=1502338 bytecodeBytes=6022 address=0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9
+verifier: gasUsed=445773 bytecodeBytes=1816 address=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+settlement: gasUsed=1536308 bytecodeBytes=6172 address=0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9
 
-WARMUP total_ms=938.48 (not included in statistics)
+WARMUP total_ms=941.31 (not included in statistics)
 
 MEASURED PROOFS (32 distinct orders and proofs)
-proof[0] orderId=1 threshold=1000 actual=1001 createGas=184232 submitGas=314925 witness_ms=11.876 prove_ms=34.84 verify_ms=8.547 tx=0xda562b9a336d428ed1d9fc956141f4651c9a23b5a9d235de7b0725aa9971584d
-proof[1] orderId=2 threshold=1137 actual=1139 createGas=184244 submitGas=297837 witness_ms=11.215 prove_ms=35.693 verify_ms=8.291 tx=0xaac859cdb0d10c6d55db4834347bd11b950ac107c6d916f425769fa1305ea35e
-proof[2] orderId=3 threshold=1274 actual=1277 createGas=184244 submitGas=297837 witness_ms=11.881 prove_ms=31.802 verify_ms=8.154 tx=0x806d6ca0f6dda2517717e48cf99ff758b593cb7637686461d3b69abe95b79690
-proof[3] orderId=4 threshold=1411 actual=1415 createGas=184244 submitGas=297801 witness_ms=11.241 prove_ms=30.651 verify_ms=7.801 tx=0x989c679632b19a8ce5e0c28f2fd3db91ab5ccce1234544b8bca9ff750d78c333
-proof[4] orderId=5 threshold=1548 actual=1553 createGas=184244 submitGas=297837 witness_ms=9.258 prove_ms=32.028 verify_ms=7.654 tx=0x800a745e434c7dd31d00070b558df235238e7256729fe86042f0b4019e4dccd7
-proof[5] orderId=6 threshold=1685 actual=1691 createGas=184244 submitGas=297837 witness_ms=9.776 prove_ms=32.107 verify_ms=7.873 tx=0xb13191754f4c0fb3d4466961d0c87b8eb224b1e4d841df52eee2fee8afdbf163
-proof[6] orderId=7 threshold=1822 actual=1829 createGas=184244 submitGas=297825 witness_ms=9.151 prove_ms=30.311 verify_ms=7.322 tx=0xd5b7e15484be26690ea6d71765c12ac3dcc9a11be9ed0ab8c342883faa31935e
-proof[7] orderId=8 threshold=1959 actual=1967 createGas=184244 submitGas=297813 witness_ms=9.565 prove_ms=32.63 verify_ms=7.646 tx=0xc47f82b268567917afe2e073585e600fd298412d64590545f916b931332512cd
-proof[8] orderId=9 threshold=2096 actual=2105 createGas=184244 submitGas=297837 witness_ms=9.345 prove_ms=31.204 verify_ms=7.526 tx=0xa99b6233622d3ee3e9cde2dfe56a248b0bcee25f00c2d6ac45bca100fa0d0769
-proof[9] orderId=10 threshold=2233 actual=2243 createGas=184244 submitGas=297825 witness_ms=9.128 prove_ms=32.01 verify_ms=7.532 tx=0x980bacef9b2f50a4dbdb5d6e7011c912ae16cf48d56ebee30b2de9f29361d7c2
-proof[10] orderId=11 threshold=2370 actual=2381 createGas=184244 submitGas=297825 witness_ms=9.945 prove_ms=31.59 verify_ms=7.48 tx=0x06f65682f58e7a5efe17b24d79ae7c882064d153ceaffeea52520fffd5002104
-proof[11] orderId=12 threshold=2507 actual=2519 createGas=184244 submitGas=297813 witness_ms=8.839 prove_ms=32.646 verify_ms=7.721 tx=0x5b9e7c6737bc13cf6073096c40cc9b3e86787522cb188ab9fef1e18fb092b500
-proof[12] orderId=13 threshold=2644 actual=2657 createGas=184244 submitGas=297837 witness_ms=9.704 prove_ms=37.12 verify_ms=8.056 tx=0xc2dc49d78518697c93206370783cf8baa1d51847fc828a0116718ba5a5eca280
-proof[13] orderId=14 threshold=2781 actual=2795 createGas=184244 submitGas=297825 witness_ms=9.632 prove_ms=37.016 verify_ms=10.044 tx=0x8c2440cd56891cfa39c2340297c003d16893a7ab1d94936b2f681f575c9646d6
-proof[14] orderId=15 threshold=2918 actual=2933 createGas=184244 submitGas=297837 witness_ms=9.642 prove_ms=38.779 verify_ms=8.131 tx=0xbf74906eea316b5182e2a6525f7140256b7926819e7fcd845f8c6195285f255c
-proof[15] orderId=16 threshold=3055 actual=3071 createGas=184244 submitGas=297825 witness_ms=9.564 prove_ms=31.963 verify_ms=8.356 tx=0xdbafdb9f7c95b97828e3a2c22df969d0bf68b10670ecb555dfa1eaf13d1f328f
-proof[16] orderId=17 threshold=3192 actual=3209 createGas=184244 submitGas=297813 witness_ms=9.662 prove_ms=31.272 verify_ms=7.765 tx=0xe8f736602497290b8ca9f1ed94ea301e88021cd4250c507a8d79007035eceaee
-proof[17] orderId=18 threshold=3329 actual=3330 createGas=184244 submitGas=297837 witness_ms=9.261 prove_ms=31.608 verify_ms=7.292 tx=0x64a3b433f9cc580dfec848aad7b4d6f940d19f8bcc340fdfc6f0a1326c0a23d5
-proof[18] orderId=19 threshold=3466 actual=3468 createGas=184244 submitGas=297813 witness_ms=9.706 prove_ms=31.931 verify_ms=7.796 tx=0xfa8198c90ceb69e87af808e0301af6dcd5edc03b1eabcdf7e2a05a8c8b5c8090
-proof[19] orderId=20 threshold=3603 actual=3606 createGas=184244 submitGas=297825 witness_ms=9.67 prove_ms=31.467 verify_ms=7.404 tx=0x2c209d5fef7c38b9c8087b70155ab044b3f54c2ef0638890876bfd925e48440d
-proof[20] orderId=21 threshold=3740 actual=3744 createGas=184244 submitGas=297825 witness_ms=9.354 prove_ms=28.986 verify_ms=7.12 tx=0x31a0d3771a1a763da62ce330786142aa853f16e93976827ee1cbca6413d2e515
-proof[21] orderId=22 threshold=3877 actual=3882 createGas=184244 submitGas=297825 witness_ms=9.78 prove_ms=30.147 verify_ms=7.363 tx=0xc11d7a016aab7ef508ae06642c881b5e48bf5de916ede15084b0f08087c55327
-proof[22] orderId=23 threshold=4014 actual=4020 createGas=184244 submitGas=297825 witness_ms=9.389 prove_ms=33.547 verify_ms=7.904 tx=0x85426475e2fa02292cc95b11ea80fd1c3e3ee9adc2ee845b06b7d5a982ee88a9
-proof[23] orderId=24 threshold=4151 actual=4158 createGas=184244 submitGas=297837 witness_ms=9.496 prove_ms=31.648 verify_ms=7.938 tx=0xd4dbb41e3d596e767efa7ec39179eadc80fb79b56e8fd9295d908cff015d6ed1
-proof[24] orderId=25 threshold=4288 actual=4296 createGas=184244 submitGas=297801 witness_ms=9.53 prove_ms=33.315 verify_ms=7.359 tx=0x7c2f1d80ba8e18a874deaf341cdb5209df27837336b2ff0bb91eb9fa0bf23655
-proof[25] orderId=26 threshold=4425 actual=4434 createGas=184244 submitGas=297813 witness_ms=9.348 prove_ms=32.371 verify_ms=7.553 tx=0x7ac9a97f667991052303ec5155455fe65662792ff4bf556bb345c2bd970d2ea3
-proof[26] orderId=27 threshold=4562 actual=4572 createGas=184244 submitGas=297789 witness_ms=9.527 prove_ms=35.744 verify_ms=7.13 tx=0xa21c6ad537196b877643ddf5510aebf46390dc8c263ceffbf9ddf3402a07f529
-proof[27] orderId=28 threshold=4699 actual=4710 createGas=184244 submitGas=297825 witness_ms=10.113 prove_ms=35.805 verify_ms=7.711 tx=0x2adb82dd24857244d9bc43da6e691568d29ecc6fb1f5b5444167bb4533b4692d
-proof[28] orderId=29 threshold=4836 actual=4848 createGas=184244 submitGas=297825 witness_ms=9.133 prove_ms=33.885 verify_ms=8.376 tx=0x98beedef4ecba4435b5ff6c6f76770e81967afb5a7b3dcf71b14fc156c3334ed
-proof[29] orderId=30 threshold=4973 actual=4986 createGas=184244 submitGas=297825 witness_ms=9.038 prove_ms=38.153 verify_ms=11.88 tx=0x6122e9bb87ca8080ecae2cd4f12c3700c606ede919f2a4add41d0534b5b04190
-proof[30] orderId=31 threshold=5110 actual=5124 createGas=184244 submitGas=297825 witness_ms=9.247 prove_ms=41.501 verify_ms=6.93 tx=0xf0ae2bc0afb015c456cdd8ee3577c9b36925c14264944b3154f2a697b3e24aed
-proof[31] orderId=32 threshold=5247 actual=5262 createGas=184244 submitGas=297837 witness_ms=9.863 prove_ms=30.727 verify_ms=9.091 tx=0xac530303fca47fc2c508a324df4982352967b8933e3a52bde607c1cb843f7974
+proof[0] orderId=1 threshold=1000 actual=1001 createGas=184254 submitGas=314845 witness_ms=12.249 prove_ms=32.228 verify_ms=7.525 tx=0x2cdda2c0720292bdee04db087eef0452c55367faca1348b13487b82af9f8823e
+proof[1] orderId=2 threshold=1137 actual=1139 createGas=184266 submitGas=297745 witness_ms=10.765 prove_ms=34.039 verify_ms=7.135 tx=0xdec809b74575857c35202008a2682c7dc00300f9528e9f856bef258bb3cce560
+proof[2] orderId=3 threshold=1274 actual=1277 createGas=184266 submitGas=297709 witness_ms=11.154 prove_ms=30.333 verify_ms=6.912 tx=0xbb3ba6cfcc6d87f846a91f15f8f6b5776723caf9b2314b460410858fd9d603ca
+proof[3] orderId=4 threshold=1411 actual=1415 createGas=184266 submitGas=297745 witness_ms=10.915 prove_ms=33.084 verify_ms=7.493 tx=0x83d0b1eda1dea365b59cd84c65fe7589a75dc45637f8022fd11f5f28c4d63b56
+proof[4] orderId=5 threshold=1548 actual=1553 createGas=184266 submitGas=297721 witness_ms=10.037 prove_ms=32.725 verify_ms=7.075 tx=0xa10764934ba2ced73a453283e5eceb876a878c6628a30829aac153b8181d761a
+proof[5] orderId=6 threshold=1685 actual=1691 createGas=184266 submitGas=297745 witness_ms=9.866 prove_ms=30.138 verify_ms=7.071 tx=0xd5fb282e39e335bae96757f3a22236bec138f5f3385cf366166b85580ecbe965
+proof[6] orderId=7 threshold=1822 actual=1829 createGas=184266 submitGas=297745 witness_ms=10.103 prove_ms=31.897 verify_ms=7.053 tx=0xcda22d32ae15d81fb1323f28397e179b7d38e3eaceca3ddd42dd2de3e1a9b627
+proof[7] orderId=8 threshold=1959 actual=1967 createGas=184266 submitGas=297745 witness_ms=9.493 prove_ms=30.426 verify_ms=6.987 tx=0x04554bb05a2fb2348cf399617e2f3c8ac0affe5e95458ce9857e8dd4514be4d0
+proof[8] orderId=9 threshold=2096 actual=2105 createGas=184266 submitGas=297733 witness_ms=9.058 prove_ms=28.913 verify_ms=6.872 tx=0x3cff695bf7374eefdded595edce1fab73a3ac64517711ef6d3d9fd53e7ff6056
+proof[9] orderId=10 threshold=2233 actual=2243 createGas=184266 submitGas=297745 witness_ms=9.163 prove_ms=31.329 verify_ms=6.946 tx=0x9aa31f2da2e9925b178c3a605aa1de2bcd14ee46333a4a5f96d9158967619b29
+proof[10] orderId=11 threshold=2370 actual=2381 createGas=184266 submitGas=297721 witness_ms=9.404 prove_ms=30.816 verify_ms=7.017 tx=0xe49ca2e87fb01de5ee81440001e26c424dbf235d3f0a43e1f728bcc8093de794
+proof[11] orderId=12 threshold=2507 actual=2519 createGas=184266 submitGas=297721 witness_ms=9.628 prove_ms=34.554 verify_ms=7.085 tx=0x8177de78aeb67d6b031a4815bcefde75691df511a2ece4887be9d39eb3b4efb1
+proof[12] orderId=13 threshold=2644 actual=2657 createGas=184266 submitGas=297721 witness_ms=9.419 prove_ms=33.273 verify_ms=7.942 tx=0x42d4ccfd671146cae2e879b93ada64309ce9d5688c6ca277e28155f308c94aef
+proof[13] orderId=14 threshold=2781 actual=2795 createGas=184266 submitGas=297733 witness_ms=9.308 prove_ms=31.796 verify_ms=6.569 tx=0x6b0c534716ab6af47af1a965ed6ed5c883ccb9ae7613e18a0ae069a2b729afda
+proof[14] orderId=15 threshold=2918 actual=2933 createGas=184266 submitGas=297745 witness_ms=9.557 prove_ms=31.307 verify_ms=10.957 tx=0xf7e8c7ab1ca74d2f039a1009f7739effe5b6f0f29c430713f07f6b10d24ee88f
+proof[15] orderId=16 threshold=3055 actual=3071 createGas=184266 submitGas=297745 witness_ms=9.733 prove_ms=37.154 verify_ms=6.73 tx=0x9faa189d2313a23fc88e41ec9b226fbb3c9424eb3c7b208cbfd2c820952faed5
+proof[16] orderId=17 threshold=3192 actual=3209 createGas=184266 submitGas=297733 witness_ms=9.192 prove_ms=27.592 verify_ms=6.585 tx=0x7d6801805ff35c9169d3f862c494cd64d42f734fef177edc6b23b971b5205d9e
+proof[17] orderId=18 threshold=3329 actual=3330 createGas=184266 submitGas=297709 witness_ms=9.061 prove_ms=29.714 verify_ms=6.834 tx=0xa576cd92778fce84fa3220fecac7a17accb3403f673dde14f8221c641173ee82
+proof[18] orderId=19 threshold=3466 actual=3468 createGas=184266 submitGas=297745 witness_ms=9.045 prove_ms=31.135 verify_ms=6.87 tx=0x1fe9ba6addfe2f87c87667db0eb53b229843c7c32e99998dcfd8fa0c6a583023
+proof[19] orderId=20 threshold=3603 actual=3606 createGas=184266 submitGas=297733 witness_ms=9.051 prove_ms=28.519 verify_ms=6.691 tx=0x5a70ccf016697124d3397b8661601b49aed604cc1ffbef712f17bb5eb6e8508e
+proof[20] orderId=21 threshold=3740 actual=3744 createGas=184266 submitGas=297733 witness_ms=9.061 prove_ms=30.452 verify_ms=6.864 tx=0xa3bd33d03bd528c3f90cc58c62b706a4e9ee3342a85e6b8ba08bae970c0b97cd
+proof[21] orderId=22 threshold=3877 actual=3882 createGas=184266 submitGas=297745 witness_ms=9.498 prove_ms=29.089 verify_ms=6.79 tx=0xd296bb7fbdc50301bc6bac3cf3ba86baf1cc6de937ce9e1f706dace3689261ff
+proof[22] orderId=23 threshold=4014 actual=4020 createGas=184266 submitGas=297733 witness_ms=9.123 prove_ms=34.144 verify_ms=6.742 tx=0x1a116e56da65fad71419d08c987184b72154dd827835aa885dd9ee781aa09040
+proof[23] orderId=24 threshold=4151 actual=4158 createGas=184266 submitGas=297733 witness_ms=9.413 prove_ms=33.33 verify_ms=10.301 tx=0x2815d6c24a501e46c2b1862f002899423125363831c91258ee880b45e9e83281
+proof[24] orderId=25 threshold=4288 actual=4296 createGas=184266 submitGas=297733 witness_ms=9.119 prove_ms=31.641 verify_ms=6.532 tx=0x2fafcad4fb56b01d9d74e1f814d8c052052422e7e67828df95a0e11c1764cd1f
+proof[25] orderId=26 threshold=4425 actual=4434 createGas=184266 submitGas=297733 witness_ms=9.157 prove_ms=30.341 verify_ms=6.807 tx=0x945663df6b46a81b63dc78a724b5fcf605fb464ee586ccd580c617fc8b9f84f4
+proof[26] orderId=27 threshold=4562 actual=4572 createGas=184266 submitGas=297721 witness_ms=9.25 prove_ms=28.449 verify_ms=7.234 tx=0x74fa2e521cccc60dc09046f298f7e0338c9f853749dad0b8327ac7387545bcb5
+proof[27] orderId=28 threshold=4699 actual=4710 createGas=184266 submitGas=297745 witness_ms=9.157 prove_ms=31.472 verify_ms=7.091 tx=0x9e775a572970d9e457f5d8170953f0e7b6f3c1cb5558b4afe12861424abfe42b
+proof[28] orderId=29 threshold=4836 actual=4848 createGas=184266 submitGas=297733 witness_ms=9.307 prove_ms=31.907 verify_ms=7.372 tx=0x1329d6263807860c4567bf84be8e3e3669f52dc04000e5d9881d005084863e77
+proof[29] orderId=30 threshold=4973 actual=4986 createGas=184266 submitGas=297745 witness_ms=9.468 prove_ms=32.264 verify_ms=6.753 tx=0x48ddb5f53233b86235742127d6e4e944e829acd56bd85d78ba2277224d32b86c
+proof[30] orderId=31 threshold=5110 actual=5124 createGas=184266 submitGas=297745 witness_ms=9.366 prove_ms=33.202 verify_ms=7.143 tx=0x8c2f2b9bc77cac05ad67894c2df307b970da8162c2cb3667a306fd63be43887e
+proof[31] orderId=32 threshold=5247 actual=5262 createGas=184266 submitGas=297733 witness_ms=9.838 prove_ms=33.719 verify_ms=6.44 tx=0xc388a2d8a6e2b6178733d4e5486382245a7636a08a5c926bf443a833de64796e
 
-CREATE_ORDER_GAS {"n":32,"min":184232,"max":184244,"mean":184243.625,"median":184244,"stddev":2.088}
-SUBMIT_VALID_GAS {"n":32,"min":297789,"max":314925,"mean":298358.625,"median":297825,"stddev":2975.433}
-WITNESS_MS {"n":32,"min":8.839,"max":11.881,"mean":9.746,"median":9.565,"stddev":0.744}
-PROVE_MS {"n":32,"min":28.986,"max":41.501,"mean":33.266,"median":32.067,"stddev":2.816}
-OFFCHAIN_VERIFY_MS {"n":32,"min":6.93,"max":11.88,"mean":7.961,"median":7.743,"stddev":0.925}
-VERIFIER_CALL_GAS 252485 (harness deployment gas=185860; measurement-only contract)
+CREATE_ORDER_GAS {"n":32,"min":184254,"max":184266,"mean":184265.625,"median":184266,"stddev":2.088}
+SUBMIT_VALID_GAS {"n":32,"min":297709,"max":314845,"mean":298269.25,"median":297733,"stddev":2977.112}
+WITNESS_MS {"n":32,"min":9.045,"max":12.249,"mean":9.624,"median":9.408,"stddev":0.713}
+PROVE_MS {"n":32,"min":27.592,"max":37.154,"mean":31.593,"median":31.556,"stddev":2.023}
+OFFCHAIN_VERIFY_MS {"n":32,"min":6.44,"max":10.957,"mean":7.201,"median":6.966,"stddev":0.94}
+VERIFIER_CALL_GAS 252497 (harness deployment gas=185860; measurement-only contract)
 
 FAILED PROOF (well-formed but false)
 error=VM Exception while processing transaction: reverted with reason string 'invalid proof'
-tx=0xcce5d8afc905da69d5bb3ccf4465ff6d07e1098ddfe5739fb1524ecd4f6a8029
-gasUsed=264941
+tx=0x1f7016817f7fa8e3712111f45b3fa56020f6b001a58048121b4ef720da299140
+gasUsed=264801
 order_status_after=1 (1=Created)
 
 FAILED PROOF (malformed G1 coordinate, 3,000,000 gas limit)
 error=VM Exception while processing transaction: reverted with reason string 'invalid proof'
-tx=0x963e07561c625d0d0fc4a0b4068eded53115e6271d7a9e9517aaf08da353cd88
-gasUsed=2909311
+tx=0x1f947de828fc4f3f923c62b25568a16986fdf29cb50b8549201f91b78332167f
+gasUsed=2909307
 order_status_after=1 (1=Created)
 
 REFUND EXPIRED
-orderId=34 gasUsed=56065 tx=0x21f673c22c9b3e406ec839de2b8849b08bf90ffc1e2931e7d54ae5b1464b53cc
+orderId=34 gasUsed=56068 tx=0x8d1578878744d4913553b4d6271fdb6a2d0a245d0d9ebf9077deb8138fda02ea
 
 CANCEL / FORFEIT
-orderId=35 gasUsed=86018 tx=0x8ce484a190a4c8e5399472e9dddaff5a8806d16797ca4a8a87481dff0a808d26
+orderId=35 gasUsed=86040 tx=0xcbbdba39ac042bf6426474b053f02d5cbb3d7cc745f22af229b02da2d5ca87d7
 
 CONSERVATION CHECK
 open_escrow=2000000000000000000
@@ -426,21 +431,21 @@ contract_balance_before_final_refund=2000000000000000000
 match=yes
 contract_balance_after_final_refund=0
 
-json=C:\Users\nioom\Downloads\h2ledger-poc\logs\measurements.json
-log=C:\Users\nioom\Downloads\h2ledger-poc\logs\measurements.log
+json=C:\Users\nioom\h2ledger-poc\logs\measurements.json
+log=C:\Users\nioom\h2ledger-poc\logs\measurements.log
 
 HEADLINE
-verifier_deploy_gas=445821
-settlement_deploy_gas=1502338
-verifier_call_gas=252485
-submit_valid_gas_median=297825
-submit_valid_gas_min=297789
-submit_valid_gas_max=314925
-failed_proof_gas=264941
-malformed_proof_gas=2909311
-witness_ms_median=9.565
-prove_ms_median=32.067
-offchain_verify_ms_median=7.743
+verifier_deploy_gas=445773
+settlement_deploy_gas=1536308
+verifier_call_gas=252497
+submit_valid_gas_median=297733
+submit_valid_gas_min=297709
+submit_valid_gas_max=314845
+failed_proof_gas=264801
+malformed_proof_gas=2909307
+witness_ms_median=9.408
+prove_ms_median=31.556
+offchain_verify_ms_median=6.966
 OK measure gas and timing
 
 === fiat illustration ===
@@ -450,27 +455,27 @@ $ npm run fiat
 > node scripts/fiat-cost.js
 
 H2Ledger fiat-cost illustration
-timestamp=2026-12-02T11:29:34.650Z
+timestamp=2026-12-03T20:31:33.958Z
 gas_price_gwei=30
 eth_usd=3000
 formula=gasUsed * gasPriceGwei * 1e-9 * ethUsd
 warning=gas price and ETH/USD are inputs, not observed market data
 
-verifier deployment: gas=445,821 usd=$40.123890 (one-time)
-settlement deployment: gas=1,502,338 usd=$135.210420 (one-time)
-verifier call (measurement harness): gas=252,485 usd=$22.723650 (excludes settlement logic)
-createOrder (median): gas=184,244 usd=$16.581960 (n=32)
-submitThresholdProof valid (median): gas=297,825 usd=$26.804250 (n=32)
-submitThresholdProof valid (min): gas=297,789 usd=$26.801010
-submitThresholdProof valid (max): gas=314,925 usd=$28.343250
-failed proof revert (well-formed): gas=264,941 usd=$23.844690 (VM Exception while processing transaction: reverted with reason string 'invalid proof')
-failed proof revert (malformed): gas=2,909,311 usd=$261.837990 (VM Exception while processing transaction: reverted with reason string 'invalid proof')
-cancelOrder / forfeit deposit: gas=86,018 usd=$7.741620
-refundExpired: gas=56,065 usd=$5.045850
-100 successful proofs (marginal): gas=29,782,500 usd=$2680.425000 (excludes deployment and order creation)
+verifier deployment: gas=445,773 usd=$40.119570 (one-time)
+settlement deployment: gas=1,536,308 usd=$138.267720 (one-time)
+verifier call (measurement harness): gas=252,497 usd=$22.724730 (excludes settlement logic)
+createOrder (median): gas=184,266 usd=$16.583940 (n=32)
+submitThresholdProof valid (median): gas=297,733 usd=$26.795970 (n=32)
+submitThresholdProof valid (min): gas=297,709 usd=$26.793810
+submitThresholdProof valid (max): gas=314,845 usd=$28.336050
+failed proof revert (well-formed): gas=264,801 usd=$23.832090 (VM Exception while processing transaction: reverted with reason string 'invalid proof')
+failed proof revert (malformed): gas=2,909,307 usd=$261.837630 (VM Exception while processing transaction: reverted with reason string 'invalid proof')
+cancelOrder / forfeit deposit: gas=86,040 usd=$7.743600
+refundExpired: gas=56,068 usd=$5.046120
+100 successful proofs (marginal): gas=29,773,300 usd=$2679.597000 (excludes deployment and order creation)
 
-json=C:\Users\nioom\Downloads\h2ledger-poc\logs\fiat-cost.json
-log=C:\Users\nioom\Downloads\h2ledger-poc\logs\fiat-cost.log
+json=C:\Users\nioom\h2ledger-poc\logs\fiat-cost.json
+log=C:\Users\nioom\h2ledger-poc\logs\fiat-cost.log
 OK fiat illustration
 
 === cost-of-probing simulation ===
@@ -480,70 +485,90 @@ $ npm run simulate:probing
 > hardhat run scripts/probing-simulation.js
 
 H2Ledger cost-of-probing simulation
-timestamp=2026-12-02T11:29:36.121Z
+timestamp=2026-12-03T20:31:35.376Z
 n_per_strategy=10
 probe_deposit=1000000000000000000
 micro_payment=1
 normal_payment=1000000000000000000
 
-cancel_before_expiry: n=10 gas_total=2500600 gas_avg=250060
+cancel_before_expiry: n=10 gas_total=2501040 gas_avg=250104
   token_delta_totals={"buyer":"-10000000000000000000","supplier":"0","treasury":"10000000000000000000","contract":"0"}
-  [0] {"index":0,"orderId":"1","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":81218,"gasUsed":265450,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
-  [1] {"index":1,"orderId":"2","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":64118,"gasUsed":248350,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
-  [2] {"index":2,"orderId":"3","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":64118,"gasUsed":248350,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
-  [3] {"index":3,"orderId":"4","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":64118,"gasUsed":248350,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
-  [4] {"index":4,"orderId":"5","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":64118,"gasUsed":248350,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
-  [5] {"index":5,"orderId":"6","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":64118,"gasUsed":248350,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
-  [6] {"index":6,"orderId":"7","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":64118,"gasUsed":248350,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
-  [7] {"index":7,"orderId":"8","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":64118,"gasUsed":248350,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
-  [8] {"index":8,"orderId":"9","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":64118,"gasUsed":248350,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
-  [9] {"index":9,"orderId":"10","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":64118,"gasUsed":248350,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
+  [0] {"index":0,"orderId":"1","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":81240,"gasUsed":265494,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
+  [1] {"index":1,"orderId":"2","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":64140,"gasUsed":248394,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
+  [2] {"index":2,"orderId":"3","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":64140,"gasUsed":248394,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
+  [3] {"index":3,"orderId":"4","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":64140,"gasUsed":248394,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
+  [4] {"index":4,"orderId":"5","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":64140,"gasUsed":248394,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
+  [5] {"index":5,"orderId":"6","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":64140,"gasUsed":248394,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
+  [6] {"index":6,"orderId":"7","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":64140,"gasUsed":248394,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
+  [7] {"index":7,"orderId":"8","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":64140,"gasUsed":248394,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
+  [8] {"index":8,"orderId":"9","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":64140,"gasUsed":248394,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
+  [9] {"index":9,"orderId":"10","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":64140,"gasUsed":248394,"learnedProof":false,"note":"deposit forfeited to treasury","tokenDelta":{"buyer":"-1000000000000000000","supplier":"0","treasury":"1000000000000000000","contract":"0"}}
 
-patient_expiry: n=10 gas_total=2354970 gas_avg=235497
+patient_expiry: n=10 gas_total=2355220 gas_avg=235522
   token_delta_totals={"buyer":"0","supplier":"0","treasury":"0","contract":"0"}
-  [0] {"index":0,"orderId":"11","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":51265,"gasUsed":235497,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
-  [1] {"index":1,"orderId":"12","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":51265,"gasUsed":235497,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
-  [2] {"index":2,"orderId":"13","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":51265,"gasUsed":235497,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
-  [3] {"index":3,"orderId":"14","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":51265,"gasUsed":235497,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
-  [4] {"index":4,"orderId":"15","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":51265,"gasUsed":235497,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
-  [5] {"index":5,"orderId":"16","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":51265,"gasUsed":235497,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
-  [6] {"index":6,"orderId":"17","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":51265,"gasUsed":235497,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
-  [7] {"index":7,"orderId":"18","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":51265,"gasUsed":235497,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
-  [8] {"index":8,"orderId":"19","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":51265,"gasUsed":235497,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
-  [9] {"index":9,"orderId":"20","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":51265,"gasUsed":235497,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
+  [0] {"index":0,"orderId":"11","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":51268,"gasUsed":235522,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
+  [1] {"index":1,"orderId":"12","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":51268,"gasUsed":235522,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
+  [2] {"index":2,"orderId":"13","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":51268,"gasUsed":235522,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
+  [3] {"index":3,"orderId":"14","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":51268,"gasUsed":235522,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
+  [4] {"index":4,"orderId":"15","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":51268,"gasUsed":235522,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
+  [5] {"index":5,"orderId":"16","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":51268,"gasUsed":235522,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
+  [6] {"index":6,"orderId":"17","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":51268,"gasUsed":235522,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
+  [7] {"index":7,"orderId":"18","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":51268,"gasUsed":235522,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
+  [8] {"index":8,"orderId":"19","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":51268,"gasUsed":235522,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
+  [9] {"index":9,"orderId":"20","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":51268,"gasUsed":235522,"learnedProof":false,"note":"payment and deposit returned; capital was locked until expiry","tokenDelta":{"buyer":"0","supplier":"0","treasury":"0","contract":"0"}}
 
-fulfil_micro_payment: n=10 gas_total=4819934 gas_avg=481993.4
+fulfil_micro_payment: n=10 gas_total=4819222 gas_avg=481922.2
   token_delta_totals={"buyer":"-10","supplier":"10","treasury":"0","contract":"0"}
-  [0] {"index":0,"orderId":"21","threshold":"3000","paymentAmount":"1","createGasUsed":184172,"actionGasUsed":297825,"gasUsed":481997,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
-  [1] {"index":1,"orderId":"22","threshold":"3001","paymentAmount":"1","createGasUsed":184172,"actionGasUsed":297813,"gasUsed":481985,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
-  [2] {"index":2,"orderId":"23","threshold":"3002","paymentAmount":"1","createGasUsed":184172,"actionGasUsed":297825,"gasUsed":481997,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
-  [3] {"index":3,"orderId":"24","threshold":"3003","paymentAmount":"1","createGasUsed":184172,"actionGasUsed":297813,"gasUsed":481985,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
-  [4] {"index":4,"orderId":"25","threshold":"3004","paymentAmount":"1","createGasUsed":184172,"actionGasUsed":297825,"gasUsed":481997,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
-  [5] {"index":5,"orderId":"26","threshold":"3005","paymentAmount":"1","createGasUsed":184172,"actionGasUsed":297825,"gasUsed":481997,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
-  [6] {"index":6,"orderId":"27","threshold":"3006","paymentAmount":"1","createGasUsed":184172,"actionGasUsed":297837,"gasUsed":482009,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
-  [7] {"index":7,"orderId":"28","threshold":"3007","paymentAmount":"1","createGasUsed":184172,"actionGasUsed":297813,"gasUsed":481985,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
-  [8] {"index":8,"orderId":"29","threshold":"3008","paymentAmount":"1","createGasUsed":184172,"actionGasUsed":297837,"gasUsed":482009,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
-  [9] {"index":9,"orderId":"30","threshold":"3009","paymentAmount":"1","createGasUsed":184172,"actionGasUsed":297801,"gasUsed":481973,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
+  [0] {"index":0,"orderId":"21","threshold":"3000","paymentAmount":"1","createGasUsed":184194,"actionGasUsed":297745,"gasUsed":481939,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
+  [1] {"index":1,"orderId":"22","threshold":"3001","paymentAmount":"1","createGasUsed":184194,"actionGasUsed":297745,"gasUsed":481939,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
+  [2] {"index":2,"orderId":"23","threshold":"3002","paymentAmount":"1","createGasUsed":184194,"actionGasUsed":297697,"gasUsed":481891,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
+  [3] {"index":3,"orderId":"24","threshold":"3003","paymentAmount":"1","createGasUsed":184194,"actionGasUsed":297733,"gasUsed":481927,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
+  [4] {"index":4,"orderId":"25","threshold":"3004","paymentAmount":"1","createGasUsed":184194,"actionGasUsed":297745,"gasUsed":481939,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
+  [5] {"index":5,"orderId":"26","threshold":"3005","paymentAmount":"1","createGasUsed":184194,"actionGasUsed":297745,"gasUsed":481939,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
+  [6] {"index":6,"orderId":"27","threshold":"3006","paymentAmount":"1","createGasUsed":184194,"actionGasUsed":297733,"gasUsed":481927,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
+  [7] {"index":7,"orderId":"28","threshold":"3007","paymentAmount":"1","createGasUsed":184194,"actionGasUsed":297685,"gasUsed":481879,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
+  [8] {"index":8,"orderId":"29","threshold":"3008","paymentAmount":"1","createGasUsed":184194,"actionGasUsed":297733,"gasUsed":481927,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
+  [9] {"index":9,"orderId":"30","threshold":"3009","paymentAmount":"1","createGasUsed":184194,"actionGasUsed":297721,"gasUsed":481915,"learnedProof":true,"note":"buyer learns actual >= threshold; supplier receives 1 smallest unit","tokenDelta":{"buyer":"-1","supplier":"1","treasury":"0","contract":"0"}}
 
-fulfil_normal_payment: n=10 gas_total=4820558 gas_avg=482055.8
+fulfil_normal_payment: n=10 gas_total=4819882 gas_avg=481988.2
   token_delta_totals={"buyer":"-10000000000000000000","supplier":"10000000000000000000","treasury":"0","contract":"0"}
-  [0] {"index":0,"orderId":"31","threshold":"4000","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":297813,"gasUsed":482045,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
-  [1] {"index":1,"orderId":"32","threshold":"4001","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":297837,"gasUsed":482069,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
-  [2] {"index":2,"orderId":"33","threshold":"4002","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":297813,"gasUsed":482045,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
-  [3] {"index":3,"orderId":"34","threshold":"4003","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":297837,"gasUsed":482069,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
-  [4] {"index":4,"orderId":"35","threshold":"4004","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":297825,"gasUsed":482057,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
-  [5] {"index":5,"orderId":"36","threshold":"4005","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":297825,"gasUsed":482057,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
-  [6] {"index":6,"orderId":"37","threshold":"4006","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":297825,"gasUsed":482057,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
-  [7] {"index":7,"orderId":"38","threshold":"4007","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":297825,"gasUsed":482057,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
-  [8] {"index":8,"orderId":"39","threshold":"4008","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":297825,"gasUsed":482057,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
-  [9] {"index":9,"orderId":"40","threshold":"4009","paymentAmount":"1000000000000000000","createGasUsed":184232,"actionGasUsed":297813,"gasUsed":482045,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
+  [0] {"index":0,"orderId":"31","threshold":"4000","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":297745,"gasUsed":481999,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
+  [1] {"index":1,"orderId":"32","threshold":"4001","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":297721,"gasUsed":481975,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
+  [2] {"index":2,"orderId":"33","threshold":"4002","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":297709,"gasUsed":481963,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
+  [3] {"index":3,"orderId":"34","threshold":"4003","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":297733,"gasUsed":481987,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
+  [4] {"index":4,"orderId":"35","threshold":"4004","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":297733,"gasUsed":481987,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
+  [5] {"index":5,"orderId":"36","threshold":"4005","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":297745,"gasUsed":481999,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
+  [6] {"index":6,"orderId":"37","threshold":"4006","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":297721,"gasUsed":481975,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
+  [7] {"index":7,"orderId":"38","threshold":"4007","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":297745,"gasUsed":481999,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
+  [8] {"index":8,"orderId":"39","threshold":"4008","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":297745,"gasUsed":481999,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
+  [9] {"index":9,"orderId":"40","threshold":"4009","paymentAmount":"1000000000000000000","createGasUsed":184254,"actionGasUsed":297745,"gasUsed":481999,"learnedProof":true,"note":"buyer learns actual >= threshold and pays a normal payment","tokenDelta":{"buyer":"-1000000000000000000","supplier":"1000000000000000000","treasury":"0","contract":"0"}}
 
-json=C:\Users\nioom\Downloads\h2ledger-poc\logs\probing-simulation.json
-log=C:\Users\nioom\Downloads\h2ledger-poc\logs\probing-simulation.log
+json=C:\Users\nioom\h2ledger-poc\logs\probing-simulation.json
+log=C:\Users\nioom\h2ledger-poc\logs\probing-simulation.log
 
 RESIDUAL
 Option A prices active cancellation, not patient expiry or micro-payment probing. A minimum payment rule or a separate probe fee would be needed to price those paths; v1 does not implement one.
 OK cost-of-probing simulation
 
+=== clean-tree check ===
+$ npm run check:clean
+
+> h2ledger-poc@1.0.0 check:clean
+> node scripts/check-clean-tree.js
+
+H2Ledger clean-tree check (F2)
+commit=04478fc7639cbaa12a7dc0c4e6858d39c6d0b03f
+policy=tracked files outside logs/ must be unchanged; untracked files are informational
+tracked_changes_outside_logs=0
+untracked=6
+  git_tree.txt
+  logs/fixes/F2-before-git-status.log
+  logs/fixes/F2-green-reproduce.log
+  reproduce_output.txt
+  test_r1.js
+  verify-logs/VERIFICATION_REPORT_2.md
+result=CLEAN
+OK clean-tree check
+
 REPRODUCTION COMPLETE
-log=C:\Users\nioom\Downloads\h2ledger-poc\logs\reproduce.log
+log=C:\Users\nioom\h2ledger-poc\logs\reproduce.log
