@@ -3,46 +3,46 @@
 > node --test --test-force-exit "test/circuit/*.test.js" && hardhat test
 
 ▶ committed development key material (F1)
-  ✔ commits every artifact the test suite reads (0.8815ms)
-  ✔ records matching hashes and committed paths in keys/ceremony.json (1.5813ms)
-  ✔ records the circuit source the key was generated from (0.3602ms)
-  ✔ matches a locally compiled r1cs when build/circuit exists (0.378ms)
-  ✔ embeds the committed verification key in contracts/Verifier.sol (0.5899ms)
-(node:31296) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+  ✔ commits every artifact the test suite reads (0.8301ms)
+  ✔ records matching hashes and committed paths in keys/ceremony.json (1.4818ms)
+  ✔ records the circuit source the key was generated from (0.3562ms)
+  ✔ matches a locally compiled r1cs when build/circuit exists (0.3765ms)
+  ✔ embeds the committed verification key in contracts/Verifier.sol (0.6555ms)
+(node:27804) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ✔ proves and verifies using only committed key material (250.1018ms)
-✔ committed development key material (F1) (255.2262ms)
+  ✔ proves and verifies using only committed key material (238.4626ms)
+✔ committed development key material (F1) (243.5289ms)
 ▶ ThresholdProof circuit
-  ✔ has the expected R1CS shape (373.3721ms)
-  ✔ accepts actual > threshold (234.926ms)
-  ✔ accepts actual == threshold (50.3161ms)
-  ✔ accepts zero >= zero (45.2734ms)
-  ✔ accepts max64 >= max64 (45.6149ms)
+  ✔ has the expected R1CS shape (373.1128ms)
+  ✔ accepts actual > threshold (243.4618ms)
+  ✔ accepts actual == threshold (52.5075ms)
+  ✔ accepts zero >= zero (45.9319ms)
+  ✔ accepts max64 >= max64 (46.3064ms)
 ERROR:  4 Error in template ThresholdProof_3 line: 57
 
-  ✔ rejects at witness generation: actual < threshold (old false statement) (7.3771ms)
+  ✔ rejects at witness generation: actual < threshold (old false statement) (6.8522ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 46
 
-  ✔ rejects at witness generation: actual = 2^64 (24.8534ms)
+  ✔ rejects at witness generation: actual = 2^64 (12.6398ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 49
 
-  ✔ rejects at witness generation: threshold = 2^64 (11.3975ms)
+  ✔ rejects at witness generation: threshold = 2^64 (12.2549ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 49
 
-  ✔ rejects at witness generation: threshold = p-1 (11.5298ms)
+  ✔ rejects at witness generation: threshold = p-1 (11.785ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 46
 
-  ✔ rejects at witness generation: actual = p-1 (11.1987ms)
-  ✔ rejects every mutated public input (96.3812ms)
-(node:10904) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+  ✔ rejects at witness generation: actual = p-1 (11.8925ms)
+  ✔ rejects every mutated public input (93.754ms)
+(node:5096) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ✔ rejects a tampered proof (39.8416ms)
-  ✔ rejects a tampered witness binary (471.1324ms)
-✔ ThresholdProof circuit (1424.9294ms)
+  ✔ rejects a tampered proof (38.6771ms)
+  ✔ rejects a tampered witness binary (482.8457ms)
+✔ ThresholdProof circuit (1433.7851ms)
 ℹ tests 19
 ℹ suites 2
 ℹ pass 19
@@ -50,20 +50,20 @@ Error in template ThresholdProof_3 line: 46
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1572.3426
+ℹ duration_ms 1580.1459
 
 
   H2LedgerSettlement governance and configuration
     ✔ restricts configuration to the owner
     ✔ updates the probe deposit for future orders only
     ✔ rejects a zero probe deposit
-    ✔ advances the registry epoch and invalidates proofs for the old epoch (299ms)
+    ✔ advances the registry epoch and invalidates proofs for the old epoch (293ms)
     ✔ requires the registry epoch to increase monotonically
     ✔ routes future forfeited deposits to the updated treasury
     ✔ validates constructor arguments
 
   H2LedgerSettlement escrow conservation (randomized stateful test)
-    ✔ keeps contract balance equal to the sum of open orders (233ms)
+    ✔ keeps contract balance equal to the sum of open orders (235ms)
 
   F5: registry epoch bound (epoch < SNARK_SCALAR_FIELD)
     constructor
@@ -75,7 +75,7 @@ Error in template ThresholdProof_3 line: 46
       ✔ rejects epoch = r
       ✔ rejects epoch = r + 1
     submissions remain possible after a max valid epoch
-      ✔ a proof verifies at epoch r - 1 (74ms)
+      ✔ a proof verifies at epoch r - 1 (73ms)
 
   F3: expiry boundary (live while now < expiry, expired when now >= expiry)
     at expiry - 1 (live)
@@ -92,27 +92,27 @@ Error in template ThresholdProof_3 line: 46
       ✔ refund succeeds
 
   H2LedgerSettlement proof binding and token handling
-    ✔ rejects a proof generated for a different order id (50ms)
-    ✔ rejects mutation of each public signal (55ms)
-    ✔ rejects a valid proof whose public signals were replaced with another order (49ms)
-    ✔ rejects a malformed proof (43ms)
-    ✔ direct verifier call proves the generated ABI and signal order (49ms)
+    ✔ rejects a proof generated for a different order id (52ms)
+    ✔ rejects mutation of each public signal (50ms)
+    ✔ rejects a valid proof whose public signals were replaced with another order (48ms)
+    ✔ rejects a malformed proof (45ms)
+    ✔ direct verifier call proves the generated ABI and signal order (50ms)
     ✔ blocks a reentrant createOrder from a malicious token
     ✔ rejects a fee-on-transfer pull
-    ✔ rejects a fee-on-transfer push and leaves the order open (79ms)
+    ✔ rejects a fee-on-transfer push and leaves the order open (80ms)
     ✔ rejects a false-returning token
 
   H2LedgerSettlement core lifecycle
     ✔ fulfils an order with a valid proof and returns the deposit to the buyer (52ms)
-    ✔ accepts actualAmount == threshold and the 64-bit boundary (97ms)
-    ✔ rejects a second fulfilment of the same order (47ms)
-    ✔ refunds payment + deposit after expiry and rejects proof submission after expiry (50ms)
+    ✔ accepts actualAmount == threshold and the 64-bit boundary (94ms)
+    ✔ rejects a second fulfilment of the same order (48ms)
+    ✔ refunds payment + deposit after expiry and rejects proof submission after expiry (49ms)
     ✔ cancels before expiry, refunds payment, and forfeits the deposit to treasury
     ✔ rejects cancellation after expiry and refund before expiry
     ✔ rejects cancellation by anyone other than the buyer
     ✔ validates order creation inputs
-    ✔ rejects a proof submitted by someone other than the order supplier (45ms)
-    ✔ fails with an insufficient gas limit and succeeds on retry (116ms)
+    ✔ rejects a proof submitted by someone other than the order supplier (44ms)
+    ✔ fails with an insufficient gas limit and succeeds on retry (113ms)
 
 
   43 passing (3s)

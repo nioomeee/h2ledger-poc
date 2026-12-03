@@ -9,14 +9,17 @@ size, and compiler settings.
 
 ```bash
 npm ci
-npm run install:circom
-npm run compile:circuit
-npm run setup
 npm test
 npm run measure
 npm run fiat
 npm run simulate:probing
 ```
+
+`node scripts/reproduce.js` runs all of the above plus `npm run install:circom`,
+`npm run env`, `npm run test:old` and `npm run compile:circuit`, and finishes
+with `npm run check:clean`, which fails if the run modified any tracked file
+outside `logs/`. It does **not** re-key: `npm run setup` is an explicit,
+separate action that writes to `build/` unless `--write-repo` is passed.
 
 Raw evidence:
 

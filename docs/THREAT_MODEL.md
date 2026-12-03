@@ -24,7 +24,7 @@ it assumes, and what remains weak.
 | Third party | Can observe, front-run, spam, call `refundExpired`; can deploy tokens | Cannot move funds to an address other than the fixed recipient |
 | Malicious token | Arbitrary ERC-20 behavior, including fee-on-transfer, false return, reentrancy, rebasing, selective blocking | Cannot break `SafeERC20`/balance-delta checks silently; can still cause reverts or accounting drift if it rebases |
 | Governance attacker | Controls the owner key; can set deposit, treasury, epoch | Cannot move open-order escrow directly; can grief proofs by advancing epoch and can redirect future forfeitures |
-| Setup attacker | May have retained toxic waste from the development setup | In this repository, the entropy is public, so this is not a meaningful assumption |
+| Setup attacker | May have retained toxic waste from the development setup | In this repository the development proving key is committed and public, so this is not a meaningful assumption |
 | Observer / sequencer | Sees transactions, public inputs, timing, token flows; can reorder or censor | Cannot break the pairing equation or the signature-free proof binding |
 | Quantum adversary | Future capability | Not addressed; Groth16/BN254 is not post-quantum |
 
@@ -181,9 +181,11 @@ or amount. Governance trust is explicit, not removed.
 
 **Threat:** A party with toxic waste can forge proofs for false statements.
 
-**v1 mitigation:** The setup is clearly labelled development-only; entropy is
-public and fixed; the script records hashes and verifies the transcript. This
-makes the artifact reproducible and makes the lack of setup security obvious.
+**v1 mitigation:** The setup is clearly labelled development-only; the script
+records SHA-256 hashes of every artifact and verifies the transcript. The
+resulting proving key is committed under `keys/` so a fresh clone can run the
+suite, which makes it public by construction: it must never be treated as a
+secret, and it is not evidence of setup security.
 
 **Residual:** The development setup provides **no** security against a setup
 compromise. A real deployment needs a separate ceremony with independent

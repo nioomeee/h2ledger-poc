@@ -250,3 +250,32 @@ verificationKey: sha256=05da090625f18d09476a38e494e2eab6c633e1a77ac46fed917ace00
 verifier: sha256=08a174f60421566429fd8bb0a0f4453d67600aee9329d2e03679eac01177947e bytes=9000
 ceremony_record=C:\Users\nioom\h2ledger-poc\keys\ceremony.json
 log=C:\Users\nioom\h2ledger-poc\logs\ceremony.log
+H2Ledger DEVELOPMENT-ONLY setup (write_repo=false)
+timestamp=2026-12-03T20:26:13.381Z
+warning=NOT reproducible: snarkjs mixes CSPRNG bytes into every contribution
+warning=development-only key; provides no security against a setup compromise
+
+reusing C:\Users\nioom\h2ledger-poc\build\ceremony\pot12_final.ptau
+reusing C:\Users\nioom\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey
+$ snarkjs zkey export verificationkey C:\Users\nioom\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\h2ledger-poc\build\ceremony\out\verification_key.json
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+$ snarkjs zkey export solidityverifier C:\Users\nioom\h2ledger-poc\build\ceremony\ThresholdProof_0003.zkey C:\Users\nioom\h2ledger-poc\build\ceremony\out\Verifier.sol
+[INFO]  snarkJS: EXPORT VERIFICATION KEY STARTED
+[INFO]  snarkJS: > Detected protocol: groth16
+[INFO]  snarkJS: EXPORT VERIFICATION KEY FINISHED
+
+ARTIFACT HASHES (candidate-not-written)
+r1cs: sha256=4bf24a03f3205889a80a212f157b8faceaab7c824a1de0cab69a762cb4822c5a bytes=32220 -> keys/ThresholdProof.r1cs
+wasm: sha256=bc250c98a567115347146ed20c21cb03f03fe632578d86c76d5a8718dea1db5a bytes=38203 -> keys/ThresholdProof.wasm
+ptau: sha256=f1b175bd38fadd1b4523e9f05c5aba5b1a91fc9450342e15aea6c5b2165e46e5 bytes=4723076 -> build/ceremony/pot12_final.ptau
+zkey: sha256=396cf88aaf2a98d79603fed340bd2dcb2948f7477eb900c6a88611c2e004a4bf bytes=108888 -> keys/ThresholdProof.zkey
+verificationKey: sha256=05da090625f18d09476a38e494e2eab6c633e1a77ac46fed917ace0027913de4 bytes=3836 -> keys/verification_key.json
+verifier: sha256=08a174f60421566429fd8bb0a0f4453d67600aee9329d2e03679eac01177947e bytes=9000 -> contracts/Verifier.sol
+circuitSource: sha256=98d89f73edf6fa276bd85dccd6fe1f4aef99e3c53f2bd49d623b3c9c745fc2dc bytes=2174 -> circuits/ThresholdProof.circom
+committed_key_match=yes
+candidate=build/ceremony/ceremony.candidate.json
+wrote=nothing tracked (pass --write-repo to replace keys/ and contracts/Verifier.sol)
+note=this run reproduced the committed key
+log=logs/ceremony.log

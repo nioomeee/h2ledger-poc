@@ -15,6 +15,7 @@
     "measure": "hardhat run scripts/measure.js",
     "fiat": "node scripts/fiat-cost.js",
     "simulate:probing": "hardhat run scripts/probing-simulation.js",
+    "check:clean": "node scripts/check-clean-tree.js",
     "reproduce": "node scripts/reproduce.js"
   },
   "dependencies": {

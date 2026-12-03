@@ -19,16 +19,27 @@ and what remains weak. It is deliberately blunt. The evidence table is
 ## 2. Trusted setup
 
 - The included Groth16 setup is **DEVELOPMENT-ONLY**.
-- `scripts/setup-ceremony.js` uses public fixed entropy strings. Anyone can
-  reconstruct every contribution.
+- `scripts/setup-ceremony.js` uses public fixed entropy strings, but a run is
+  **not** reconstructable: `snarkjs` also seeds every contribution with 64
+  CSPRNG bytes (`node_modules/snarkjs/src/misc.js`, `getRandomRng`). Each run
+  produces a different key.
+- Because of that, the key material the suite needs is committed under `keys/`
+  (`ThresholdProof.r1cs`, `ThresholdProof.wasm`, `ThresholdProof.zkey`) and is
+  the single source of truth. Anyone reading this repository holds the
+  development proving key and can therefore produce proofs that the committed
+  `contracts/Verifier.sol` accepts. That is deliberate - a fresh clone must be
+  able to run `npm ci && npm test` - and it means the committed verifier is
+  **not** a security boundary for anything deployed with this key.
 - The setup performs three ptau contributions and three zkey contributions, and
   `snarkjs` verifies the transcript. That proves transcript consistency, not that
   no contributor retained toxic waste.
 - A real deployment needs a separate ceremony with independent contributors, a
   published transcript, and an independent verification procedure. That is not
   done here.
-- `keys/ceremony.json` records hashes, but the artifacts under `build/` are not
-  committed. Re-running the setup regenerates them.
+- `keys/ceremony.json` records SHA-256 hashes of every committed artifact and of
+  `circuits/ThresholdProof.circom`;
+  `test/circuit/committed-keys.test.js` re-checks them. The ptau and the
+  intermediate contributions stay under `build/` and are not committed.
 
 ## 3. Privacy
 

@@ -114,13 +114,18 @@ regenerate the DEVELOPMENT-ONLY key - which rewrites `keys/*` and
 ```bash
 npm run install:circom       # pinned Circom 2.2.3 binary; Windows hash pinned
 npm run compile:circuit      # writes build/circuit and logs/circuit-compile.log
-npm run setup                # DEVELOPMENT-ONLY ptau + zkey; rewrites keys/ and contracts/Verifier.sol
+npm run setup -- --write-repo # DEVELOPMENT-ONLY; rewrites keys/ and contracts/Verifier.sol
 ```
 
-`npm run setup` is intentionally reproducible rather than trustworthy: the
-contribution entropy strings are public and fixed in `scripts/setup-ceremony.js`.
-Anyone can reconstruct every contribution. The setup is useful for tests and for
-paper artifacts; it is not evidence of setup security.
+`npm run setup` is **not** reproducible, despite the public `-e=` strings:
+`snarkjs` seeds every contribution with `crypto.randomBytes(64)` before mixing
+in that string (`node_modules/snarkjs/src/misc.js`, `getRandomRng`), so each run
+produces a different key, a different `keys/verification_key.json` and a
+different `contracts/Verifier.sol`. The key committed under `keys/` is
+therefore the single source of truth - it is what the tests and the
+measurements use - and `npm run setup` writes nothing tracked unless you pass
+`--write-repo`. The setup is useful for tests and for paper artifacts; it is
+not evidence of setup security.
 
 ### One command
 

@@ -288,16 +288,22 @@ weakness, not a hidden guarantee. See `docs/THREAT_MODEL.md` and
 
 ## 5. Verification key and setup
 
-`keys/verification_key.json` and `contracts/Verifier.sol` are generated from
-`build/ceremony/ThresholdProof_0003.zkey`. `keys/ceremony.json` records SHA-256
-hashes and the ceremony description.
+`keys/verification_key.json` and `contracts/Verifier.sol` are generated from the
+ceremony zkey. The key material the suite needs - `keys/ThresholdProof.r1cs`,
+`keys/ThresholdProof.wasm` and `keys/ThresholdProof.zkey` - is committed, so a
+fresh clone runs `npm ci && npm test` without a ceremony. `keys/ceremony.json`
+records SHA-256 hashes of each of those artifacts, of the ptau, and of
+`circuits/ThresholdProof.circom`.
 
 The setup is **DEVELOPMENT-ONLY**. `scripts/setup-ceremony.js` uses public fixed
 entropy strings and performs three ptau contributions plus three zkey
-contributions. `snarkjs powersoftau verify` and `snarkjs zkey verify` both pass
+contributions, but a run is **not** reproducible: `snarkjs` seeds every
+contribution with 64 CSPRNG bytes, so each run yields a different key.
+`snarkjs powersoftau verify` and `snarkjs zkey verify` both pass
 (`logs/ceremony.log`), but that only checks transcript consistency. It does not
-establish that no contributor retained toxic waste. A real deployment needs a
-separate ceremony with independent contributors and a published transcript.
+establish that no contributor retained toxic waste. The script writes only to
+`build/` unless `--write-repo` is passed. A real deployment needs a separate
+ceremony with independent contributors and a published transcript.
 
 ## 6. Reproducibility contract
 
@@ -314,6 +320,10 @@ The recorded results are tied to:
 Different hosts will produce different off-chain timing. Gas is more stable but
 can vary with storage warmth, order id size, and compiler settings. The
 measurement script prints the exact environment and the git commit.
+
+`node scripts/reproduce.js` never re-keys: it runs the regression, the circuit
+compile, the tests, the measurements and the simulations, then fails unless
+`npm run check:clean` finds no tracked file outside `logs/` modified.
 
 ## 7. Interfaces and files
 

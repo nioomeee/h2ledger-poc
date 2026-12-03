@@ -2,9 +2,14 @@
 /*
  * Cross-platform reproduction driver.
  *
- * Runs the old-defect regression, circuit compile, development setup, tests,
- * measurements, fiat conversion, and probing simulation in order. Each step's
- * output is appended to logs/reproduce.log.
+ * Runs the old-defect regression, circuit compile, tests, measurements, fiat
+ * conversion, and probing simulation in order, then asserts that the run left
+ * no tracked file outside logs/ modified. Each step's output is appended to
+ * logs/reproduce.log.
+ *
+ * It deliberately does NOT run the development ceremony: that would rewrite
+ * keys/ and contracts/Verifier.sol with a different key on every run (F2).
+ * Use `npm run setup -- --write-repo` only when you intend to re-key.
  *
  * Usage:
  *   node scripts/reproduce.js
@@ -87,7 +92,6 @@ function main() {
   }
 
   run('compile v1 circuit', ['run', 'compile:circuit']);
-  run('development-only Groth16 setup', ['run', 'setup']);
   run('test suite', ['run', 'test']);
 
   if (!args.has('--skip-measure')) {
@@ -102,6 +106,9 @@ function main() {
   } else {
     log('skipping probing simulation (--skip-probing)');
   }
+
+  // F2: prove the run touched nothing outside logs/.
+  run('clean-tree check', ['run', 'check:clean']);
 
   log('');
   log('REPRODUCTION COMPLETE');

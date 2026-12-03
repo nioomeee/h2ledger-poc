@@ -2,11 +2,20 @@
 /*
  * DEVELOPMENT-ONLY Groth16 setup.
  *
- * This is not a production ceremony. The contribution entropy strings below are
- * public, fixed, and chosen for reproducibility. Anyone who reads this file can
- * reconstruct every contribution. The resulting key provides NO protection
- * against a setup compromise. Its only purpose is to produce a deterministic
- * test/reference artifact for this repository.
+ * This is not a production ceremony. It produces key material for tests and
+ * paper artifacts only and provides NO protection against a setup compromise.
+ *
+ * IMPORTANT - a run is NOT reproducible. snarkjs seeds every `contribute`
+ * step with 64 CSPRNG bytes before it mixes in the -e= strings below
+ * (node_modules/snarkjs/src/misc.js, getRandomRng), so each run yields a
+ * different key, a different verification_key.json and a different
+ * Verifier.sol. The committed key under keys/ is therefore the single source
+ * of truth, and it is what the test suite and the measurements use.
+ *
+ * Nothing tracked is modified by default: outputs go to build/ceremony/. Pass
+ * --write-repo to replace the committed key material. Doing so invalidates
+ * every recorded gas figure, so re-run `npm run measure` afterwards and commit
+ * keys/, contracts/Verifier.sol and the measurement logs together.
  *
  * The script performs:
  *   - powersoftau new bn128 12
@@ -15,9 +24,13 @@
  *   - Groth16 setup
  *   - three scripted zkey contributions
  *   - zkey verification against the r1cs and ptau
- *   - verification key export
- *   - Solidity verifier export
+ *   - verification key export and Solidity verifier export
  *   - SHA-256 hashes of every artifact
+ *
+ * Usage:
+ *   node scripts/setup-ceremony.js              # build only (safe)
+ *   node scripts/setup-ceremony.js --force      # rebuild ptau/zkey first
+ *   node scripts/setup-ceremony.js --write-repo # replace keys/ and Verifier.sol
  */
 'use strict';
 
@@ -29,13 +42,16 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const BUILD = path.join(ROOT, 'build', 'ceremony');
 const CIRCUIT_BUILD = path.join(ROOT, 'build', 'circuit');
+const OUT = path.join(BUILD, 'out');
 const KEYS = path.join(ROOT, 'keys');
 const CONTRACTS = path.join(ROOT, 'contracts');
 const LOG = path.join(ROOT, 'logs', 'ceremony.log');
 const SNARKJS = path.join(ROOT, 'node_modules', 'snarkjs', 'build', 'cli.cjs');
 const FORCE = process.argv.includes('--force');
+const WRITE_REPO = process.argv.includes('--write-repo');
 
 fs.mkdirSync(BUILD, { recursive: true });
+fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(KEYS, { recursive: true });
 fs.mkdirSync(CONTRACTS, { recursive: true });
 fs.mkdirSync(path.dirname(LOG), { recursive: true });
@@ -71,10 +87,25 @@ function sha256(file) {
   return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 }
 
+function rel(file) {
+  return path.relative(ROOT, file).replace(/\\/g, '/');
+}
+
+// Where each artifact lives once it has been written to the repository.
+const REPO_PATH = {
+  r1cs: 'keys/ThresholdProof.r1cs',
+  wasm: 'keys/ThresholdProof.wasm',
+  ptau: 'build/ceremony/pot12_final.ptau',
+  zkey: 'keys/ThresholdProof.zkey',
+  verificationKey: 'keys/verification_key.json',
+  verifier: 'contracts/Verifier.sol',
+};
+
 function main() {
-  log(`H2Ledger DEVELOPMENT-ONLY setup`);
+  log(`H2Ledger DEVELOPMENT-ONLY setup (write_repo=${WRITE_REPO})`);
   log(`timestamp=${new Date().toISOString()}`);
-  log(`warning=public fixed entropy; this is not a secure ceremony`);
+  log('warning=NOT reproducible: snarkjs mixes CSPRNG bytes into every contribution');
+  log('warning=development-only key; provides no security against a setup compromise');
   log('');
 
   const r1cs = path.join(CIRCUIT_BUILD, 'ThresholdProof.r1cs');
@@ -114,48 +145,102 @@ function main() {
     log(`reusing ${zkeyFinal}`);
   }
 
-  const vkeyPath = path.join(KEYS, 'verification_key.json');
-  const verifierPath = path.join(CONTRACTS, 'Verifier.sol');
-  run(['zkey', 'export', 'verificationkey', zkeyFinal, vkeyPath]);
-  run(['zkey', 'export', 'solidityverifier', zkeyFinal, verifierPath]);
+  const vkeyOut = path.join(OUT, 'verification_key.json');
+  const verifierOut = path.join(OUT, 'Verifier.sol');
+  run(['zkey', 'export', 'verificationkey', zkeyFinal, vkeyOut]);
+  run(['zkey', 'export', 'solidityverifier', zkeyFinal, verifierOut]);
 
-  const artifacts = {
+  const built = {
     r1cs: path.join(CIRCUIT_BUILD, 'ThresholdProof.r1cs'),
     wasm: path.join(CIRCUIT_BUILD, 'ThresholdProof_js', 'ThresholdProof.wasm'),
     ptau: ptauFinal,
     zkey: zkeyFinal,
-    verificationKey: vkeyPath,
-    verifier: verifierPath,
+    verificationKey: vkeyOut,
+    verifier: verifierOut,
   };
 
+  const circuitSource = path.join(ROOT, 'circuits', 'ThresholdProof.circom');
   const record = {
-    ceremony: 'DEVELOPMENT-ONLY; public fixed entropy; not production-grade',
-    warning: 'The contribution entropy is public. This setup provides no security against a setup compromise.',
+    ceremony:
+      'DEVELOPMENT-ONLY; not production-grade; not reproducible (snarkjs mixes CSPRNG into every contribution)',
+    warning:
+      'The -e= strings are public, but snarkjs also mixes 64 CSPRNG bytes into every contribution, so this run cannot be reconstructed. The committed key under keys/ is the single source of truth. This setup provides no security against a setup compromise.',
+    status: WRITE_REPO ? 'written-to-repo' : 'candidate-not-written',
     timestamp: new Date().toISOString(),
     circom: '2.2.3',
-    snarkjs: JSON.parse(fs.readFileSync(path.join(ROOT, 'node_modules', 'snarkjs', 'package.json'), 'utf8')).version,
+    snarkjs: JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'node_modules', 'snarkjs', 'package.json'), 'utf8'),
+    ).version,
     curve: 'bn128',
     ptauPower: 12,
     ptauSource: 'snarkjs powersoftau new bn128 12 (locally generated)',
-    contributors: ['dev-ptau-1', 'dev-ptau-2', 'dev-ptau-3', 'dev-zkey-1', 'dev-zkey-2', 'dev-zkey-3'],
+    contributors: [
+      'dev-ptau-1',
+      'dev-ptau-2',
+      'dev-ptau-3',
+      'dev-zkey-1',
+      'dev-zkey-2',
+      'dev-zkey-3',
+    ],
+    committedKey:
+      'keys/ThresholdProof.r1cs, keys/ThresholdProof.wasm and keys/ThresholdProof.zkey are committed so a fresh clone can run `npm ci && npm test`. The ptau stays in build/ and is only needed to regenerate the key.',
+    circuitSource: {
+      path: rel(circuitSource),
+      sha256: sha256(circuitSource),
+      bytes: fs.statSync(circuitSource).size,
+    },
     artifacts: {},
   };
-  for (const [name, file] of Object.entries(artifacts)) {
+
+  for (const [name, file] of Object.entries(built)) {
     record.artifacts[name] = {
-      path: path.relative(ROOT, file).replace(/\\/g, '/'),
+      path: REPO_PATH[name],
       sha256: sha256(file),
       bytes: fs.statSync(file).size,
     };
   }
-  fs.writeFileSync(path.join(KEYS, 'ceremony.json'), JSON.stringify(record, null, 2) + '\n');
+
+  const committedVkey = path.join(KEYS, 'verification_key.json');
+  const matchesCommitted =
+    fs.existsSync(committedVkey) && sha256(committedVkey) === record.artifacts.verificationKey.sha256;
+
+  if (WRITE_REPO) {
+    fs.copyFileSync(built.r1cs, path.join(KEYS, 'ThresholdProof.r1cs'));
+    fs.copyFileSync(built.wasm, path.join(KEYS, 'ThresholdProof.wasm'));
+    fs.copyFileSync(built.zkey, path.join(KEYS, 'ThresholdProof.zkey'));
+    fs.copyFileSync(vkeyOut, committedVkey);
+    fs.copyFileSync(verifierOut, path.join(CONTRACTS, 'Verifier.sol'));
+    fs.writeFileSync(path.join(KEYS, 'ceremony.json'), JSON.stringify(record, null, 2) + '\n');
+  } else {
+    fs.writeFileSync(
+      path.join(BUILD, 'ceremony.candidate.json'),
+      JSON.stringify(record, null, 2) + '\n',
+    );
+  }
 
   log('');
-  log('ARTIFACT HASHES');
+  log(`ARTIFACT HASHES (${record.status})`);
   for (const [name, info] of Object.entries(record.artifacts)) {
-    log(`${name}: sha256=${info.sha256} bytes=${info.bytes}`);
+    log(`${name}: sha256=${info.sha256} bytes=${info.bytes} -> ${info.path}`);
   }
-  log(`ceremony_record=${path.join(KEYS, 'ceremony.json')}`);
-  log(`log=${LOG}`);
+  log(`circuitSource: sha256=${record.circuitSource.sha256} bytes=${record.circuitSource.bytes} -> ${record.circuitSource.path}`);
+  log(`committed_key_match=${matchesCommitted ? 'yes' : 'no'}`);
+
+  if (WRITE_REPO) {
+    log('wrote=keys/ThresholdProof.r1cs keys/ThresholdProof.wasm keys/ThresholdProof.zkey keys/verification_key.json keys/ceremony.json contracts/Verifier.sol');
+    log('next=run `npm run measure` and commit keys/, contracts/Verifier.sol and the measurement logs together');
+  } else {
+    log(`candidate=${rel(path.join(BUILD, 'ceremony.candidate.json'))}`);
+    log('wrote=nothing tracked (pass --write-repo to replace keys/ and contracts/Verifier.sol)');
+    log(
+      `note=${
+        matchesCommitted
+          ? 'this run reproduced the committed key'
+          : 'this run produced a DIFFERENT key than the committed one, which is expected'
+      }`,
+    );
+  }
+  log(`log=${rel(LOG)}`);
 }
 
 main();

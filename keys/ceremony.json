@@ -1,6 +1,7 @@
 {
-  "ceremony": "DEVELOPMENT-ONLY; public fixed entropy; not production-grade",
-  "warning": "The contribution entropy is public. This setup provides no security against a setup compromise.",
+  "ceremony": "DEVELOPMENT-ONLY; not production-grade; not reproducible (snarkjs mixes CSPRNG into every contribution)",
+  "warning": "The -e= strings are public, but snarkjs also mixes 64 CSPRNG bytes into every contribution, so this run cannot be reconstructed. The committed key under keys/ is the single source of truth. This setup provides no security against a setup compromise.",
+  "status": "written-to-repo",
   "timestamp": "2026-12-03T16:34:44.677Z",
   "circom": "2.2.3",
   "snarkjs": "0.7.6",

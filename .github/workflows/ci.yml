@@ -35,9 +35,6 @@ jobs:
       - name: Compile v1 circuit
         run: npm run compile:circuit
 
-      - name: Development-only Groth16 setup
-        run: npm run setup
-
       - name: Test
         run: npm test
 
@@ -49,6 +46,9 @@ jobs:
 
       - name: Cost-of-probing simulation
         run: npm run simulate:probing
+
+      - name: Clean tree check (F2)
+        run: npm run check:clean
 
       - name: Upload logs
         if: always()
