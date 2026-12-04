@@ -142,7 +142,9 @@ prototype regression. Output is appended to `logs/reproduce.log`.
 
 ## Recorded results
 
-All numbers below are from `logs/measurements.json` on a local Hardhat network
+All numbers below are from the committed logs in `logs/` — primarily
+`logs/measurements.json`, plus `logs/r1cs-info.log` and `logs/fiat-cost.log` —
+recorded on a local Hardhat network
 (chain id 31337, cancun, solc 0.8.28, optimizer 200). They are **not** mainnet
 numbers. The host was a 13th Gen Intel Core i7-13650HX with 20 logical cores,
 16.9 GB RAM, Node 24.15.0, on Windows.
@@ -152,24 +154,31 @@ numbers. The host was a 13th Gen Intel Core i7-13650HX with 20 logical cores,
 | Circuit constraints (total) | 198 (193 non-linear) | `logs/r1cs-info.log` |
 | Circuit wires | 202 | `logs/r1cs-info.log` |
 | Public inputs / outputs | 6 / 0 | `logs/r1cs-info.log` |
-| Verifier deployment gas | 445,821 | `logs/measurements.json` |
-| Settlement deployment gas | 1,502,338 | `logs/measurements.json` |
-| Verifier call gas (measurement harness) | 252,485 | `logs/measurements.json` |
-| `createOrder` gas, median (n=32) | 184,244 | `logs/measurements.json` |
-| Valid `submitThresholdProof` gas, median (n=32) | 297,825 | `logs/measurements.json` |
-| Failed-proof revert gas (well-formed) | 264,941 | `logs/measurements.json` |
-| Malformed-proof revert gas (3,000,000 gas limit) | 2,909,311 | `logs/measurements.json` |
-| `cancelOrder` / forfeit gas | 86,018 | `logs/measurements.json` |
-| `refundExpired` gas | 56,065 | `logs/measurements.json` |
-| Witness generation, median (n=32) | 9.565 ms | `logs/measurements.json` |
-| Groth16 proving, median (n=32) | 32.067 ms | `logs/measurements.json` |
-| Off-chain verification, median (n=32) | 7.743 ms | `logs/measurements.json` |
+| Verifier deployment gas | 445,773 | `logs/measurements.json` |
+| Settlement deployment gas | 1,536,308 | `logs/measurements.json` |
+| Verifier call gas (measurement harness) | 252,497 | `logs/measurements.json` |
+| `createOrder` gas, median (n=32) | 184,266 | `logs/measurements.json` |
+| Valid `submitThresholdProof` gas, median (n=32) | 297,745 | `logs/measurements.json` |
+| Failed-proof revert gas (well-formed) | 264,813 | `logs/measurements.json` |
+| Malformed-proof revert gas (3,000,000 gas limit) | 2,909,308 | `logs/measurements.json` |
+| `cancelOrder` / forfeit gas | 86,040 | `logs/measurements.json` |
+| `refundExpired` gas | 56,068 | `logs/measurements.json` |
+| Witness generation, median (n=32) | 9.632 ms | `logs/measurements.json` |
+| Groth16 proving, median (n=32) | 31.662 ms | `logs/measurements.json` |
+| Off-chain verification, median (n=32) | 6.811 ms | `logs/measurements.json` |
 | Proof size, canonical | 256 bytes | Groth16/BN254 |
 | Submit calldata (proof + order id + 6 signals) | 480 bytes | `logs/measurements.json` |
 
+Valid submissions ranged 297,709–314,845 gas (median 297,745, mean 298,272.3);
+the max is the first submission's cold-storage outlier. Off-chain timings are
+host- and run-dependent: on this host two complete runs gave proving medians of
+31.556 ms and 31.662 ms and verification medians of 6.966 ms and 6.811 ms
+(`logs/fixes/F2-green-reproduce.log`, `logs/fixes/F8-green-reproduce.log`).
+Treat timing as an order of magnitude, not a guarantee.
+
 At an **assumed** 30 gwei and ETH/USD 3000, the median successful submission is
 about **$26.80**; the verifier call alone is about **$22.72**; settlement
-deployment is about **$135.21**. Gas price and ETH/USD are inputs, not observed
+deployment is about **$138.27**. Gas price and ETH/USD are inputs, not observed
 market data. See `logs/fiat-cost.log`.
 
 ## Tests

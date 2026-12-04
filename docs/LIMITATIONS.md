@@ -149,7 +149,7 @@ implemented. They need author approval because they change the commercial flow.
 
 - A malformed proof can consume a large amount of gas before reverting. In the
   recorded run, an off-curve G1 coordinate with a 3,000,000 gas limit consumed
-  2,909,311 gas. The submitter pays, so this is self-griefing unless a relayer or
+  2,909,308 gas. The submitter pays, so this is self-griefing unless a relayer or
   subsidy pays. The contract does not cap forwarded gas.
 - The verifier call is a pairing check. Gas can vary with input validity and EVM
   implementation.

@@ -62,7 +62,7 @@ without adding Groth16 binding.
 
 ## 4. Tests
 
-`npm test` recorded 13 circuit tests and 27 Hardhat tests, all passing
+`npm test` recorded 19 circuit tests and 43 Hardhat tests, all passing
 (`logs/tests.log`). The tests are behavioral, not a proof. Coverage includes:
 
 - false statement and range boundaries;
