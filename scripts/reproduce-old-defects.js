@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /*
  * Reproduces the three old-circuit defects recorded in the mission brief.
- * Every command and its output is appended to logs/old-defects.log.
+ * Every command and its output is written to build/old/old-defects.log, which is
+ * not tracked. Run `npm run test:old:publish` to refresh the tracked copy at
+ * logs/old-defects.log explicitly.
  *
  * This script intentionally compiles the OLD committed circuit
  * (circuits/credit_proof.circom). It is a regression fixture, not the v1 circuit.
@@ -14,7 +16,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const BUILD = path.join(ROOT, 'build', 'old');
-const LOG = path.join(ROOT, 'logs', 'old-defects.log');
+const LOG = path.join(BUILD, 'old-defects.log');
 const CIRCOM = path.join(ROOT, 'tools', 'bin', process.platform === 'win32' ? 'circom.exe' : 'circom');
 const SNARKJS = path.join(ROOT, 'node_modules', 'snarkjs', 'build', 'cli.cjs');
 

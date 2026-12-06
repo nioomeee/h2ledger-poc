@@ -12,6 +12,7 @@
     "test": "node --test --test-force-exit \"test/circuit/*.test.js\" && hardhat test",
     "test:circuit": "node --test --test-force-exit \"test/circuit/*.test.js\"",
     "test:old": "node scripts/reproduce-old-defects.js",
+    "test:old:publish": "node scripts/publish-old-defects.js",
     "measure": "hardhat run scripts/measure.js",
     "fiat": "node scripts/fiat-cost.js",
     "simulate:probing": "hardhat run scripts/probing-simulation.js",

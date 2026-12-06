@@ -1,5 +1,5 @@
 H2Ledger OLD-CIRCUIT DEFECT REPRODUCTION
-timestamp=2026-12-03T21:06:23.522Z
+timestamp=2026-12-06T23:30:56.717Z
 node=v24.15.0
 platform=win32 x64
 
@@ -99,4 +99,4 @@ SUMMARY
 DEFECT_1_UNCONSTRAINED_OUTPUT=REPRODUCED
 DEFECT_2_NO_RANGE_CHECK=REPRODUCED
 DEFECT_2B_ACTUAL_2_POW_64=REPRODUCED
-log=C:\Users\nioom\h2ledger-poc\logs\old-defects.log
+log=C:\Users\nioom\h2ledger-poc\build\old\old-defects.log

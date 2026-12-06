@@ -227,8 +227,11 @@ The old circuit and old generated artifacts are preserved only as a regression
 fixture. `logs/old-defects.log` records three verified failures of the old
 circuit, and `logs/old-abi.log` records the old verifier/README ABI mismatch.
 `docs/OLD_DEFECTS.md` maps the brief's defect list to the evidence and the v1
-change. Old generated proof files and the old hand-written gas script were
-removed because they encoded the defective circuit and untraceable numbers.
+change. `npm run test:old` writes `build/old/old-defects.log` and does not touch
+tracked files; run `npm run test:old:publish` to refresh the tracked copy at
+`logs/old-defects.log`. Old generated proof files and the old hand-written gas
+script were removed because they encoded the defective circuit and untraceable
+numbers.
 
 ## Licensing
 
