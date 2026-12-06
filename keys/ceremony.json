@@ -1,0 +1,57 @@
+{
+  "ceremony": "DEVELOPMENT-ONLY; not production-grade; not reproducible (snarkjs mixes CSPRNG into every contribution)",
+  "warning": "The -e= strings are public, but snarkjs also mixes 64 CSPRNG bytes into every contribution, so this run cannot be reconstructed. The committed key under keys/ is the single source of truth. This setup provides no security against a setup compromise.",
+  "status": "written-to-repo",
+  "timestamp": "2026-12-03T16:34:44.677Z",
+  "circom": "2.2.3",
+  "snarkjs": "0.7.6",
+  "curve": "bn128",
+  "ptauPower": 12,
+  "ptauSource": "snarkjs powersoftau new bn128 12 (locally generated)",
+  "contributors": [
+    "dev-ptau-1",
+    "dev-ptau-2",
+    "dev-ptau-3",
+    "dev-zkey-1",
+    "dev-zkey-2",
+    "dev-zkey-3"
+  ],
+  "committedKey": "keys/ThresholdProof.r1cs, keys/ThresholdProof.wasm and keys/ThresholdProof.zkey are committed so a fresh clone can run `npm ci && npm test`. The ptau stays in build/ and is only needed to regenerate the key.",
+  "circuitSource": {
+    "path": "circuits/ThresholdProof.circom",
+    "sha256": "98d89f73edf6fa276bd85dccd6fe1f4aef99e3c53f2bd49d623b3c9c745fc2dc",
+    "bytes": 2174
+  },
+  "artifacts": {
+    "r1cs": {
+      "path": "keys/ThresholdProof.r1cs",
+      "sha256": "4bf24a03f3205889a80a212f157b8faceaab7c824a1de0cab69a762cb4822c5a",
+      "bytes": 32220
+    },
+    "wasm": {
+      "path": "keys/ThresholdProof.wasm",
+      "sha256": "bc250c98a567115347146ed20c21cb03f03fe632578d86c76d5a8718dea1db5a",
+      "bytes": 38203
+    },
+    "ptau": {
+      "path": "build/ceremony/pot12_final.ptau",
+      "sha256": "f1b175bd38fadd1b4523e9f05c5aba5b1a91fc9450342e15aea6c5b2165e46e5",
+      "bytes": 4723076
+    },
+    "zkey": {
+      "path": "keys/ThresholdProof.zkey",
+      "sha256": "396cf88aaf2a98d79603fed340bd2dcb2948f7477eb900c6a88611c2e004a4bf",
+      "bytes": 108888
+    },
+    "verificationKey": {
+      "path": "keys/verification_key.json",
+      "sha256": "05da090625f18d09476a38e494e2eab6c633e1a77ac46fed917ace0027913de4",
+      "bytes": 3836
+    },
+    "verifier": {
+      "path": "contracts/Verifier.sol",
+      "sha256": "08a174f60421566429fd8bb0a0f4453d67600aee9329d2e03679eac01177947e",
+      "bytes": 9000
+    }
+  }
+}

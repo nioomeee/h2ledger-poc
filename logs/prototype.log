@@ -1,0 +1,25 @@
+﻿valid_a_gt_t: witness=OK expected=OK PASS
+valid_a_eq_t: witness=OK expected=OK PASS
+valid_a_zero_t_zero: witness=OK expected=OK PASS
+valid_a_max_t_max: witness=OK expected=OK PASS
+invalid_a_lt_t: witness=FAIL expected=FAIL PASS
+  ERROR:  4 Error in template ThresholdProof_3 line: 26
+invalid_a_2_64: witness=FAIL expected=FAIL PASS
+  Error in template ThresholdProof_3 line: 18
+invalid_t_2_64: witness=FAIL expected=FAIL PASS
+  Error in template ThresholdProof_3 line: 21
+invalid_t_p_minus_1: witness=FAIL expected=FAIL PASS
+  Error in template ThresholdProof_3 line: 21
+invalid_a_p_minus_1: witness=FAIL expected=FAIL PASS
+  Error in template ThresholdProof_3 line: 18
+prove valid: OK
+public.json=[
+ "3000",
+ "1",
+ "161",
+ "31337",
+ "178",
+ "1"
+]
+verify valid: OK
+verify tampered orderId: REJECTED status=1

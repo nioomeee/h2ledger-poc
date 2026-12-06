@@ -1,0 +1,13 @@
+# Licensing for this directory
+
+The Circom sources and the checked-in old R1CS/symbol files in this directory are
+MIT-licensed, consistent with the root `LICENSE`.
+
+`circomlib` (a dependency, not vendored here) is licensed under GPL-3.0. The
+compiled circuit links against circomlib templates. The repository does not
+redistribute circomlib source; `npm ci` installs it. If you redistribute a
+compiled artifact, review the circomlib license and the GPL-3.0 verifier notice in
+`contracts/LICENSE`.
+
+The old `credit_proof.circom` is kept only as a regression fixture for
+`npm run test:old`. It is not the v1 circuit.

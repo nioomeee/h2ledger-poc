@@ -1,0 +1,94 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install pinned Circom
+        run: npm run install:circom
+
+      - name: Record environment
+        run: npm run env
+
+      - name: Reproduce old defects
+        run: npm run test:old
+
+      - name: Compile v1 circuit
+        run: npm run compile:circuit
+
+      - name: Test
+        run: npm test
+
+      - name: Measure
+        run: npm run measure
+
+      - name: Fiat illustration
+        run: npm run fiat
+
+      - name: Cost-of-probing simulation
+        run: npm run simulate:probing
+
+      - name: Clean tree check (F2)
+        run: npm run check:clean
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: h2ledger-logs
+          path: logs/
+          if-no-files-found: warn
+
+  slither-advisory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Slither
+        run: pip install slither-analyzer==0.11.3
+
+      - name: Run Slither
+        run: |
+          mkdir -p logs
+          slither . --filter-paths "node_modules|contracts/mocks" > logs/slither-ci.log 2>&1 || true
+
+      - name: Upload Slither log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: h2ledger-slither
+          path: logs/slither-ci.log
+          if-no-files-found: warn

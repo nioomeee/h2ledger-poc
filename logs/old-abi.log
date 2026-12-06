@@ -1,0 +1,12 @@
+OLD ABI / PUBLIC SIGNAL MISMATCH
+
+contracts/Verifier.sol:
+    function verifyProof(uint[2] calldata _pA, uint[2][2] calldata _pB, uint[2] calldata _pC, uint[2] calldata _pubSignals) public view returns (bool) {
+
+README.md:
+        uint[1] calldata _pubSignals
+        require(_pubSignals[0] == order.threshold, "Threshold mismatch");
+
+keys/verification_key.json nPublic=2
+
+Interpretation: snarkjs orders outputs first, so the old verifier expects [isValid, threshold]. The README example passes uint[1] and compares _pubSignals[0] to threshold, which is the isValid bit, not the threshold.

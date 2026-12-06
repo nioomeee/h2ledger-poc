@@ -1,16 +1,37 @@
 {
   "name": "h2ledger-poc",
-  "version": "0.1.0",
-  "description": "Privacy-Preserving Green Hydrogen Credits PoC using Groth16",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproducible H2Ledger reference implementation: Groth16 threshold proof plus hardened settlement contract",
+  "license": "MIT",
   "scripts": {
-    "verify": "snarkjs groth16 verify keys/verification_key.json proofs/public_pass.json proofs/proof_pass.json",
-    "metrics": "node scripts/verify_metrics.js"
+    "env": "node scripts/print-environment.js",
+    "install:circom": "node scripts/install-circom.js",
+    "compile:circuit": "node scripts/compile-circuit.js",
+    "setup": "node scripts/setup-ceremony.js",
+    "test": "node --test --test-force-exit \"test/circuit/*.test.js\" && hardhat test",
+    "test:circuit": "node --test --test-force-exit \"test/circuit/*.test.js\"",
+    "test:old": "node scripts/reproduce-old-defects.js",
+    "measure": "hardhat run scripts/measure.js",
+    "fiat": "node scripts/fiat-cost.js",
+    "simulate:probing": "hardhat run scripts/probing-simulation.js",
+    "check:clean": "node scripts/check-clean-tree.js",
+    "reproduce": "node scripts/reproduce.js"
   },
-  "keywords": [
-    "zk-snarks",
-    "groth16",
-    "circom",
-    "privacy"
-  ],
-  "license": "MIT"
+  "dependencies": {
+    "@openzeppelin/contracts": "5.4.0",
+    "circomlib": "2.0.5",
+    "snarkjs": "0.7.6"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "2.0.8",
+    "@nomicfoundation/hardhat-ethers": "3.1.0",
+    "chai": "4.5.0",
+    "ethers": "6.15.0",
+    "hardhat": "2.26.3",
+    "solc": "0.8.28"
+  }
 }

@@ -1,0 +1,32 @@
+﻿Compiled 1 Solidity file successfully (evm target: cancun).
+
+
+  F3: expiry boundary (live while now < expiry, expired when now >= expiry)
+    at expiry - 1 (live)
+      Γ£ö submit succeeds
+      Γ£ö cancel succeeds
+      Γ£ö refund reverts with "not expired"
+    at expiry (expired)
+      Γ£ö submit reverts with "order expired"
+      Γ£ö cancel reverts with "expired; use refundExpired"
+      Γ£ö refund succeeds
+    at expiry + 1 (expired)
+      Γ£ö submit reverts with "order expired"
+      Γ£ö cancel reverts with "expired; use refundExpired"
+      Γ£ö refund succeeds
+
+  F5: registry epoch bound (epoch < SNARK_SCALAR_FIELD)
+    constructor
+      Γ£ö accepts epoch = r - 1
+      Γ£ö rejects epoch = r
+      Γ£ö rejects epoch = r + 1
+    setRegistryEpoch
+      Γ£ö accepts epoch = r - 1
+      Γ£ö rejects epoch = r
+      Γ£ö rejects epoch = r + 1
+    submissions remain possible after a max valid epoch
+      Γ£ö a proof verifies at epoch r - 1 (98ms)
+
+
+  16 passing (2s)
+

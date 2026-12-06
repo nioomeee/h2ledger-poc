@@ -1,0 +1,169 @@
+F1 verification under WSL Ubuntu (documented Node 24 toolchain)
+date=2026-12-03T20:38:53+00:00
+uname=Linux pyrus 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025 x86_64 GNU/Linux
+system_node=v20.20.2
+--- installing Node v24.15.0 ---
+using_node=v24.15.0 using_npm=11.12.1 git=git version 2.53.0
+source_commit=3ae29a1f613dbced67c65fdffdbc8017747f02df
+--- clone ---
+Cloning into '/home/niomi/h2ledger-f1-wsl'...
+done.
+--- build/ present after clone? ---
+build/ absent (expected)
+keys/: ThresholdProof.r1cs ThresholdProof.wasm ThresholdProof.zkey ceremony.json verification_key.json 
+--- git status after clone (must be empty) ---
+--- npm ci ---
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+
+added 282 packages, and audited 283 packages in 4s
+
+69 packages are looking for funding
+  run `npm fund` for details
+
+23 vulnerabilities (10 low, 3 moderate, 10 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm ci exit=0
+--- npm test ---
+
+> h2ledger-poc@1.0.0 test
+> node --test --test-force-exit "test/circuit/*.test.js" && hardhat test
+
+▶ committed development key material (F1)
+  ✔ commits every artifact the test suite reads (0.661989ms)
+  ✔ records matching hashes and committed paths in keys/ceremony.json (0.781295ms)
+  ✔ records the circuit source the key was generated from (0.150577ms)
+  ﹣ matches a locally compiled r1cs when build/circuit exists (0.197362ms) # no build/circuit to compare against (fresh clone)
+  ✔ embeds the committed verification key in contracts/Verifier.sol (0.364767ms)
+  ✔ proves and verifies using only committed key material (294.559437ms)
+(node:15949) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ committed development key material (F1) (297.483184ms)
+▶ ThresholdProof circuit
+  ✔ has the expected R1CS shape (320.11649ms)
+  ✔ accepts actual > threshold (261.54111ms)
+  ✔ accepts actual == threshold (54.274953ms)
+  ✔ accepts zero >= zero (51.259162ms)
+  ✔ accepts max64 >= max64 (50.854628ms)
+ERROR:  4 Error in template ThresholdProof_3 line: 57
+
+  ✔ rejects at witness generation: actual < threshold (old false statement) (5.878733ms)
+ERROR:  4 Error in template Num2Bits_0 line: 38
+Error in template ThresholdProof_3 line: 46
+
+  ✔ rejects at witness generation: actual = 2^64 (4.260852ms)
+ERROR:  4 Error in template Num2Bits_0 line: 38
+Error in template ThresholdProof_3 line: 49
+
+  ✔ rejects at witness generation: threshold = 2^64 (4.270482ms)
+ERROR:  4 Error in template Num2Bits_0 line: 38
+Error in template ThresholdProof_3 line: 49
+
+  ✔ rejects at witness generation: threshold = p-1 (4.005738ms)
+ERROR:  4 Error in template Num2Bits_0 line: 38
+Error in template ThresholdProof_3 line: 46
+
+  ✔ rejects at witness generation: actual = p-1 (3.995141ms)
+  ✔ rejects every mutated public input (99.252075ms)
+(node:15950) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✔ rejects a tampered proof (42.733755ms)
+  ✔ rejects a tampered witness binary (343.90734ms)
+✔ ThresholdProof circuit (1248.079018ms)
+ℹ tests 19
+ℹ suites 2
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 1343.101754
+Downloading compiler 0.8.28
+Warning: Function state mutability can be restricted to view
+  --> contracts/mocks/VerifierHarness.sol:17:5:
+   |
+17 |     function verify(
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Compiled 22 Solidity files successfully (evm target: cancun).
+
+
+  H2LedgerSettlement governance and configuration
+    ✔ restricts configuration to the owner
+    ✔ updates the probe deposit for future orders only
+    ✔ rejects a zero probe deposit
+    ✔ advances the registry epoch and invalidates proofs for the old epoch (334ms)
+    ✔ requires the registry epoch to increase monotonically
+    ✔ routes future forfeited deposits to the updated treasury
+    ✔ validates constructor arguments
+
+  H2LedgerSettlement escrow conservation (randomized stateful test)
+    ✔ keeps contract balance equal to the sum of open orders (295ms)
+
+  F5: registry epoch bound (epoch < SNARK_SCALAR_FIELD)
+    constructor
+      ✔ accepts epoch = r - 1
+      ✔ rejects epoch = r
+      ✔ rejects epoch = r + 1
+    setRegistryEpoch
+      ✔ accepts epoch = r - 1
+      ✔ rejects epoch = r
+      ✔ rejects epoch = r + 1
+    submissions remain possible after a max valid epoch
+      ✔ a proof verifies at epoch r - 1 (97ms)
+
+  F3: expiry boundary (live while now < expiry, expired when now >= expiry)
+    at expiry - 1 (live)
+      ✔ submit succeeds
+      ✔ cancel succeeds
+      ✔ refund reverts with "not expired"
+    at expiry (expired)
+      ✔ submit reverts with "order expired"
+      ✔ cancel reverts with "expired; use refundExpired"
+      ✔ refund succeeds
+    at expiry + 1 (expired)
+      ✔ submit reverts with "order expired"
+      ✔ cancel reverts with "expired; use refundExpired"
+      ✔ refund succeeds
+
+  H2LedgerSettlement proof binding and token handling
+    ✔ rejects a proof generated for a different order id (62ms)
+    ✔ rejects mutation of each public signal (57ms)
+    ✔ rejects a valid proof whose public signals were replaced with another order (59ms)
+    ✔ rejects a malformed proof (53ms)
+    ✔ direct verifier call proves the generated ABI and signal order (57ms)
+    ✔ blocks a reentrant createOrder from a malicious token
+    ✔ rejects a fee-on-transfer pull
+    ✔ rejects a fee-on-transfer push and leaves the order open (93ms)
+    ✔ rejects a false-returning token
+
+  H2LedgerSettlement core lifecycle
+    ✔ fulfils an order with a valid proof and returns the deposit to the buyer (64ms)
+    ✔ accepts actualAmount == threshold and the 64-bit boundary (112ms)
+    ✔ rejects a second fulfilment of the same order (58ms)
+    ✔ refunds payment + deposit after expiry and rejects proof submission after expiry (57ms)
+    ✔ cancels before expiry, refunds payment, and forfeits the deposit to treasury
+    ✔ rejects cancellation after expiry and refund before expiry
+    ✔ rejects cancellation by anyone other than the buyer
+    ✔ validates order creation inputs
+    ✔ rejects a proof submitted by someone other than the order supplier (51ms)
+    ✔ fails with an insufficient gas limit and succeeds on retry (122ms)
+
+
+  43 passing (3s)
+
+npm test exit=0
+--- git status after test (must be empty) ---
+--- commit of clone ---
+3ae29a1f613dbced67c65fdffdbc8017747f02df
+WSL VERIFICATION COMPLETE
