@@ -1,0 +1,94 @@
+H2Ledger settlement deployment comparison
+recorded=2026-12-07
+purpose=explain the settlement deployment gas change from 1,502,338 to 1,536,308
+
+Identical settings for every run
+  solc=0.8.28
+  optimizer={"enabled":true,"runs":200}
+  evmVersion=cancun
+  network=hardhat chainId=31337 hardfork=cancun
+  signer/nonce order: nonce0 MockERC20, nonce1 Groth16Verifier, nonce2 H2LedgerSettlement
+  constructor args: (token, verifier, treasury=signer[4], 1e18, 1)
+
+Addresses are identical at every commit because the signer key and nonce order are
+fixed:
+  tokenAddress=0x5FbDB2315678afecb367f032d93F642f64180aa3
+  verifierAddress=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+  settlementAddress=0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+
+Command in each detached worktree:
+  GAS_LABEL=<commit> npx hardhat run scripts/deploy-gas.js
+
+--- fee8b91 (pre-F3, pre-F5) ---
+label=fee8b91
+solc=0.8.28
+optimizer={"enabled":true,"runs":200}
+evmVersion=cancun
+tokenAddress=0x5FbDB2315678afecb367f032d93F642f64180aa3
+verifierAddress=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+settlementAddress=0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+settlementGasUsed=1502338
+settlementBytecodeBytes=6022
+verifierGasUsed=445821
+verifierBytecodeBytes=1816
+
+--- 9e77619 (F3: expiry boundary) ---
+label=9e77619
+solc=0.8.28
+optimizer={"enabled":true,"runs":200}
+evmVersion=cancun
+tokenAddress=0x5FbDB2315678afecb367f032d93F642f64180aa3
+verifierAddress=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+settlementAddress=0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+settlementGasUsed=1502350
+settlementBytecodeBytes=6022
+verifierGasUsed=445821
+verifierBytecodeBytes=1816
+
+--- f8fdaf0 (F5: registry epoch bound) ---
+label=f8fdaf0
+solc=0.8.28
+optimizer={"enabled":true,"runs":200}
+evmVersion=cancun
+tokenAddress=0x5FbDB2315678afecb367f032d93F642f64180aa3
+verifierAddress=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+settlementAddress=0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+settlementGasUsed=1536308
+settlementBytecodeBytes=6172
+verifierGasUsed=445821
+verifierBytecodeBytes=1816
+
+--- HEAD ---
+label=HEAD
+solc=0.8.28
+optimizer={"enabled":true,"runs":200}
+evmVersion=cancun
+tokenAddress=0x5FbDB2315678afecb367f032d93F642f64180aa3
+verifierAddress=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+settlementAddress=0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+settlementGasUsed=1536308
+settlementBytecodeBytes=6172
+verifierGasUsed=445773
+verifierBytecodeBytes=1816
+
+Summary
+  fee8b91  settlement 1,502,338 gas / 6,022 bytes
+  9e77619  settlement 1,502,350 gas / 6,022 bytes  (F3: +12 gas, same size)
+  f8fdaf0  settlement 1,536,308 gas / 6,172 bytes  (F5: +33,958 gas, +150 bytes)
+  HEAD     settlement 1,536,308 gas / 6,172 bytes  (no change from F5)
+
+The whole increase appears at f8fdaf0, the F5 commit. Between 9e77619 and f8fdaf0
+the only source change is 9 added lines in contracts/H2LedgerSettlement.sol:
+
+  contracts/H2LedgerSettlement.sol | 9 +++++++++
+  1 file changed, 9 insertions(+)
+
+They add the SNARK_SCALAR_FIELD constant and two requires. The runtime bytecode
+grows by 150 bytes, and code deposit alone costs 200 gas per byte:
+150 * 200 = 30,000 gas, with the rest from constructor execution.
+
+The verifier deployment gas does not explain the settlement change: it is 445,821
+at fee8b91, 9e77619 and f8fdaf0, and only changes to 445,773 at HEAD. The
+settlement is already at 1,536,308 gas at f8fdaf0, where the verifier is still
+445,821. The later verifier change therefore affects the verifier, not the
+settlement deployment gas.
