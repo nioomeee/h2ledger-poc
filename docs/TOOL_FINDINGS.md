@@ -1,54 +1,175 @@
-# Slither Tool Findings
+# Slither tool findings: per-finding triage
 
-## Analysis Summary
-- **Analyzer:** Slither (v0.11.3)
-- **Contracts analyzed:** 22
-- **Findings:** 75 results (informational + warnings + notes)
-- **Network:** main branch reference-v1-fixes
+## Run metadata
 
-## Key Findings by Category
+| Field | Value |
+|---|---|
+| Tool | Slither 0.11.3 |
+| Command | `slither . --filter-paths "node_modules"` |
+| Raw output | `logs/slither.log` |
+| Contracts analysed | 24 |
+| Detectors | 100 |
+| Results | 67 |
+| Slither exit code | 1 (findings present) |
 
-### Dangerous Strict Equalities (2 findings)
-- `H2LedgerSettlement._pullExact()` - fee-on-transfer unsupported pattern
-- `H2LedgerSettlement._pushExact()` - fee-on-transfer unsupported pattern
+The previous committed log (`logs/slither.log` before this run) analysed 21
+contracts and reported 63 results with `contracts/mocks` filtered out. This run
+includes the mocks, so the delta is 4 findings, all located in test-only mock
+contracts (F-03, F-04, F-05, F-07 below). The two F4 mocks added for this branch
+(`BlacklistingERC20`, `PausableERC20`) produce no findings.
 
-### Block Timestamp Comparisons (5 findings)
-- `H2LedgerSettlement.createOrder()` - expiry > block.timestamp (future check)
-- `H2LedgerSettlement.submitThresholdProof()` - block.timestamp < order.expiry (expired check)
-- `H2LedgerSettlement.cancelOrder()` - block.timestamp < order.expiry (expired check)
-- `H2LedgerSettlement.refundExpired()` - block.timestamp >= order.expiry (not expired check)
+Triage states used below:
 
-### Assembly Usage (4 findings)
-- `Groth16Verifier.verifyProof` - inline assembly
-- `Groth16Verifier.verifyProof.asm_0.checkField()` - assembly
-- `Groth16Verifier.verifyProof.asm_0.g1_mulAccC()` - assembly
-- `Groth16Verifier.verifyProof.asm_0.checkPairing()` - assembly
+- **FALSE POSITIVE**: the detector result is real but not a defect in deployed code.
+- **ACCEPTED**: the behaviour is intentional; the residual risk is stated.
+- **FIXED**: a code change on this branch addressed the result. There are none in
+  this set; every current result is generated-verifier output, intentional
+  behaviour, or a test-only mock.
 
-### Write-After-Write (1 finding)
-- `FeeOnTransferERC20._inTransferFrom` - written twice
+## Findings
 
-### Missing Zero-Address Validation (2 findings)
-- `Ownable2Step.transferOwnership()` - lacks zero-check on _pendingOwner
-- `ReentrantERC20.setReentry()` - lacks zero-check on target
+### Incorrect return in assembly (3)
 
-### Reentrancy (1 finding)
-- `ReentrantERC20.transferFrom()` - reentrancy vulnerability
+| ID | Location | Triage | Reason |
+|---|---|---|---|
+| F-01 | `Groth16Verifier.verifyProof` calls `asm_0.checkField`, halting `return(0,0x20)` | FALSE POSITIVE | The halt is the generated verifier's failure path. It returns 0 rather than reverting, and the malformed-proof test asserts that submission is rejected. |
+| F-02 | `Groth16Verifier.verifyProof` calls `asm_0.checkPairing`, halting `return(0,0x20)` | FALSE POSITIVE | Same generated failure path as F-01. |
+| F-03 | `Groth16Verifier.verifyProof.asm_0.checkPairing` calls `g1_mulAccC`, halting `return(0,0x20)` | FALSE POSITIVE | Same generated failure path as F-01. |
 
-### Different Solidity Versions (1 finding)
-- 6+ different pragma versions across dependencies and contracts
+### Dangerous strict equality (2)
 
-### Naming Conventions (many findings)
-- 60+ parameters/constants not matching mixedCase or UPPER_CASE_WITH_UNDERSCORES conventions
+| ID | Location | Triage | Reason |
+|---|---|---|---|
+| F-04 | `H2LedgerSettlement._pullExact`, `afterBalance - beforeBalance == amount` | ACCEPTED | Exactness is the guard that rejects fee-on-transfer and rebasing tokens. Risk: such tokens are unsupported, which is documented in `docs/LIMITATIONS.md`. |
+| F-05 | `H2LedgerSettlement._pushExact`, `afterBalance - beforeBalance == amount` | ACCEPTED | Same guard on the outgoing leg. Risk: a token that changes balances on transfer makes the order unfulfillable until it is refunded after expiry. |
 
-### Low-Level Calls (1 finding)
-- `ReentrantERC20.transferFrom()` - uses .call()
+### Write-after-write (1)
 
-### Missing Inheritance (1 finding)
-- `Groth16Verifier` should inherit from `IGroth16Verifier`
+| ID | Location | Triage | Reason |
+|---|---|---|---|
+| F-06 | `FeeOnTransferERC20._inTransferFrom` written `true` then `false` | FALSE POSITIVE | Test-only mock. The flag classifies whether the current transfer is a pull or a push so the mock can charge a fee on one leg. It holds no funds and is not deployed by the settlement. |
 
-## Notes
-- All findings are consistent with the v1 codebase known limitations.
-- No critical or high-severity vulnerabilities detected; findings are primarily informational/style.
-- Fee-on-transfer tokens and block timestamp comparisons are documented design choices.
-- Assembly usage is required for Groth16 pairing check functionality.
-- Test counts: 19 circuit tests and 45 Hardhat tests = 64 total.
+### Missing zero-address validation (1)
+
+| ID | Location | Triage | Reason |
+|---|---|---|---|
+| F-07 | `ReentrantERC20.setReentry(address,bytes).target_` | FALSE POSITIVE | Test-only reentrancy harness. A zero target merely makes the low-level call return false; the variable only drives a test. |
+
+### Reentrancy (1)
+
+| ID | Location | Triage | Reason |
+|---|---|---|---|
+| F-08 | `ReentrantERC20.transferFrom` writes `reentrySucceeded` after `target.call` | FALSE POSITIVE | The mock exists to re-enter `createOrder`; the write is a test observation flag. The production path is covered by `ReentrancyGuard` and the reentrancy test. |
+
+### Block timestamp (4)
+
+| ID | Location | Triage | Reason |
+|---|---|---|---|
+| F-09 | `H2LedgerSettlement.createOrder`, `expiry > block.timestamp` | ACCEPTED | Expiry is an order clock. Validator drift is seconds and only moves the boundary. Risk: a miner can delay inclusion near the boundary; F3 tests pin the exact `now < expiry` rule. |
+| F-10 | `H2LedgerSettlement.submitThresholdProof`, `block.timestamp < order.expiry` | ACCEPTED | Same clock. Submitting in the boundary block is intentionally rejected; F3 tests cover expiry-1, expiry, and expiry+1. |
+| F-11 | `H2LedgerSettlement.cancelOrder`, `block.timestamp < order.expiry` | ACCEPTED | Same clock; cancellation after expiry is rejected so the buyer must use `refundExpired`. |
+| F-12 | `H2LedgerSettlement.refundExpired`, `block.timestamp >= order.expiry` | ACCEPTED | Same clock; refund is live at and after expiry. |
+
+### Assembly usage (4)
+
+| ID | Location | Triage | Reason |
+|---|---|---|---|
+| F-13 | `Groth16Verifier.verifyProof` inline assembly | ACCEPTED | snarkjs-generated pairing code; it uses the BN254 precompiles. Hand-rewriting it would invalidate the embedded verification key and is outside this branch. |
+| F-14 | `Groth16Verifier.verifyProof.asm_0.checkField` | ACCEPTED | Same generated file. |
+| F-15 | `Groth16Verifier.verifyProof.asm_0.g1_mulAccC` | ACCEPTED | Same generated file. |
+| F-16 | `Groth16Verifier.verifyProof.asm_0.checkPairing` | ACCEPTED | Same generated file. |
+
+### Incorrect Solidity version (1)
+
+| ID | Location | Triage | Reason |
+|---|---|---|---|
+| F-17 | `contracts/Verifier.sol` pragma `>=0.7.0<0.9.0` | ACCEPTED | Generated by snarkjs. The project pins and records solc 0.8.28 in `logs/environment.log`; editing the generated pragma would be overwritten by `npm run setup -- --write-repo`. |
+
+### Low-level call (1)
+
+| ID | Location | Triage | Reason |
+|---|---|---|---|
+| F-18 | `ReentrantERC20.transferFrom` uses `target.call(payload)` | FALSE POSITIVE | Test-only mock; the low-level call is the mechanism that triggers reentrancy in the settlement test. |
+
+### Missing inheritance (1)
+
+| ID | Location | Triage | Reason |
+|---|---|---|---|
+| F-19 | `Groth16Verifier` does not declare `is IGroth16Verifier` | ACCEPTED | The generated contract exposes the matching `verifyProof` ABI and is consumed through `IGroth16Verifier`. Adding the inheritance clause to generated code is not durable; functional tests exercise the call through the interface. |
+
+### Naming conventions (48)
+
+All 48 results are in the snarkjs-generated `contracts/Verifier.sol`. They are
+cosmetic. Renaming would diverge from the generator template and from the
+verification key embedded at generation time, with no runtime benefit, so all are
+accepted as generated-file style.
+
+| ID | Symbol | Triage |
+|---|---|---|
+| F-20 | parameter `_pA` | ACCEPTED |
+| F-21 | parameter `_pB` | ACCEPTED |
+| F-22 | parameter `_pC` | ACCEPTED |
+| F-23 | parameter `_pubSignals` | ACCEPTED |
+| F-24 | parameter `v_verifyProof_asm_0_checkField` | ACCEPTED |
+| F-25 | function `g1_mulAccC` | ACCEPTED |
+| F-26 | parameter `pR_verifyProof_asm_0_g1_mulAccC` | ACCEPTED |
+| F-27 | parameter `x_verifyProof_asm_0_g1_mulAccC` | ACCEPTED |
+| F-28 | parameter `y_verifyProof_asm_0_g1_mulAccC` | ACCEPTED |
+| F-29 | parameter `s_verifyProof_asm_0_g1_mulAccC` | ACCEPTED |
+| F-30 | parameter `pA_verifyProof_asm_0_checkPairing` | ACCEPTED |
+| F-31 | parameter `pB_verifyProof_asm_0_checkPairing` | ACCEPTED |
+| F-32 | parameter `pC_verifyProof_asm_0_checkPairing` | ACCEPTED |
+| F-33 | parameter `pubSignals_verifyProof_asm_0_checkPairing` | ACCEPTED |
+| F-34 | parameter `pMem_verifyProof_asm_0_checkPairing` | ACCEPTED |
+| F-35 | constant `r` | ACCEPTED |
+| F-36 | constant `q` | ACCEPTED |
+| F-37 | constant `alphax` | ACCEPTED |
+| F-38 | constant `alphay` | ACCEPTED |
+| F-39 | constant `betax1` | ACCEPTED |
+| F-40 | constant `betax2` | ACCEPTED |
+| F-41 | constant `betay1` | ACCEPTED |
+| F-42 | constant `betay2` | ACCEPTED |
+| F-43 | constant `gammax1` | ACCEPTED |
+| F-44 | constant `gammax2` | ACCEPTED |
+| F-45 | constant `gammay1` | ACCEPTED |
+| F-46 | constant `gammay2` | ACCEPTED |
+| F-47 | constant `deltax1` | ACCEPTED |
+| F-48 | constant `deltax2` | ACCEPTED |
+| F-49 | constant `deltay1` | ACCEPTED |
+| F-50 | constant `deltay2` | ACCEPTED |
+| F-51 | constant `IC0x` | ACCEPTED |
+| F-52 | constant `IC0y` | ACCEPTED |
+| F-53 | constant `IC1x` | ACCEPTED |
+| F-54 | constant `IC1y` | ACCEPTED |
+| F-55 | constant `IC2x` | ACCEPTED |
+| F-56 | constant `IC2y` | ACCEPTED |
+| F-57 | constant `IC3x` | ACCEPTED |
+| F-58 | constant `IC3y` | ACCEPTED |
+| F-59 | constant `IC4x` | ACCEPTED |
+| F-60 | constant `IC4y` | ACCEPTED |
+| F-61 | constant `IC5x` | ACCEPTED |
+| F-62 | constant `IC5y` | ACCEPTED |
+| F-63 | constant `IC6x` | ACCEPTED |
+| F-64 | constant `IC6y` | ACCEPTED |
+| F-65 | constant `pVk` | ACCEPTED |
+| F-66 | constant `pPairing` | ACCEPTED |
+| F-67 | constant `pLastMem` | ACCEPTED |
+
+## Where the mock findings are
+
+| Mock contract | Findings | IDs |
+|---|---:|---|
+| `FeeOnTransferERC20` | 1 | F-06 |
+| `ReentrantERC20` | 3 | F-07, F-08, F-18 |
+| `BlacklistingERC20` | 0 | none |
+| `PausableERC20` | 0 | none |
+
+The settlement and circuit source contain no mock-only result. F-01 to F-05 and
+F-09 to F-17, plus F-19 to F-67, are either generated verifier output or
+intentional settlement behaviour.
+
+## Test evidence for this triage
+
+`npm test` records **19 circuit tests and 45 Hardhat tests** in `logs/tests.log`.
+The malformed-proof, reentrancy, fee-on-transfer, expiry-boundary, and token
+handling tests that back the reasons above are in that log.
