@@ -265,4 +265,60 @@ describe('H2LedgerSettlement proof binding and token handling', function () {
         .createOrder(supplier.address, ethers.parseEther('1'), 10n, (await latestTimestamp()) + 3600n),
     ).to.be.reverted;
   });
+
+  it('blocks a blacklisting token', async function () {
+    const Token = await ethers.getContractFactory('BlacklistingERC20');
+    const token = await Token.deploy();
+    await token.waitForDeployment();
+    const { buyer, supplier, settlement } = await deployWithToken(token);
+    const expiry = (await latestTimestamp()) + 3600n;
+
+    const orderId = await createOrder(
+      settlement,
+      buyer,
+      supplier,
+      ethers.parseEther('1'),
+      10n,
+      expiry,
+    );
+    const proof = await proofForOrder(settlement, orderId, 20n);
+
+    // The token blacklists the supplier, so the payment push reverts.
+    await token.blacklist(supplier.address, true);
+    await expect(
+      settlement
+        .connect(supplier)
+        .submitThresholdProof(orderId, proof.pA, proof.pB, proof.pC, proof.pubSignals),
+    ).to.be.revertedWith('blacklisted');
+
+    expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Created);
+  });
+
+  it('blocks a pausable token', async function () {
+    const Token = await ethers.getContractFactory('PausableERC20');
+    const token = await Token.deploy();
+    await token.waitForDeployment();
+    const { buyer, supplier, settlement } = await deployWithToken(token);
+    const expiry = (await latestTimestamp()) + 3600n;
+
+    const orderId = await createOrder(
+      settlement,
+      buyer,
+      supplier,
+      ethers.parseEther('1'),
+      10n,
+      expiry,
+    );
+    const proof = await proofForOrder(settlement, orderId, 20n);
+
+    // Pausing blocks the payment push.
+    await token.setPaused(true);
+    await expect(
+      settlement
+        .connect(supplier)
+        .submitThresholdProof(orderId, proof.pA, proof.pB, proof.pC, proof.pubSignals),
+    ).to.be.revertedWith('paused');
+
+    expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Created);
+  });
 });
