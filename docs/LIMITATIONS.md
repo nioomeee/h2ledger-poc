@@ -95,6 +95,9 @@ implemented. They need author approval because they change the commercial flow.
   and push.
 - Rebasing tokens and tokens with external balance changes are unsupported and
   can break the conservation invariant.
+- Blacklisting and pausable ERC-20 tokens are unsupported. Transfers to or from
+  blacklisted accounts revert, and paused tokens prevent `submitThresholdProof`
+  from succeeding. Orders remain `Created` until the token state changes.
 - Tokens with transfer hooks can revert or consume gas. There is no token
   allowlist and no upgrade path.
 - A token that becomes fee-on-transfer after orders are open can make pushes
