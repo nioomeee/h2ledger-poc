@@ -1,0 +1,798 @@
+{
+  "meta": {
+    "timestamp": "2026-12-06T23:37:03.193Z",
+    "gitCommit": "0cbc6824dd42518d85fa82fafa550ef5d916022d",
+    "gitDirty": false,
+    "gitDirtyPolicy": "tracked files outside logs/; untracked files excluded",
+    "node": "v24.15.0",
+    "platform": "win32 x64",
+    "os": "Windows_NT 10.0.26300",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCores": 20,
+    "ramBytes": 16873545728,
+    "chainId": "31337",
+    "hardfork": "cancun",
+    "solc": "0.8.28",
+    "optimizerRuns": 200,
+    "evmVersion": "cancun",
+    "proofCount": 32,
+    "warmupCount": 1,
+    "proofSystem": "Groth16",
+    "curve": "BN254",
+    "note": "Local Hardhat network. Not mainnet. Timing varies by host."
+  },
+  "deployments": {
+    "token": {
+      "gasUsed": 512905,
+      "bytecodeBytes": 1862,
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "verifier": {
+      "gasUsed": 445773,
+      "bytecodeBytes": 1816,
+      "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "settlement": {
+      "gasUsed": 1536308,
+      "bytecodeBytes": 6172,
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9"
+    }
+  },
+  "verifierCall": {
+    "gasUsed": 252473,
+    "txHash": "0x679731eaf16101d0748503ff833766c3279481170cce043eb4ead18d6d1bed16",
+    "harnessDeploymentGas": 185860,
+    "note": "VerifierHarness is a measurement-only contract, not part of the settlement protocol."
+  },
+  "orders": {
+    "createGas": {
+      "n": 32,
+      "min": 184254,
+      "max": 184266,
+      "mean": 184265.625,
+      "median": 184266,
+      "stddev": 2.088
+    }
+  },
+  "proofs": {
+    "count": 32,
+    "witnessMs": {
+      "n": 32,
+      "min": 10.267,
+      "max": 12.916,
+      "mean": 11.2,
+      "median": 11.152,
+      "stddev": 0.589
+    },
+    "proveMs": {
+      "n": 32,
+      "min": 34.839,
+      "max": 53.421,
+      "mean": 40.534,
+      "median": 39.333,
+      "stddev": 4.08
+    },
+    "verifyMs": {
+      "n": 32,
+      "min": 7.419,
+      "max": 11.796,
+      "mean": 8.373,
+      "median": 8.021,
+      "stddev": 0.923
+    },
+    "submitValidGas": {
+      "n": 32,
+      "min": 297709,
+      "max": 314821,
+      "mean": 298263.625,
+      "median": 297733,
+      "stddev": 2973.815
+    },
+    "proofCalldataBytes": 480,
+    "proofCanonicalBytes": 256,
+    "publicSignalCount": 6
+  },
+  "failedProof": {
+    "gasUsed": 264849,
+    "error": "VM Exception while processing transaction: reverted with reason string 'invalid proof'",
+    "txHash": "0xaa1e3dc5e9601719e0fd890bb7238badeba981bc15e8519d5e1fe2fa9fa419a6",
+    "orderStatusAfter": 1,
+    "note": "Well-formed but false proof (pi_c replaced by pi_a)."
+  },
+  "malformedProof": {
+    "gasUsed": 2909309,
+    "error": "VM Exception while processing transaction: reverted with reason string 'invalid proof'",
+    "txHash": "0x3f38802e37e846d9c6201a656addcdd2a401545f40eda603308324558c02fdce",
+    "orderStatusAfter": 1,
+    "gasLimit": 3000000,
+    "note": "Off-curve G1 coordinate; used to measure the malformed-input path."
+  },
+  "refundExpired": {
+    "gasUsed": 56068,
+    "txHash": "0x8d1578878744d4913553b4d6271fdb6a2d0a245d0d9ebf9077deb8138fda02ea"
+  },
+  "cancelForfeit": {
+    "gasUsed": 86040,
+    "txHash": "0xcbbdba39ac042bf6426474b053f02d5cbb3d7cc745f22af229b02da2d5ca87d7"
+  },
+  "conservation": {
+    "openEscrow": "2000000000000000000",
+    "contractBalanceBeforeFinalRefund": "2000000000000000000",
+    "match": true,
+    "contractBalanceAfterFinalRefund": "0"
+  },
+  "perProof": [
+    {
+      "index": 0,
+      "orderId": "1",
+      "threshold": "1000",
+      "actualAmount": "1001",
+      "paymentAmount": "1000000000000000000",
+      "createGasUsed": 184254,
+      "submitGasUsed": 314821,
+      "witnessMs": 12.725,
+      "proveMs": 38.721,
+      "verifyMs": 8.759,
+      "txHash": "0xa5cef9d1336c859b008310c3cb58e564285d2fc59cca2a73c0aff6e7c517d07a",
+      "publicSignals": [
+        "1000",
+        "1",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 1,
+      "orderId": "2",
+      "threshold": "1137",
+      "actualAmount": "1139",
+      "paymentAmount": "1000000000000000001",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297733,
+      "witnessMs": 12.302,
+      "proveMs": 38.271,
+      "verifyMs": 8.036,
+      "txHash": "0x352a4b11cea3248af5b655042ecd7ee3fef4d5c766e0f4780e330277cf5884a2",
+      "publicSignals": [
+        "1137",
+        "2",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 2,
+      "orderId": "3",
+      "threshold": "1274",
+      "actualAmount": "1277",
+      "paymentAmount": "1000000000000000002",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297721,
+      "witnessMs": 11.467,
+      "proveMs": 38.893,
+      "verifyMs": 8.448,
+      "txHash": "0x5526223bf001ef7c521a0a463c051f2dde481e4d5e9e69d5e946834c5689fb6a",
+      "publicSignals": [
+        "1274",
+        "3",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 3,
+      "orderId": "4",
+      "threshold": "1411",
+      "actualAmount": "1415",
+      "paymentAmount": "1000000000000000003",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297745,
+      "witnessMs": 11.609,
+      "proveMs": 45.408,
+      "verifyMs": 8.439,
+      "txHash": "0x1e3207cd8e740241ac948a51ac3a3bed15ad2882b61fb1aff88aaf172faa5548",
+      "publicSignals": [
+        "1411",
+        "4",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 4,
+      "orderId": "5",
+      "threshold": "1548",
+      "actualAmount": "1553",
+      "paymentAmount": "1000000000000000004",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297733,
+      "witnessMs": 10.528,
+      "proveMs": 37.457,
+      "verifyMs": 7.906,
+      "txHash": "0xcecf5e159ebfab60dc3db4b9393932b0b636fa5a849f61d7f685ab72f30fe66a",
+      "publicSignals": [
+        "1548",
+        "5",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 5,
+      "orderId": "6",
+      "threshold": "1685",
+      "actualAmount": "1691",
+      "paymentAmount": "1000000000000000005",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297733,
+      "witnessMs": 10.913,
+      "proveMs": 41.403,
+      "verifyMs": 8.153,
+      "txHash": "0x226b6d3d165d938496431a2c4d4e3830151c516a293de4d5d8e93a8552f3d018",
+      "publicSignals": [
+        "1685",
+        "6",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 6,
+      "orderId": "7",
+      "threshold": "1822",
+      "actualAmount": "1829",
+      "paymentAmount": "1000000000000000006",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297745,
+      "witnessMs": 11.346,
+      "proveMs": 36.323,
+      "verifyMs": 8.005,
+      "txHash": "0x701d5830de24e1adb32dc4cce514c795fe9ad2f6dcf41ded633429b819165cfb",
+      "publicSignals": [
+        "1822",
+        "7",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 7,
+      "orderId": "8",
+      "threshold": "1959",
+      "actualAmount": "1967",
+      "paymentAmount": "1000000000000000007",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297745,
+      "witnessMs": 11.041,
+      "proveMs": 38.093,
+      "verifyMs": 7.992,
+      "txHash": "0x23256a3730c722ee8ac47a8e8123d4e57153a74f7a2f0cd6e042926106089cc3",
+      "publicSignals": [
+        "1959",
+        "8",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 8,
+      "orderId": "9",
+      "threshold": "2096",
+      "actualAmount": "2105",
+      "paymentAmount": "1000000000000000008",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297709,
+      "witnessMs": 11.335,
+      "proveMs": 37.907,
+      "verifyMs": 8.158,
+      "txHash": "0xe785841192c944b9926d8840493ff777a488b35da26533469b4f8e4c45b214ef",
+      "publicSignals": [
+        "2096",
+        "9",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 9,
+      "orderId": "10",
+      "threshold": "2233",
+      "actualAmount": "2243",
+      "paymentAmount": "1000000000000000009",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297721,
+      "witnessMs": 11.61,
+      "proveMs": 38.585,
+      "verifyMs": 8.707,
+      "txHash": "0x5bc551eb00e2b6847ac2a5926d21df33a76f362caf75c986ce42970197e50076",
+      "publicSignals": [
+        "2233",
+        "10",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 10,
+      "orderId": "11",
+      "threshold": "2370",
+      "actualAmount": "2381",
+      "paymentAmount": "1000000000000000010",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297721,
+      "witnessMs": 10.976,
+      "proveMs": 36.317,
+      "verifyMs": 7.731,
+      "txHash": "0xfc1206cf9407439778688eef68621d433b427f8e6f52b8e304945ad36ee88c5e",
+      "publicSignals": [
+        "2370",
+        "11",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 11,
+      "orderId": "12",
+      "threshold": "2507",
+      "actualAmount": "2519",
+      "paymentAmount": "1000000000000000011",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297733,
+      "witnessMs": 11.22,
+      "proveMs": 39.001,
+      "verifyMs": 10.023,
+      "txHash": "0xbc4c519ef7cdcceef3f67b9f96d96dbd05b0327b665f42d1c37f0948501039d6",
+      "publicSignals": [
+        "2507",
+        "12",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 12,
+      "orderId": "13",
+      "threshold": "2644",
+      "actualAmount": "2657",
+      "paymentAmount": "1000000000000000012",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297721,
+      "witnessMs": 11.231,
+      "proveMs": 42.504,
+      "verifyMs": 7.822,
+      "txHash": "0x3b57a5521667cf12419eff1a3c81e0907413fa511ff53ba85be3efa253c4fc6d",
+      "publicSignals": [
+        "2644",
+        "13",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 13,
+      "orderId": "14",
+      "threshold": "2781",
+      "actualAmount": "2795",
+      "paymentAmount": "1000000000000000013",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297745,
+      "witnessMs": 11.795,
+      "proveMs": 42.436,
+      "verifyMs": 11.796,
+      "txHash": "0x6a7205918ab4320d3c2308759bf4ae17fc0b4fbaaf551057e1aa825fe74a4e98",
+      "publicSignals": [
+        "2781",
+        "14",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 14,
+      "orderId": "15",
+      "threshold": "2918",
+      "actualAmount": "2933",
+      "paymentAmount": "1000000000000000014",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297709,
+      "witnessMs": 11.198,
+      "proveMs": 45.704,
+      "verifyMs": 9.943,
+      "txHash": "0x682a3ce101f1eb5af70cd32b802c945e2d6b46936362275fa89bb76ff1b58130",
+      "publicSignals": [
+        "2918",
+        "15",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 15,
+      "orderId": "16",
+      "threshold": "3055",
+      "actualAmount": "3071",
+      "paymentAmount": "1000000000000000015",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297709,
+      "witnessMs": 12.916,
+      "proveMs": 53.421,
+      "verifyMs": 7.977,
+      "txHash": "0x135849feae82fb22eb8ddfd284b7d18dd32b54d8f24c93bb9a86a9ba58683e56",
+      "publicSignals": [
+        "3055",
+        "16",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 16,
+      "orderId": "17",
+      "threshold": "3192",
+      "actualAmount": "3209",
+      "paymentAmount": "1000000000000000016",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297745,
+      "witnessMs": 10.668,
+      "proveMs": 37.269,
+      "verifyMs": 7.8,
+      "txHash": "0x9c851c12275c2cf970fa550f5ecc21766e57f8c9173b5fa6c7b19527cce53e56",
+      "publicSignals": [
+        "3192",
+        "17",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 17,
+      "orderId": "18",
+      "threshold": "3329",
+      "actualAmount": "3330",
+      "paymentAmount": "1000000000000000017",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297733,
+      "witnessMs": 10.267,
+      "proveMs": 34.839,
+      "verifyMs": 7.781,
+      "txHash": "0x6b3159698545e966e8f126b3a570bb1b82482d3da53a073821dd1b406dad18ea",
+      "publicSignals": [
+        "3329",
+        "18",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 18,
+      "orderId": "19",
+      "threshold": "3466",
+      "actualAmount": "3468",
+      "paymentAmount": "1000000000000000018",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297721,
+      "witnessMs": 11.337,
+      "proveMs": 37.089,
+      "verifyMs": 8.049,
+      "txHash": "0x6c0ed0a5500efe9f9a0f253a4fcb53f67ca908ae9a1c90bdedb7042fe2d607d7",
+      "publicSignals": [
+        "3466",
+        "19",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 19,
+      "orderId": "20",
+      "threshold": "3603",
+      "actualAmount": "3606",
+      "paymentAmount": "1000000000000000019",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297733,
+      "witnessMs": 10.494,
+      "proveMs": 36.079,
+      "verifyMs": 7.629,
+      "txHash": "0x83b328869615589bed3e5d4df9ae5e2ecf0d37690225ec6a9b08c4ff40c0626d",
+      "publicSignals": [
+        "3603",
+        "20",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 20,
+      "orderId": "21",
+      "threshold": "3740",
+      "actualAmount": "3744",
+      "paymentAmount": "1000000000000000020",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297745,
+      "witnessMs": 10.582,
+      "proveMs": 37.302,
+      "verifyMs": 7.753,
+      "txHash": "0xdd3c74dfd91c92c655205db3449ffb268c3ff01d83c49c500bb6cbb6959c02b8",
+      "publicSignals": [
+        "3740",
+        "21",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 21,
+      "orderId": "22",
+      "threshold": "3877",
+      "actualAmount": "3882",
+      "paymentAmount": "1000000000000000021",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297745,
+      "witnessMs": 10.507,
+      "proveMs": 39.949,
+      "verifyMs": 7.926,
+      "txHash": "0x3e696bfbedd7fe77aac7556a5fb88da36e8f72d6bbb36f3e7e6b4a5c50304346",
+      "publicSignals": [
+        "3877",
+        "22",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 22,
+      "orderId": "23",
+      "threshold": "4014",
+      "actualAmount": "4020",
+      "paymentAmount": "1000000000000000022",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297721,
+      "witnessMs": 11.347,
+      "proveMs": 42.009,
+      "verifyMs": 8.514,
+      "txHash": "0x229cfc6c708eaf4a85d33f8d3eead1d919f17d750ef13d823670ff420738e1bd",
+      "publicSignals": [
+        "4014",
+        "23",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 23,
+      "orderId": "24",
+      "threshold": "4151",
+      "actualAmount": "4158",
+      "paymentAmount": "1000000000000000023",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297733,
+      "witnessMs": 10.947,
+      "proveMs": 41.237,
+      "verifyMs": 7.817,
+      "txHash": "0xd09ccc041517acd302f70e408804cb2689072750a05ad8d1b87a81ba07800a1a",
+      "publicSignals": [
+        "4151",
+        "24",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 24,
+      "orderId": "25",
+      "threshold": "4288",
+      "actualAmount": "4296",
+      "paymentAmount": "1000000000000000024",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297733,
+      "witnessMs": 11.107,
+      "proveMs": 39.665,
+      "verifyMs": 8.769,
+      "txHash": "0x185b9d59257d7a06d2864bceddbeb434a8934ab032139a1629457829bbcf3938",
+      "publicSignals": [
+        "4288",
+        "25",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 25,
+      "orderId": "26",
+      "threshold": "4425",
+      "actualAmount": "4434",
+      "paymentAmount": "1000000000000000025",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297709,
+      "witnessMs": 11.255,
+      "proveMs": 41.095,
+      "verifyMs": 7.744,
+      "txHash": "0x4fdff5b3dba4b6498ddea22e7204da6abda08db1a420fd4a21abd3801645c0f0",
+      "publicSignals": [
+        "4425",
+        "26",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 26,
+      "orderId": "27",
+      "threshold": "4562",
+      "actualAmount": "4572",
+      "paymentAmount": "1000000000000000026",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297733,
+      "witnessMs": 10.996,
+      "proveMs": 36.536,
+      "verifyMs": 8.369,
+      "txHash": "0x12c64027ad7434af8de2cd7ef1ad556752109e0f95ab5539eaab54e47e92aa4a",
+      "publicSignals": [
+        "4562",
+        "27",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 27,
+      "orderId": "28",
+      "threshold": "4699",
+      "actualAmount": "4710",
+      "paymentAmount": "1000000000000000027",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297721,
+      "witnessMs": 10.987,
+      "proveMs": 40.823,
+      "verifyMs": 7.845,
+      "txHash": "0xb4edcfb29c25a253cc1a2667d1611c1ee07b7c917548404d40f049c321d40afc",
+      "publicSignals": [
+        "4699",
+        "28",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 28,
+      "orderId": "29",
+      "threshold": "4836",
+      "actualAmount": "4848",
+      "paymentAmount": "1000000000000000028",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297745,
+      "witnessMs": 11.256,
+      "proveMs": 48.49,
+      "verifyMs": 7.419,
+      "txHash": "0x2075ec85939951ec00d0a31e5b3491d2a15bae8493a440be3709e975f8b765a5",
+      "publicSignals": [
+        "4836",
+        "29",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 29,
+      "orderId": "30",
+      "threshold": "4973",
+      "actualAmount": "4986",
+      "paymentAmount": "1000000000000000029",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297721,
+      "witnessMs": 10.964,
+      "proveMs": 42.401,
+      "verifyMs": 7.895,
+      "txHash": "0xed64ab12a0cefe1de9812978540ea9a3483e6b342bff3876189867557db90136",
+      "publicSignals": [
+        "4973",
+        "30",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 30,
+      "orderId": "31",
+      "threshold": "5110",
+      "actualAmount": "5124",
+      "paymentAmount": "1000000000000000030",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297721,
+      "witnessMs": 10.742,
+      "proveMs": 44.78,
+      "verifyMs": 8.276,
+      "txHash": "0x1ac3ea99efe083eb3b30e495d77e538f5c7ba36c467276ba9ccb72d4486d280b",
+      "publicSignals": [
+        "5110",
+        "31",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    },
+    {
+      "index": 31,
+      "orderId": "32",
+      "threshold": "5247",
+      "actualAmount": "5262",
+      "paymentAmount": "1000000000000000031",
+      "createGasUsed": 184266,
+      "submitGasUsed": 297733,
+      "witnessMs": 10.728,
+      "proveMs": 47.066,
+      "verifyMs": 10.443,
+      "txHash": "0xe57b9f1b933732af55e248238fd11604f98e52efced2d93d186db8a775cbf77c",
+      "publicSignals": [
+        "5247",
+        "32",
+        "344073830386746567427978432078835137280280269756",
+        "31337",
+        "1184589422945421143511828701991100965039074119625",
+        "1"
+      ]
+    }
+  ]
+}
