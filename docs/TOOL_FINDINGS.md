@@ -51,4 +51,4 @@
 - No critical or high-severity vulnerabilities detected; findings are primarily informational/style.
 - Fee-on-transfer tokens and block timestamp comparisons are documented design choices.
 - Assembly usage is required for Groth16 pairing check functionality.
-- Test counts: 19 circuit tests and 43 Hardhat tests = 62 total; 2 F4 blacklisting/pausable token tests fail due to missing contract artifacts (unavailable in this environment).
+- Test counts: 19 circuit tests and 45 Hardhat tests = 64 total.

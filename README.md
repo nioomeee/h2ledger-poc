@@ -100,7 +100,7 @@ Prerequisites: Node.js 24.x (recorded with 24.15.0), npm, and a C++ toolchain is
 
 ```bash
 npm ci
-npm test                     # 19 circuit tests + 43 Hardhat tests; uses committed key material
+npm test                     # 19 circuit tests + 45 Hardhat tests; uses committed key material
 npm run measure              # 32 distinct proofs, gas, timing; logs/measurements.*
 npm run fiat                 # illustrative fiat conversion; logs/fiat-cost.*
 npm run simulate:probing     # cost-of-probing simulation; logs/probing-simulation.*
@@ -187,7 +187,7 @@ market data. See `logs/fiat-cost.log`.
 npm test
 ```
 
-Recorded result: **62 passing** (19 circuit tests via `node:test`, 43 Hardhat
+Recorded result: **64 passing** (19 circuit tests via `node:test`, 45 Hardhat
 tests). Raw output: `logs/tests.log`. The suite includes:
 
 - committed-key self-checks: artifact presence, `keys/ceremony.json` hashes,
