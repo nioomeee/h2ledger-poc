@@ -23,6 +23,9 @@
     "circomlib": "2.0.5",
     "snarkjs": "0.7.6"
   },
+  "engines": {
+    "node": ">=24"
+  },
   "devDependencies": {
     "@nomicfoundation/hardhat-chai-matchers": "2.0.8",
     "@nomicfoundation/hardhat-ethers": "3.1.0",
