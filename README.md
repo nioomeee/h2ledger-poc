@@ -95,8 +95,9 @@ successful micro-payment probe; see `docs/THREAT_MODEL.md` and
 
 ## Quick start
 
-Prerequisites: Node.js 24.x (recorded with 24.15.0), npm, and a C++ toolchain is
-**not** required because the Circom binary is downloaded prebuilt.
+Prerequisites: Node.js 20 or newer, npm, and a C++ toolchain is **not** required
+because the Circom binary is downloaded prebuilt. The suite was verified on
+Node 20.20.2, 22.23.5, and 24.15.0; `package.json` sets `engines` to `>=20`.
 
 ```bash
 npm ci
