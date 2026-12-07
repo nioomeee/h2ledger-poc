@@ -101,7 +101,7 @@ Node 20.20.2, 22.23.5, and 24.15.0; `package.json` sets `engines` to `>=20`.
 
 ```bash
 npm ci
-npm test                     # 19 circuit tests + 45 Hardhat tests; uses committed key material
+npm test                     # 19 circuit tests + 50 Hardhat tests; uses committed key material
 npm run measure              # 32 distinct proofs, gas, timing; logs/measurements.*
 npm run fiat                 # illustrative fiat conversion; logs/fiat-cost.*
 npm run simulate:probing     # cost-of-probing simulation; logs/probing-simulation.*
@@ -188,7 +188,7 @@ market data. See `logs/fiat-cost.log`.
 npm test
 ```
 
-Recorded result: **64 passing** (19 circuit tests via `node:test`, 45 Hardhat
+Recorded result: **69 passing** (19 circuit tests via `node:test`, 50 Hardhat
 tests). Raw output: `logs/tests.log`. The suite includes:
 
 - committed-key self-checks: artifact presence, `keys/ceremony.json` hashes,

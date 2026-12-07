@@ -170,6 +170,6 @@ intentional settlement behaviour.
 
 ## Test evidence for this triage
 
-`npm test` records **19 circuit tests and 45 Hardhat tests** in `logs/tests.log`.
+`npm test` records **19 circuit tests and 50 Hardhat tests** in `logs/tests.log`.
 The malformed-proof, reentrancy, fee-on-transfer, expiry-boundary, and token
 handling tests that back the reasons above are in that log.

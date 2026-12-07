@@ -28,7 +28,7 @@ Raw evidence:
 | `logs/environment.log` | host, Node, npm, Circom, snarkjs, solc, Hardhat, Slither |
 | `logs/r1cs-info.log` | circuit shape from `snarkjs r1cs info` |
 | `logs/ceremony.log` | development ptau/zkey contributions and verification |
-| `logs/tests.log` | 19 circuit tests + 45 Hardhat tests |
+| `logs/tests.log` | 19 circuit tests + 50 Hardhat tests |
 | `logs/measurements.json` | machine-readable gas and timing |
 | `logs/measurements.log` | human-readable measurement transcript |
 | `logs/fiat-cost.json` / `.log` | parameterised fiat conversion |

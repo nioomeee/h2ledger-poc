@@ -104,8 +104,8 @@ of a rule only; v1 still has no minimum payment.
 - Rebasing tokens and tokens with external balance changes are unsupported and
   can break the conservation invariant.
 - Blacklisting and pausable ERC-20 tokens are unsupported. Transfers to or from
-  blacklisted accounts revert, and paused tokens prevent `submitThresholdProof`
-  from succeeding. Orders remain `Created` until the token state changes.
+  blacklisted accounts revert, and paused tokens prevent every token-moving
+  entry point from succeeding. The exact outcomes are in the table below.
 - Tokens with transfer hooks can revert or consume gas. There is no token
   allowlist and no upgrade path.
 - A token that becomes fee-on-transfer after orders are open can make pushes
@@ -113,6 +113,23 @@ of a rule only; v1 still has no minimum payment.
 - The contract holds no ETH and has no payable functions.
 - The deposit is an absolute amount in token smallest units, not a USD amount.
   There is no oracle.
+
+### Blacklisted or paused token outcomes
+
+`test/settlement/security.test.js` asserts the exact revert, the resulting order
+state, and the token balances for each row. "Recoverable" means a normal on-chain
+path exists without the token admin; "funds locked until token admin acts" means
+no settlement-contract or owner call can move the escrow.
+
+| Token condition | Action | Exact revert | Order state | Token balances | Outcome |
+|---|---|---|---|---|---|
+| Buyer blacklisted | `refundExpired` after expiry | `blacklisted` | `Created` | escrow unchanged; buyer unchanged | **Funds locked until token admin acts.** The buyer can do nothing on-chain: there is no pull/withdraw path and the owner has no rescue. The token admin must unblacklist the buyer; then anyone can call `refundExpired`. |
+| Treasury blacklisted | `cancelOrder` before expiry | `blacklisted` | `Created` | whole transaction rolls back; buyer, old treasury, and escrow unchanged | **Recoverable.** The owner calls `setTreasury(cleanAddress)`; `cancelOrder` then succeeds and pays the payment to the buyer and the deposit to the new treasury. |
+| Supplier blacklisted | `submitThresholdProof` | `blacklisted` | `Created` | escrow unchanged; supplier unchanged | **Recoverable.** The buyer is not blocked, so after expiry `refundExpired` returns payment + deposit. |
+| Token paused | `createOrder` | `paused` | no order (`None`); `nextOrderId` unchanged | no balances move | **Recoverable after unpause**; nothing is escrowed yet. |
+| Token paused | `submitThresholdProof` | `paused` | `Created` | escrow unchanged; supplier unchanged | **Funds locked until token admin acts.** After unpause, the same proof can be submitted. |
+| Token paused | `cancelOrder` | `paused` | `Created` | escrow unchanged; buyer unchanged | **Funds locked until token admin acts.** After unpause, cancellation succeeds. |
+| Token paused | `refundExpired` | `paused` | `Created` | escrow unchanged; buyer unchanged | **Funds locked until token admin acts.** After unpause, the refund succeeds. |
 
 ## 7. Governance and operations
 
