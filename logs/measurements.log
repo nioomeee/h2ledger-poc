@@ -1,6 +1,6 @@
 H2Ledger measurements
-timestamp=2026-12-03T21:06:34.616Z
-git_commit=f86d9e70ff8e6219a3031df5054cb08a74ad1293
+timestamp=2026-12-07T08:53:44.332Z
+git_commit=68e089b4511ccd5c48920f9e8c7cc23c461dc4ab
 git_dirty=no
 git_dirty_policy=tracked files outside logs/; untracked files excluded
 node=v24.15.0
@@ -22,59 +22,59 @@ token: gasUsed=512905 bytecodeBytes=1862 address=0x5FbDB2315678afecb367f032d93F6
 verifier: gasUsed=445773 bytecodeBytes=1816 address=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
 settlement: gasUsed=1536308 bytecodeBytes=6172 address=0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9
 
-WARMUP total_ms=926.565 (not included in statistics)
+WARMUP total_ms=699.244 (not included in statistics)
 
 MEASURED PROOFS (32 distinct orders and proofs)
-proof[0] orderId=1 threshold=1000 actual=1001 createGas=184254 submitGas=314845 witness_ms=12.164 prove_ms=31.1 verify_ms=7.586 tx=0x603763dea0cbdf6a0fb191dcd360a04abc8831c87925a6949aaa20a99ba6fcad
-proof[1] orderId=2 threshold=1137 actual=1139 createGas=184266 submitGas=297745 witness_ms=10.203 prove_ms=31.684 verify_ms=7.28 tx=0xc79294138a3af902946a86f7f6cc3f8c3d45ac460cdde81ccd06fcc12cac294b
-proof[2] orderId=3 threshold=1274 actual=1277 createGas=184266 submitGas=297733 witness_ms=10.033 prove_ms=30.17 verify_ms=6.855 tx=0xf4a08fed9a8342b8a6399fbb55259af1a0fb6e3144616880004a198253b57705
-proof[3] orderId=4 threshold=1411 actual=1415 createGas=184266 submitGas=297721 witness_ms=10.354 prove_ms=32.258 verify_ms=6.764 tx=0xb71eb0a54bb3f2e8642d6dc2c4d5fa92e490d0f8b7414b5e990dbdbadbe2fc8c
-proof[4] orderId=5 threshold=1548 actual=1553 createGas=184266 submitGas=297745 witness_ms=9.297 prove_ms=30.859 verify_ms=6.904 tx=0x7dacee6acef107583518bd9b20bb7c9773d2cf6a3e42e4092c1c2819e183524a
-proof[5] orderId=6 threshold=1685 actual=1691 createGas=184266 submitGas=297733 witness_ms=11.179 prove_ms=30.091 verify_ms=6.891 tx=0x8ff4197ddeda426d4664894715337fe5bcf6268cd135c5ed1489cdd40e089b9f
-proof[6] orderId=7 threshold=1822 actual=1829 createGas=184266 submitGas=297745 witness_ms=10.021 prove_ms=32.925 verify_ms=7.636 tx=0xa092258c7538fdbb9221f19ba70b0baf9798aecfc8e62aa464015d7b946be1e0
-proof[7] orderId=8 threshold=1959 actual=1967 createGas=184266 submitGas=297733 witness_ms=9.938 prove_ms=32.358 verify_ms=7.617 tx=0x597eee03d3656ae9eae3bf073fde0d0dadbf75500092fac19416e22fea950920
-proof[8] orderId=9 threshold=2096 actual=2105 createGas=184266 submitGas=297745 witness_ms=10.002 prove_ms=29.212 verify_ms=6.86 tx=0x6a8d6bf1220a17d2f825e0639416ed7194b749c372be34a49dde1d3127c136d9
-proof[9] orderId=10 threshold=2233 actual=2243 createGas=184266 submitGas=297733 witness_ms=9.643 prove_ms=30.529 verify_ms=6.864 tx=0x91dedd98046ebbb0accc8c6d5ce42f2b0a012ca93177e19ca3a30214f932ac45
-proof[10] orderId=11 threshold=2370 actual=2381 createGas=184266 submitGas=297745 witness_ms=9.62 prove_ms=32.392 verify_ms=6.678 tx=0x873ff37f966c81b44d1e6584b102622bb0d36b2d1e1dd49490c8c63857416f2e
-proof[11] orderId=12 threshold=2507 actual=2519 createGas=184266 submitGas=297745 witness_ms=9.415 prove_ms=29.084 verify_ms=7.204 tx=0xe249192caf73cff95514fcddddb33f5c2abd4ad1e23c8cd0bdcb563cd9e4f6cc
-proof[12] orderId=13 threshold=2644 actual=2657 createGas=184266 submitGas=297745 witness_ms=9.987 prove_ms=31.508 verify_ms=7.23 tx=0x8ad480574b131ea2cc78938bbf17227d4d5f35e0747d797b4611921f70e1af24
-proof[13] orderId=14 threshold=2781 actual=2795 createGas=184266 submitGas=297733 witness_ms=9.091 prove_ms=37.539 verify_ms=6.53 tx=0xe8863795ae06e6c6b6a738a1dd61b275bbf1226a7efc6b2f359170fd4b8d11c5
-proof[14] orderId=15 threshold=2918 actual=2933 createGas=184266 submitGas=297733 witness_ms=9.445 prove_ms=38.433 verify_ms=6.651 tx=0x9c92416f60d3590c66cb49035c48a7b7515ca751025b183c3d97ad3c2c505cd0
-proof[15] orderId=16 threshold=3055 actual=3071 createGas=184266 submitGas=297745 witness_ms=9.061 prove_ms=30.937 verify_ms=6.714 tx=0x4a75ff9468cf156133ab58884e5af254041627bfb8325c1fadad4ccdfbeeb94f
-proof[16] orderId=17 threshold=3192 actual=3209 createGas=184266 submitGas=297733 witness_ms=9.776 prove_ms=28.941 verify_ms=6.383 tx=0xb14696586c07e891e068c4f302ad3dfe2014f406f7bdf971355eb411a7930618
-proof[17] orderId=18 threshold=3329 actual=3330 createGas=184266 submitGas=297745 witness_ms=9.416 prove_ms=33.297 verify_ms=6.893 tx=0x8a0f4dc345f8a030bf08ac820f0503eaa55e6ad05a557e512833a91eeeeb21a9
-proof[18] orderId=19 threshold=3466 actual=3468 createGas=184266 submitGas=297733 witness_ms=8.998 prove_ms=28.345 verify_ms=6.494 tx=0x59d31c9a907164e876841af50a1c799fc8bbed3792bcacedb46178be567f0cf8
-proof[19] orderId=20 threshold=3603 actual=3606 createGas=184266 submitGas=297745 witness_ms=8.889 prove_ms=31.392 verify_ms=6.647 tx=0x00a268200c22f4a907202ac57ce8f8edad691ca4282a1e0bb0816494c6fa2ee1
-proof[20] orderId=21 threshold=3740 actual=3744 createGas=184266 submitGas=297745 witness_ms=9.77 prove_ms=28.182 verify_ms=6.897 tx=0xec0ad87df9e2a4ce797287560649002d566faede80136cdfc202191b8bdaf49c
-proof[21] orderId=22 threshold=3877 actual=3882 createGas=184266 submitGas=297745 witness_ms=9.743 prove_ms=31.641 verify_ms=6.767 tx=0xce18fe05d10e2c71045ed75afbaa718b250730a8243876cc7819f57fe0a406fe
-proof[22] orderId=23 threshold=4014 actual=4020 createGas=184266 submitGas=297733 witness_ms=9.707 prove_ms=31.825 verify_ms=6.559 tx=0xe1aed31c821fcac2c1775b2034dde236c0b61c9202e5347dc37b9d1737cd3040
-proof[23] orderId=24 threshold=4151 actual=4158 createGas=184266 submitGas=297745 witness_ms=9.827 prove_ms=32.428 verify_ms=6.35 tx=0x1d2ccf242de8fc88d5dcf97ef9d77bd19192c3541b0fd17ab4f7f4d18bf965bc
-proof[24] orderId=25 threshold=4288 actual=4296 createGas=184266 submitGas=297733 witness_ms=9.741 prove_ms=41.446 verify_ms=8.032 tx=0x90264e43eaf01880dadf054aa567beefce3590ae9630bb1c85e7a12ff0d26de1
-proof[25] orderId=26 threshold=4425 actual=4434 createGas=184266 submitGas=297745 witness_ms=9.455 prove_ms=32.545 verify_ms=6.619 tx=0x9914f7e6e6d4c8c71b5395c0716ac60030a3478e0d9b9c8885d5feccf6f69091
-proof[26] orderId=27 threshold=4562 actual=4572 createGas=184266 submitGas=297733 witness_ms=9.329 prove_ms=28.886 verify_ms=7.921 tx=0xc31a3399d2aff7c737400f95e51a56cfb4264848a080d593485518f7f3edc54b
-proof[27] orderId=28 threshold=4699 actual=4710 createGas=184266 submitGas=297721 witness_ms=9.571 prove_ms=31.785 verify_ms=6.613 tx=0x2de1f9092c92a37522b85feecd79915edad9c8d390dbd72a7c5002d050986282
-proof[28] orderId=29 threshold=4836 actual=4848 createGas=184266 submitGas=297733 witness_ms=9.219 prove_ms=34.511 verify_ms=6.564 tx=0x613e5910a56375ba04a7255035cf97341233b67a25c94ceda79d5c18688a2a44
-proof[29] orderId=30 threshold=4973 actual=4986 createGas=184266 submitGas=297745 witness_ms=8.992 prove_ms=27.809 verify_ms=8.368 tx=0xc76d6cbf7cfc2a97ef061cae33959467048c10b1bf96305cabc4d798b5c976a3
-proof[30] orderId=31 threshold=5110 actual=5124 createGas=184266 submitGas=297709 witness_ms=9.531 prove_ms=39.701 verify_ms=6.693 tx=0xb7e18490fcbd93ed953671eeec0dda084db02609c92495af2492950697cff196
-proof[31] orderId=32 threshold=5247 actual=5262 createGas=184266 submitGas=297745 witness_ms=9.425 prove_ms=32.826 verify_ms=6.347 tx=0xb695e1b9c6f329686b1ee045b80feade5f5592af49d52072fae4217255ac55ce
+proof[0] orderId=1 threshold=1000 actual=1001 createGas=184254 submitGas=314833 witness_ms=12.697 prove_ms=36.333 verify_ms=7.839 tx=0xad18fba3bf79ff6bc96905b166d82c5e80027f8c13875b34697467aaeb85dee8
+proof[1] orderId=2 threshold=1137 actual=1139 createGas=184266 submitGas=297721 witness_ms=10.534 prove_ms=34.737 verify_ms=7.492 tx=0x0a13aad2796024e44e45f2459c5436ae80b2f21c10186d106389dc71da9db236
+proof[2] orderId=3 threshold=1274 actual=1277 createGas=184266 submitGas=297721 witness_ms=10.403 prove_ms=35.5 verify_ms=7.387 tx=0xc33f8b0b027ee876281dec997a9c06d2a16c840784aeec2d58c060b9a43c65f7
+proof[3] orderId=4 threshold=1411 actual=1415 createGas=184266 submitGas=297733 witness_ms=9.4 prove_ms=34.25 verify_ms=7.229 tx=0x7e31c7095fa98bcf4f9dd0fc4ac9eb214485b9b02cfea8600254ad564d7db48b
+proof[4] orderId=5 threshold=1548 actual=1553 createGas=184266 submitGas=297733 witness_ms=10.292 prove_ms=30.476 verify_ms=7.099 tx=0x59d1e769cdff3ac6920588e10704592648e626cf37c0c49386d9793e9e61cd2f
+proof[5] orderId=6 threshold=1685 actual=1691 createGas=184266 submitGas=297733 witness_ms=9.648 prove_ms=33.974 verify_ms=7.155 tx=0x8335b36541560ebb7def0fc28e3f5ac09dfe068a781c9c34c37b8d698d9c6f3a
+proof[6] orderId=7 threshold=1822 actual=1829 createGas=184266 submitGas=297745 witness_ms=9.606 prove_ms=32.329 verify_ms=8.234 tx=0x5dee0b966dad28b64e3ed09c926337082705b2c63329914cacab537703e9a107
+proof[7] orderId=8 threshold=1959 actual=1967 createGas=184266 submitGas=297745 witness_ms=10.205 prove_ms=32.841 verify_ms=7.09 tx=0xb259bfb86eecbd4dcf265e2926c1118914fcf024594988ce6164fd34c58358db
+proof[8] orderId=9 threshold=2096 actual=2105 createGas=184266 submitGas=297721 witness_ms=9.762 prove_ms=32.514 verify_ms=7.629 tx=0x61755bdc99faa8d54cb47eb6d95d85bd8e50eb04eed451ca11c94abcde911a9a
+proof[9] orderId=10 threshold=2233 actual=2243 createGas=184266 submitGas=297745 witness_ms=10.242 prove_ms=35.411 verify_ms=7.375 tx=0xb7041a92291ad87a8508178acc493e0a7de1acbe62ac7ff04058f81e4503f622
+proof[10] orderId=11 threshold=2370 actual=2381 createGas=184266 submitGas=297745 witness_ms=10.436 prove_ms=35.894 verify_ms=6.833 tx=0x8eb128fa0f3d646c2690b52be75b364c1df7c0711ce2109ffb6a9af058fa2ef4
+proof[11] orderId=12 threshold=2507 actual=2519 createGas=184266 submitGas=297733 witness_ms=11.148 prove_ms=32.582 verify_ms=7.644 tx=0xe0311e88250f65a57078bbc5c91d0c896e8854b393c6d3ed542854bbde9bd284
+proof[12] orderId=13 threshold=2644 actual=2657 createGas=184266 submitGas=297721 witness_ms=10.704 prove_ms=30.533 verify_ms=6.844 tx=0xb57d7db1ca0446eb26066a8258cfc6f51a70dbadbca5e22aa7933b26e56811c7
+proof[13] orderId=14 threshold=2781 actual=2795 createGas=184266 submitGas=297745 witness_ms=9.911 prove_ms=30.566 verify_ms=7.443 tx=0xef97f6f1d9e7a9c2fb802462d23aaf0fd75d65e7f8483df051415c22ddac305c
+proof[14] orderId=15 threshold=2918 actual=2933 createGas=184266 submitGas=297733 witness_ms=9.495 prove_ms=34.018 verify_ms=7.274 tx=0xd993949cf2594bbb73fe68e8e1dce8dd9aa73d101a3e706ce9a4654a0955b8b8
+proof[15] orderId=16 threshold=3055 actual=3071 createGas=184266 submitGas=297733 witness_ms=9.359 prove_ms=33.717 verify_ms=6.45 tx=0x3b774ede80823472c7af7f2e110cf07cd16d7bd10ab398cbc791b14c4694279d
+proof[16] orderId=17 threshold=3192 actual=3209 createGas=184266 submitGas=297745 witness_ms=9.205 prove_ms=31.104 verify_ms=7.146 tx=0x2f4553648d7ce2c0a8f16eb93dffc7db88a274e306ca496632c46dcb421fd9e5
+proof[17] orderId=18 threshold=3329 actual=3330 createGas=184266 submitGas=297721 witness_ms=8.88 prove_ms=30.67 verify_ms=6.705 tx=0x140ea42d5250f0ac75377df1366f4643d34968b8ff4ad5492bf40eccdf4739a7
+proof[18] orderId=19 threshold=3466 actual=3468 createGas=184266 submitGas=297745 witness_ms=9.441 prove_ms=31.478 verify_ms=6.862 tx=0xcdd9455f22b8953212f21e5ee655ba38d4d39665563a0ae46806fd9c3828b4f0
+proof[19] orderId=20 threshold=3603 actual=3606 createGas=184266 submitGas=297709 witness_ms=9.721 prove_ms=32.552 verify_ms=7.503 tx=0xb1916db2e6d7305e00aee7fc5bfb6826acfd6fb57d82ac68f611c1aeddd0c011
+proof[20] orderId=21 threshold=3740 actual=3744 createGas=184266 submitGas=297733 witness_ms=9.178 prove_ms=31.036 verify_ms=7.037 tx=0xcc26d7206ee9f4d0b5890bfad421b9e39c5e43bbc56aa1101c1443d7370afbac
+proof[21] orderId=22 threshold=3877 actual=3882 createGas=184266 submitGas=297745 witness_ms=9.783 prove_ms=30.921 verify_ms=7.393 tx=0xec59cfdc2dc340854f936f3dce174b5060f03540c2c8498b0553f8f24faa0afa
+proof[22] orderId=23 threshold=4014 actual=4020 createGas=184266 submitGas=297697 witness_ms=9.17 prove_ms=31.757 verify_ms=6.526 tx=0x8e29698fb5e063ce7e1a87dfe523f2fd3a3a390e6454a75cffd9e5fb57eb6db3
+proof[23] orderId=24 threshold=4151 actual=4158 createGas=184266 submitGas=297733 witness_ms=9.373 prove_ms=37.803 verify_ms=6.979 tx=0xee588b20de1521e0b4d9aa542135ddab6e1d978d56ab419e3de28ac4f5465200
+proof[24] orderId=25 threshold=4288 actual=4296 createGas=184266 submitGas=297721 witness_ms=9.783 prove_ms=34.924 verify_ms=7.416 tx=0x25bc1b4f6aa861e804f963246c0a7a14d18e8080b91f7313728964a158141d6b
+proof[25] orderId=26 threshold=4425 actual=4434 createGas=184266 submitGas=297709 witness_ms=9.9 prove_ms=33.178 verify_ms=7.609 tx=0x11345eb78d65b156a044678baa01187ad918707c96fc68f0c97d9916120f1060
+proof[26] orderId=27 threshold=4562 actual=4572 createGas=184266 submitGas=297745 witness_ms=10.498 prove_ms=34.408 verify_ms=7.602 tx=0x00fbab48c7f8e276211f958b021bbcdbccf7314be5ee12a2c5bb5e5fd3bfd14e
+proof[27] orderId=28 threshold=4699 actual=4710 createGas=184266 submitGas=297733 witness_ms=11.413 prove_ms=30.816 verify_ms=7.392 tx=0xb2c00c842260c114cfe82cde879659e48fa732cb1e82c06277a1a0b35f60b44e
+proof[28] orderId=29 threshold=4836 actual=4848 createGas=184266 submitGas=297733 witness_ms=10.442 prove_ms=37.204 verify_ms=7.51 tx=0x4dd7e871d71b6a5ffde19535965b63e49c4408f469edfdd682e8337ef49c1def
+proof[29] orderId=30 threshold=4973 actual=4986 createGas=184266 submitGas=297709 witness_ms=10.247 prove_ms=32.66 verify_ms=6.943 tx=0x2ee1c21f6bea61debb98c96bacc914d3bbb643c151deb066cad4cb3699410b69
+proof[30] orderId=31 threshold=5110 actual=5124 createGas=184266 submitGas=297721 witness_ms=9.411 prove_ms=31.546 verify_ms=7.113 tx=0x44637abe2519201afe85c22d3dbde12982f4bc39220d79de8685b57deefb6786
+proof[31] orderId=32 threshold=5247 actual=5262 createGas=184266 submitGas=297733 witness_ms=9.497 prove_ms=36.001 verify_ms=7.709 tx=0x88550874886ff2d4fdd7118aabf4d67f5ebd2c1992225801b73ee5870e105b5d
 
 CREATE_ORDER_GAS {"n":32,"min":184254,"max":184266,"mean":184265.625,"median":184266,"stddev":2.088}
-SUBMIT_VALID_GAS {"n":32,"min":297709,"max":314845,"mean":298272.25,"median":297745,"stddev":2976.567}
-WITNESS_MS {"n":32,"min":8.889,"max":12.164,"mean":9.714,"median":9.632,"stddev":0.632}
-PROVE_MS {"n":32,"min":27.809,"max":41.446,"mean":32.082,"median":31.662,"stddev":3.186}
-OFFCHAIN_VERIFY_MS {"n":32,"min":6.347,"max":8.368,"mean":6.95,"median":6.811,"stddev":0.504}
-VERIFIER_CALL_GAS 252497 (harness deployment gas=185860; measurement-only contract)
+SUBMIT_VALID_GAS {"n":32,"min":297697,"max":314833,"mean":298264.75,"median":297733,"stddev":2975.772}
+WITNESS_MS {"n":32,"min":8.88,"max":12.697,"mean":9.993,"median":9.783,"stddev":0.761}
+PROVE_MS {"n":32,"min":30.476,"max":37.803,"mean":33.242,"median":32.75,"stddev":2.09}
+OFFCHAIN_VERIFY_MS {"n":32,"min":6.45,"max":8.234,"mean":7.264,"median":7.325,"stddev":0.381}
+VERIFIER_CALL_GAS 252485 (harness deployment gas=185860; measurement-only contract)
 
 FAILED PROOF (well-formed but false)
 error=VM Exception while processing transaction: reverted with reason string 'invalid proof'
-tx=0x3ab1ef7c50591a870c88e11736bccc33a640d0b41e81496f795ad1a40ccfd1ea
-gasUsed=264813
+tx=0x00dd6446957453608a86f8ef26ecaaa08866cf18d707eb13ba4e6a0e67454a21
+gasUsed=264849
 order_status_after=1 (1=Created)
 
 FAILED PROOF (malformed G1 coordinate, 3,000,000 gas limit)
 error=VM Exception while processing transaction: reverted with reason string 'invalid proof'
-tx=0xa47b069d7bbec90ff09eaa4b2cc6ed14198bd525b26cec7982a2706a878d77e8
-gasUsed=2909308
+tx=0x2133fb75f071cf0d1f2f31261318dced9b37ef86fa5ffd56e0ca55cb853cabcd
+gasUsed=2909309
 order_status_after=1 (1=Created)
 
 REFUND EXPIRED
@@ -95,12 +95,12 @@ log=C:\Users\nioom\h2ledger-poc\logs\measurements.log
 HEADLINE
 verifier_deploy_gas=445773
 settlement_deploy_gas=1536308
-verifier_call_gas=252497
-submit_valid_gas_median=297745
-submit_valid_gas_min=297709
-submit_valid_gas_max=314845
-failed_proof_gas=264813
-malformed_proof_gas=2909308
-witness_ms_median=9.632
-prove_ms_median=31.662
-offchain_verify_ms_median=6.811
+verifier_call_gas=252485
+submit_valid_gas_median=297733
+submit_valid_gas_min=297697
+submit_valid_gas_max=314833
+failed_proof_gas=264849
+malformed_proof_gas=2909309
+witness_ms_median=9.783
+prove_ms_median=32.75
+offchain_verify_ms_median=7.325

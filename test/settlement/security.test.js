@@ -7,6 +7,7 @@ const {
   makeProof,
   proofForOrder,
   createOrder,
+  advanceTime,
   latestTimestamp,
 } = require('./helpers');
 
@@ -15,7 +16,7 @@ const FIELD_MODULUS =
   21888242871839275222246405745257275088548364400416034343698204186575808495617n;
 
 async function deployWithToken(token) {
-  const [, buyer, supplier, other, treasury] = await ethers.getSigners();
+  const [owner, buyer, supplier, other, treasury] = await ethers.getSigners();
   const Verifier = await ethers.getContractFactory('Groth16Verifier');
   const verifier = await Verifier.deploy();
   await verifier.waitForDeployment();
@@ -32,7 +33,7 @@ async function deployWithToken(token) {
   await token.mint(supplier.address, ethers.parseEther('1000000'));
   await token.connect(buyer).approve(await settlement.getAddress(), ethers.MaxUint256);
   await token.connect(supplier).approve(await settlement.getAddress(), ethers.MaxUint256);
-  return { buyer, supplier, other, treasury, verifier, settlement };
+  return { owner, buyer, supplier, other, treasury, verifier, settlement };
 }
 
 describe('H2LedgerSettlement proof binding and token handling', function () {
@@ -266,24 +267,91 @@ describe('H2LedgerSettlement proof binding and token handling', function () {
     ).to.be.reverted;
   });
 
-  it('blocks a blacklisting token', async function () {
+  // Q2(a): a blacklisted buyer cannot receive the expiry refund. The pushed
+  // refund is the only path that returns escrow, so the funds stay in the
+  // contract until the token admin unblacklists the buyer. There is no owner
+  // rescue and no pull-based fallback.
+  it('keeps escrow locked when a blacklisted buyer calls refundExpired after expiry', async function () {
     const Token = await ethers.getContractFactory('BlacklistingERC20');
     const token = await Token.deploy();
     await token.waitForDeployment();
-    const { buyer, supplier, settlement } = await deployWithToken(token);
+    const { buyer, supplier, other, settlement } = await deployWithToken(token);
+    const payment = ethers.parseEther('1');
     const expiry = (await latestTimestamp()) + 3600n;
 
-    const orderId = await createOrder(
-      settlement,
-      buyer,
-      supplier,
-      ethers.parseEther('1'),
-      10n,
-      expiry,
-    );
-    const proof = await proofForOrder(settlement, orderId, 20n);
+    const orderId = await createOrder(settlement, buyer, supplier, payment, 10n, expiry);
+    const deposit = await settlement.probeDeposit();
+    await advanceTime(3601n);
+    await token.blacklist(buyer.address, true);
 
-    // The token blacklists the supplier, so the payment push reverts.
+    const contractBefore = await token.balanceOf(await settlement.getAddress());
+    const buyerBefore = await token.balanceOf(buyer.address);
+
+    await expect(settlement.connect(other).refundExpired(orderId)).to.be.revertedWith(
+      'blacklisted',
+    );
+
+    expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Created);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(payment + deposit);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(contractBefore);
+    expect(await token.balanceOf(buyer.address)).to.equal(buyerBefore);
+  });
+
+  // Q2(b): the buyer leg succeeds, then the treasury leg reverts, so the whole
+  // cancellation rolls back and the order stays Created. Recoverable: the owner
+  // can point treasury at a clean address, after which cancelOrder works.
+  it('reverts cancelOrder for a blacklisted treasury, then succeeds after setTreasury', async function () {
+    const Token = await ethers.getContractFactory('BlacklistingERC20');
+    const token = await Token.deploy();
+    await token.waitForDeployment();
+    const { owner, buyer, supplier, other, treasury, settlement } = await deployWithToken(token);
+    const payment = ethers.parseEther('1');
+    const expiry = (await latestTimestamp()) + 3600n;
+
+    const orderId = await createOrder(settlement, buyer, supplier, payment, 10n, expiry);
+    const deposit = await settlement.probeDeposit();
+    const contractAfterCreate = await token.balanceOf(await settlement.getAddress());
+    const buyerAfterCreate = await token.balanceOf(buyer.address);
+    const oldTreasuryBefore = await token.balanceOf(treasury.address);
+
+    await token.blacklist(treasury.address, true);
+    await expect(settlement.connect(buyer).cancelOrder(orderId)).to.be.revertedWith('blacklisted');
+
+    expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Created);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(payment + deposit);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(contractAfterCreate);
+    expect(await token.balanceOf(buyer.address)).to.equal(buyerAfterCreate);
+    expect(await token.balanceOf(treasury.address)).to.equal(oldTreasuryBefore);
+
+    const cleanTreasuryBefore = await token.balanceOf(other.address);
+    await settlement.connect(owner).setTreasury(other.address);
+    await settlement.connect(buyer).cancelOrder(orderId);
+
+    expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Cancelled);
+    expect(await token.balanceOf(buyer.address)).to.equal(buyerAfterCreate + payment);
+    expect(await token.balanceOf(other.address)).to.equal(cleanTreasuryBefore + deposit);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(0n);
+    expect(await token.balanceOf(treasury.address)).to.equal(oldTreasuryBefore);
+  });
+
+  // Q2(c): the payment push to a blacklisted supplier reverts and the order
+  // stays Created, but the buyer is not blacklisted, so the expiry refund still
+  // works. Recoverable through refundExpired.
+  it('reverts the payout to a blacklisted supplier and still refunds the buyer after expiry', async function () {
+    const Token = await ethers.getContractFactory('BlacklistingERC20');
+    const token = await Token.deploy();
+    await token.waitForDeployment();
+    const { buyer, supplier, other, settlement } = await deployWithToken(token);
+    const payment = ethers.parseEther('1');
+    const expiry = (await latestTimestamp()) + 3600n;
+
+    const orderId = await createOrder(settlement, buyer, supplier, payment, 10n, expiry);
+    const deposit = await settlement.probeDeposit();
+    const proof = await proofForOrder(settlement, orderId, 20n);
+    const contractAfterCreate = await token.balanceOf(await settlement.getAddress());
+    const buyerAfterCreate = await token.balanceOf(buyer.address);
+    const supplierBefore = await token.balanceOf(supplier.address);
+
     await token.blacklist(supplier.address, true);
     await expect(
       settlement
@@ -292,26 +360,58 @@ describe('H2LedgerSettlement proof binding and token handling', function () {
     ).to.be.revertedWith('blacklisted');
 
     expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Created);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(payment + deposit);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(contractAfterCreate);
+    expect(await token.balanceOf(supplier.address)).to.equal(supplierBefore);
+
+    await advanceTime(3601n);
+    await settlement.connect(other).refundExpired(orderId);
+
+    expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Expired);
+    expect(await token.balanceOf(buyer.address)).to.equal(buyerAfterCreate + payment + deposit);
+    expect(await token.balanceOf(supplier.address)).to.equal(supplierBefore);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(0n);
   });
 
-  it('blocks a pausable token', async function () {
+  // Q2(d): a paused token blocks every token-moving entry point separately.
+  it('reverts createOrder while the token is paused and creates no order', async function () {
     const Token = await ethers.getContractFactory('PausableERC20');
     const token = await Token.deploy();
     await token.waitForDeployment();
     const { buyer, supplier, settlement } = await deployWithToken(token);
+    const payment = ethers.parseEther('1');
+    const expiry = (await latestTimestamp()) + 3600n;
+    const buyerBefore = await token.balanceOf(buyer.address);
+
+    await token.setPaused(true);
+    await expect(
+      settlement.connect(buyer).createOrder(supplier.address, payment, 10n, expiry),
+    ).to.be.revertedWith('paused');
+
+    expect(await settlement.nextOrderId()).to.equal(1n);
+    expect(Number((await settlement.orders(1)).status)).to.equal(STATUS.None);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(0n);
+    expect(await token.balanceOf(buyer.address)).to.equal(buyerBefore);
+
+    await token.setPaused(false);
+    await createOrder(settlement, buyer, supplier, payment, 10n, expiry);
+    expect(await settlement.nextOrderId()).to.equal(2n);
+  });
+
+  it('reverts submitThresholdProof while the token is paused, then succeeds after unpause', async function () {
+    const Token = await ethers.getContractFactory('PausableERC20');
+    const token = await Token.deploy();
+    await token.waitForDeployment();
+    const { buyer, supplier, settlement } = await deployWithToken(token);
+    const payment = ethers.parseEther('1');
     const expiry = (await latestTimestamp()) + 3600n;
 
-    const orderId = await createOrder(
-      settlement,
-      buyer,
-      supplier,
-      ethers.parseEther('1'),
-      10n,
-      expiry,
-    );
+    const orderId = await createOrder(settlement, buyer, supplier, payment, 10n, expiry);
+    const deposit = await settlement.probeDeposit();
     const proof = await proofForOrder(settlement, orderId, 20n);
+    const buyerAfterCreate = await token.balanceOf(buyer.address);
+    const supplierBefore = await token.balanceOf(supplier.address);
 
-    // Pausing blocks the payment push.
     await token.setPaused(true);
     await expect(
       settlement
@@ -320,5 +420,74 @@ describe('H2LedgerSettlement proof binding and token handling', function () {
     ).to.be.revertedWith('paused');
 
     expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Created);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(payment + deposit);
+    expect(await token.balanceOf(supplier.address)).to.equal(supplierBefore);
+
+    await token.setPaused(false);
+    await settlement
+      .connect(supplier)
+      .submitThresholdProof(orderId, proof.pA, proof.pB, proof.pC, proof.pubSignals);
+
+    expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Fulfilled);
+    expect(await token.balanceOf(supplier.address)).to.equal(supplierBefore + payment);
+    expect(await token.balanceOf(buyer.address)).to.equal(buyerAfterCreate + deposit);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(0n);
+  });
+
+  it('reverts cancelOrder while the token is paused, then succeeds after unpause', async function () {
+    const Token = await ethers.getContractFactory('PausableERC20');
+    const token = await Token.deploy();
+    await token.waitForDeployment();
+    const { buyer, supplier, treasury, settlement } = await deployWithToken(token);
+    const payment = ethers.parseEther('1');
+    const expiry = (await latestTimestamp()) + 3600n;
+
+    const orderId = await createOrder(settlement, buyer, supplier, payment, 10n, expiry);
+    const deposit = await settlement.probeDeposit();
+    const buyerAfterCreate = await token.balanceOf(buyer.address);
+    const treasuryBefore = await token.balanceOf(treasury.address);
+
+    await token.setPaused(true);
+    await expect(settlement.connect(buyer).cancelOrder(orderId)).to.be.revertedWith('paused');
+
+    expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Created);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(payment + deposit);
+    expect(await token.balanceOf(buyer.address)).to.equal(buyerAfterCreate);
+
+    await token.setPaused(false);
+    await settlement.connect(buyer).cancelOrder(orderId);
+
+    expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Cancelled);
+    expect(await token.balanceOf(buyer.address)).to.equal(buyerAfterCreate + payment);
+    expect(await token.balanceOf(treasury.address)).to.equal(treasuryBefore + deposit);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(0n);
+  });
+
+  it('reverts refundExpired while the token is paused, then succeeds after unpause', async function () {
+    const Token = await ethers.getContractFactory('PausableERC20');
+    const token = await Token.deploy();
+    await token.waitForDeployment();
+    const { buyer, supplier, other, settlement } = await deployWithToken(token);
+    const payment = ethers.parseEther('1');
+    const expiry = (await latestTimestamp()) + 3600n;
+
+    const orderId = await createOrder(settlement, buyer, supplier, payment, 10n, expiry);
+    const deposit = await settlement.probeDeposit();
+    await advanceTime(3601n);
+    const buyerBefore = await token.balanceOf(buyer.address);
+
+    await token.setPaused(true);
+    await expect(settlement.connect(other).refundExpired(orderId)).to.be.revertedWith('paused');
+
+    expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Created);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(payment + deposit);
+    expect(await token.balanceOf(buyer.address)).to.equal(buyerBefore);
+
+    await token.setPaused(false);
+    await settlement.connect(other).refundExpired(orderId);
+
+    expect(Number((await settlement.orders(orderId)).status)).to.equal(STATUS.Expired);
+    expect(await token.balanceOf(buyer.address)).to.equal(buyerBefore + payment + deposit);
+    expect(await token.balanceOf(await settlement.getAddress())).to.equal(0n);
   });
 });

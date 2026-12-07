@@ -1,32 +1,16 @@
-﻿slither : 'npx hardhat clean' running (wd: C:\Users\nioom\h2ledger-poc)
-At line:1 char:1
-+ slither . --filter-paths "node_modules" 2>&1 | Out-File -FilePath log ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ('npx hardhat cl...m\h2ledger-poc):String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
+'npx hardhat clean' running (wd: C:\Users\nioom\h2ledger-poc)
 'npx hardhat clean --global' running (wd: C:\Users\nioom\h2ledger-poc)
 'npx hardhat compile --force' running (wd: C:\Users\nioom\h2ledger-poc)
 INFO:Detectors:
-Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6]) (contracts/Verifier.sol#74-202) calls 
-Groth16Verifier.verifyProof.asm_0.checkField() (contracts/Verifier.sol#76-81) which halt the execution 
-return(uint256,uint256)(0,0x20) (contracts/Verifier.sol#79)
-Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6]) (contracts/Verifier.sol#74-202) calls 
-Groth16Verifier.verifyProof.asm_0.checkPairing() (contracts/Verifier.sol#109-176) which halt the execution 
-return(uint256,uint256)(0,0x20) (contracts/Verifier.sol#95)
-Groth16Verifier.verifyProof.asm_0.checkPairing() (contracts/Verifier.sol#109-176) calls 
-Groth16Verifier.verifyProof.asm_0.g1_mulAccC() (contracts/Verifier.sol#84-107) which halt the execution 
-return(uint256,uint256)(0,0x20) (contracts/Verifier.sol#95)
+Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6]) (contracts/Verifier.sol#74-202) calls Groth16Verifier.verifyProof.asm_0.checkField() (contracts/Verifier.sol#76-81) which halt the execution return(uint256,uint256)(0,0x20) (contracts/Verifier.sol#79)
+Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6]) (contracts/Verifier.sol#74-202) calls Groth16Verifier.verifyProof.asm_0.checkPairing() (contracts/Verifier.sol#109-176) which halt the execution return(uint256,uint256)(0,0x20) (contracts/Verifier.sol#95)
+Groth16Verifier.verifyProof.asm_0.checkPairing() (contracts/Verifier.sol#109-176) calls Groth16Verifier.verifyProof.asm_0.g1_mulAccC() (contracts/Verifier.sol#84-107) which halt the execution return(uint256,uint256)(0,0x20) (contracts/Verifier.sol#95)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-return-in-assembly
 INFO:Detectors:
-H2LedgerSettlement._pullExact(address,uint256) (contracts/H2LedgerSettlement.sol#235-240) uses a dangerous strict 
-equality:
-	- require(bool,string)(afterBalance - beforeBalance == amount,fee-on-transfer unsupported) 
-(contracts/H2LedgerSettlement.sol#239)
-H2LedgerSettlement._pushExact(address,uint256) (contracts/H2LedgerSettlement.sol#244-249) uses a dangerous strict 
-equality:
-	- require(bool,string)(afterBalance - beforeBalance == amount,fee-on-transfer unsupported) 
-(contracts/H2LedgerSettlement.sol#248)
+H2LedgerSettlement._pullExact(address,uint256) (contracts/H2LedgerSettlement.sol#235-240) uses a dangerous strict equality:
+	- require(bool,string)(afterBalance - beforeBalance == amount,fee-on-transfer unsupported) (contracts/H2LedgerSettlement.sol#239)
+H2LedgerSettlement._pushExact(address,uint256) (contracts/H2LedgerSettlement.sol#244-249) uses a dangerous strict equality:
+	- require(bool,string)(afterBalance - beforeBalance == amount,fee-on-transfer unsupported) (contracts/H2LedgerSettlement.sol#248)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
 INFO:Detectors:
 FeeOnTransferERC20._inTransferFrom (contracts/mocks/FeeOnTransferERC20.sol#14) is written in both
@@ -45,25 +29,21 @@ Reentrancy in ReentrantERC20.transferFrom(address,address,uint256) (contracts/mo
 	- reentrySucceeded = success (contracts/mocks/ReentrantERC20.sol#30)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
 INFO:Detectors:
-H2LedgerSettlement.createOrder(address,uint256,uint256,uint64) (contracts/H2LedgerSettlement.sol#115-144) uses 
-timestamp for comparisons
+H2LedgerSettlement.createOrder(address,uint256,uint256,uint64) (contracts/H2LedgerSettlement.sol#115-144) uses timestamp for comparisons
 	Dangerous comparisons:
 	- require(bool,string)(expiry > block.timestamp,expiry not future) (contracts/H2LedgerSettlement.sol#124)
-H2LedgerSettlement.submitThresholdProof(uint256,uint256[2],uint256[2][2],uint256[2],uint256[6]) 
-(contracts/H2LedgerSettlement.sol#149-176) uses timestamp for comparisons
+H2LedgerSettlement.submitThresholdProof(uint256,uint256[2],uint256[2][2],uint256[2],uint256[6]) (contracts/H2LedgerSettlement.sol#149-176) uses timestamp for comparisons
 	Dangerous comparisons:
 	- require(bool,string)(block.timestamp < order.expiry,order expired) (contracts/H2LedgerSettlement.sol#159)
 H2LedgerSettlement.cancelOrder(uint256) (contracts/H2LedgerSettlement.sol#180-191) uses timestamp for comparisons
 	Dangerous comparisons:
-	- require(bool,string)(block.timestamp < order.expiry,expired; use refundExpired) 
-(contracts/H2LedgerSettlement.sol#184)
+	- require(bool,string)(block.timestamp < order.expiry,expired; use refundExpired) (contracts/H2LedgerSettlement.sol#184)
 H2LedgerSettlement.refundExpired(uint256) (contracts/H2LedgerSettlement.sol#195-204) uses timestamp for comparisons
 	Dangerous comparisons:
 	- require(bool,string)(block.timestamp >= order.expiry,not expired) (contracts/H2LedgerSettlement.sol#198)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
 INFO:Detectors:
-Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6]) (contracts/Verifier.sol#74-202) uses 
-assembly
+Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6]) (contracts/Verifier.sol#74-202) uses assembly
 	- INLINE ASM (contracts/Verifier.sol#75-201)
 Groth16Verifier.verifyProof.asm_0.checkField() (contracts/Verifier.sol#76-81) uses assembly
 	- INLINE ASM (contracts/Verifier.sol#76-81)
@@ -82,39 +62,24 @@ Low level call in ReentrantERC20.transferFrom(address,address,uint256) (contract
 	- (success,None) = target.call(payload) (contracts/mocks/ReentrantERC20.sol#29)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
 INFO:Detectors:
-Groth16Verifier (contracts/Verifier.sol#23-203) should inherit from IGroth16Verifier 
-(contracts/interfaces/IGroth16Verifier.sol#8-15)
+Groth16Verifier (contracts/Verifier.sol#23-203) should inherit from IGroth16Verifier (contracts/interfaces/IGroth16Verifier.sol#8-15)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
 INFO:Detectors:
-Parameter Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6])._pA (contracts/Verifier.sol#74) 
-is not in mixedCase
-Parameter Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6])._pB (contracts/Verifier.sol#74) 
-is not in mixedCase
-Parameter Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6])._pC (contracts/Verifier.sol#74) 
-is not in mixedCase
-Parameter Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6])._pubSignals 
-(contracts/Verifier.sol#74) is not in mixedCase
-Parameter Groth16Verifier.verifyProof.asm_0.checkField().v_verifyProof_asm_0_checkField (contracts/Verifier.sol#76) is 
-not in mixedCase
+Parameter Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6])._pA (contracts/Verifier.sol#74) is not in mixedCase
+Parameter Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6])._pB (contracts/Verifier.sol#74) is not in mixedCase
+Parameter Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6])._pC (contracts/Verifier.sol#74) is not in mixedCase
+Parameter Groth16Verifier.verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[6])._pubSignals (contracts/Verifier.sol#74) is not in mixedCase
+Parameter Groth16Verifier.verifyProof.asm_0.checkField().v_verifyProof_asm_0_checkField (contracts/Verifier.sol#76) is not in mixedCase
 Function Groth16Verifier.verifyProof.asm_0.g1_mulAccC() (contracts/Verifier.sol#84-107) is not in mixedCase
-Parameter Groth16Verifier.verifyProof.asm_0.g1_mulAccC().pR_verifyProof_asm_0_g1_mulAccC (contracts/Verifier.sol#84) 
-is not in mixedCase
-Parameter Groth16Verifier.verifyProof.asm_0.g1_mulAccC().x_verifyProof_asm_0_g1_mulAccC (contracts/Verifier.sol#84) is 
-not in mixedCase
-Parameter Groth16Verifier.verifyProof.asm_0.g1_mulAccC().y_verifyProof_asm_0_g1_mulAccC (contracts/Verifier.sol#84) is 
-not in mixedCase
-Parameter Groth16Verifier.verifyProof.asm_0.g1_mulAccC().s_verifyProof_asm_0_g1_mulAccC (contracts/Verifier.sol#84) is 
-not in mixedCase
-Parameter Groth16Verifier.verifyProof.asm_0.checkPairing().pA_verifyProof_asm_0_checkPairing 
-(contracts/Verifier.sol#109) is not in mixedCase
-Parameter Groth16Verifier.verifyProof.asm_0.checkPairing().pB_verifyProof_asm_0_checkPairing 
-(contracts/Verifier.sol#109) is not in mixedCase
-Parameter Groth16Verifier.verifyProof.asm_0.checkPairing().pC_verifyProof_asm_0_checkPairing 
-(contracts/Verifier.sol#109) is not in mixedCase
-Parameter Groth16Verifier.verifyProof.asm_0.checkPairing().pubSignals_verifyProof_asm_0_checkPairing 
-(contracts/Verifier.sol#109) is not in mixedCase
-Parameter Groth16Verifier.verifyProof.asm_0.checkPairing().pMem_verifyProof_asm_0_checkPairing 
-(contracts/Verifier.sol#109) is not in mixedCase
+Parameter Groth16Verifier.verifyProof.asm_0.g1_mulAccC().pR_verifyProof_asm_0_g1_mulAccC (contracts/Verifier.sol#84) is not in mixedCase
+Parameter Groth16Verifier.verifyProof.asm_0.g1_mulAccC().x_verifyProof_asm_0_g1_mulAccC (contracts/Verifier.sol#84) is not in mixedCase
+Parameter Groth16Verifier.verifyProof.asm_0.g1_mulAccC().y_verifyProof_asm_0_g1_mulAccC (contracts/Verifier.sol#84) is not in mixedCase
+Parameter Groth16Verifier.verifyProof.asm_0.g1_mulAccC().s_verifyProof_asm_0_g1_mulAccC (contracts/Verifier.sol#84) is not in mixedCase
+Parameter Groth16Verifier.verifyProof.asm_0.checkPairing().pA_verifyProof_asm_0_checkPairing (contracts/Verifier.sol#109) is not in mixedCase
+Parameter Groth16Verifier.verifyProof.asm_0.checkPairing().pB_verifyProof_asm_0_checkPairing (contracts/Verifier.sol#109) is not in mixedCase
+Parameter Groth16Verifier.verifyProof.asm_0.checkPairing().pC_verifyProof_asm_0_checkPairing (contracts/Verifier.sol#109) is not in mixedCase
+Parameter Groth16Verifier.verifyProof.asm_0.checkPairing().pubSignals_verifyProof_asm_0_checkPairing (contracts/Verifier.sol#109) is not in mixedCase
+Parameter Groth16Verifier.verifyProof.asm_0.checkPairing().pMem_verifyProof_asm_0_checkPairing (contracts/Verifier.sol#109) is not in mixedCase
 Constant Groth16Verifier.r (contracts/Verifier.sol#25) is not in UPPER_CASE_WITH_UNDERSCORES
 Constant Groth16Verifier.q (contracts/Verifier.sol#27) is not in UPPER_CASE_WITH_UNDERSCORES
 Constant Groth16Verifier.alphax (contracts/Verifier.sol#30) is not in UPPER_CASE_WITH_UNDERSCORES

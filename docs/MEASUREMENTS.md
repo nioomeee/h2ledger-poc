@@ -28,7 +28,7 @@ Raw evidence:
 | `logs/environment.log` | host, Node, npm, Circom, snarkjs, solc, Hardhat, Slither |
 | `logs/r1cs-info.log` | circuit shape from `snarkjs r1cs info` |
 | `logs/ceremony.log` | development ptau/zkey contributions and verification |
-| `logs/tests.log` | 19 circuit tests + 45 Hardhat tests |
+| `logs/tests.log` | 19 circuit tests + 50 Hardhat tests |
 | `logs/measurements.json` | machine-readable gas and timing |
 | `logs/measurements.log` | human-readable measurement transcript |
 | `logs/fiat-cost.json` / `.log` | parameterised fiat conversion |
@@ -62,9 +62,14 @@ Recorded in `logs/measurements.json` and `logs/environment.log`:
 
 The JSON records the `HEAD` commit (`gitCommit`), a `gitDirty` flag under the
 policy "tracked files outside `logs/`; untracked files excluded"
-(`gitDirtyPolicy`), and the timestamp. `keys/ceremony.json` is committed and is
-read, not rewritten, by a measurement run. Re-running on a clean checkout gives
-the same gas shape but different off-chain timings.
+(`gitDirtyPolicy`), and the timestamp. The committed run records
+`gitCommit=68e089b4511ccd5c48920f9e8c7cc23c461dc4ab` and `gitDirty=false`.
+That is the **code commit that was measured**. The measurement logs are committed
+afterwards, so the commit that contains this log necessarily has a different
+hash; this is the commit-hash chicken-and-egg, not a reproducibility failure.
+`keys/ceremony.json` is committed and is read, not rewritten, by a measurement
+run. Re-running on a clean checkout gives the same gas shape but different
+off-chain timings.
 
 ## 3. Circuit shape
 
@@ -110,21 +115,21 @@ measured on the same circuit.
 | Operation | n | Min | Median | Mean | Max | Std. dev. |
 |---|---:|---:|---:|---:|---:|---:|
 | `createOrder` | 32 | 184,254 | 184,266 | 184,265.6 | 184,266 | 2.1 |
-| Valid `submitThresholdProof` | 32 | 297,709 | 297,745 | 298,272.3 | 314,845 | 2,976.6 |
-| Failed proof, well-formed but false | 1 | — | 264,813 | — | — | — |
-| Failed proof, malformed G1 coordinate, 3,000,000 gas limit | 1 | — | 2,909,308 | — | — | — |
+| Valid `submitThresholdProof` | 32 | 297,697 | 297,733 | 298,264.8 | 314,833 | 2,975.8 |
+| Failed proof, well-formed but false | 1 | — | 264,849 | — | — | — |
+| Failed proof, malformed G1 coordinate, 3,000,000 gas limit | 1 | — | 2,909,309 | — | — | — |
 | `cancelOrder` / forfeit | 1 | — | 86,040 | — | — | — |
 | `refundExpired` | 1 | — | 56,068 | — | — | — |
-| Verifier call through `VerifierHarness` | 1 | — | 252,497 | — | — | — |
+| Verifier call through `VerifierHarness` | 1 | — | 252,485 | — | — | — |
 
 Notes:
 
-- The first valid submission in the run was the 314,845-gas outlier; the other 31
-  were between 297,709 and 297,745. The median is the representative value.
+- The first valid submission in the run was the 314,833-gas outlier; the other 31
+  were between 297,697 and 297,745. The median is the representative value.
 - The failed well-formed proof is a valid proof with `pi_c` replaced by `pi_a`.
   It reaches the pairing check and reverts with `"invalid proof"`.
 - The malformed case shifts one G1 coordinate by one. It is not guaranteed to
-  remain on the curve and consumed 2,909,308 gas with a 3,000,000 gas limit. This
+  remain on the curve and consumed 2,909,309 gas with a 3,000,000 gas limit. This
   is a gas-griefing observation, not a protocol loss: the submitter pays.
 - The verifier call is measured through a small harness, so it includes one
   external call and a return. It is not the same as the verifier's internal
@@ -147,31 +152,49 @@ Measured in-process with `process.hrtime.bigint()`, after one warm-up proof, for
 
 | Phase | n | Min (ms) | Median (ms) | Mean (ms) | Max (ms) | Std. dev. (ms) |
 |---|---:|---:|---:|---:|---:|---:|
-| Witness generation (`snarkjs.wtns.calculate`) | 32 | 8.889 | 9.632 | 9.714 | 12.164 | 0.632 |
-| Groth16 proving (`snarkjs.groth16.prove`) | 32 | 27.809 | 31.662 | 32.082 | 41.446 | 3.186 |
-| Off-chain verification (`snarkjs.groth16.verify`) | 32 | 6.347 | 6.811 | 6.950 | 8.368 | 0.504 |
+| Witness generation (`snarkjs.wtns.calculate`) | 32 | 8.880 | 9.783 | 9.993 | 12.697 | 0.761 |
+| Groth16 proving (`snarkjs.groth16.prove`) | 32 | 30.476 | 32.750 | 33.242 | 37.803 | 2.090 |
+| Off-chain verification (`snarkjs.groth16.verify`) | 32 | 6.450 | 7.325 | 7.264 | 8.234 | 0.381 |
 
 These are single-process Node.js timings on the host above. They are not
 multi-threaded, GPU-accelerated, browser, mobile, or server benchmarks. A
 different host will produce different numbers.
 
-**Run-to-run spread.** The same scripts were run twice on this host at
-`04478fc` and `f86d9e7` with no change to `scripts/measure.js` or
-`scripts/fiat-cost.js` in between (`git diff 04478fc f86d9e7 -- scripts/measure.js
-scripts/fiat-cost.js` is empty). Median timings differed as follows:
+**Run-to-run spread.** The same scripts were run on this host at `04478fc`,
+`f86d9e7`, and `68e089b` with no change to `scripts/measure.js` or
+`scripts/fiat-cost.js` in between. Median timings differed as follows:
 
-| Phase | Run A (`logs/fixes/F2-green-reproduce.log`) | Run B (`logs/fixes/F8-green-reproduce.log`) |
-|---|---:|---:|
-| Witness generation | 9.408 ms | 9.632 ms |
-| Groth16 proving | 31.556 ms | 31.662 ms |
-| Off-chain verification | 6.966 ms | 6.811 ms |
+| Phase | Run A (`logs/fixes/F2-green-reproduce.log`) | Run B (`logs/fixes/F8-green-reproduce.log`) | Run C (`logs/measurements.log`) |
+|---|---:|---:|---:|
+| Witness generation | 9.408 ms | 9.632 ms | 9.783 ms |
+| Groth16 proving | 31.556 ms | 31.662 ms | 32.75 ms |
+| Off-chain verification | 6.966 ms | 6.811 ms | 7.325 ms |
 
-Median gas also moved slightly: valid submit 297,733 → 297,745, failed
-well-formed 264,801 → 264,813, malformed 2,909,307 → 2,909,308. Deployment gas
-was identical in both runs. `snarkjs.groth16.fullProve` is not bit-reproducible —
-Groth16 proofs are randomised per run — so per-proof calldata gas varies by a
-few gas between runs. Timing and single-run gas figures should be quoted with
-min/median/max rather than as exact values.
+**Ceremony-independent gas, old log vs new log.** The old run is
+`logs/fixes/Q3-before-measurements.log` at `f86d9e7`; the new run is
+`logs/measurements.log` at `68e089b`. Deployment, `createOrder`, cancellation,
+and refund gas are identical because the contracts, circuit, keys, and compiler
+settings did not change. Per-proof submit/revert gas moves by a few gas because
+Groth16 proofs are randomised, so calldata zero-byte counts change.
+
+| Metric | Old log (`f86d9e7`) | New log (`68e089b`) | Delta |
+|---|---:|---:|---:|
+| `MockERC20` deployment | 512,905 | 512,905 | 0 |
+| Verifier deployment | 445,773 | 445,773 | 0 |
+| Settlement deployment | 1,536,308 | 1,536,308 | 0 |
+| `createOrder`, median | 184,266 | 184,266 | 0 |
+| Verifier call through harness | 252,497 | 252,485 | -12 |
+| Valid submit, min | 297,709 | 297,697 | -12 |
+| Valid submit, median | 297,745 | 297,733 | -12 |
+| Valid submit, mean | 298,272.25 | 298,264.75 | -7.5 |
+| Valid submit, max | 314,845 | 314,833 | -12 |
+| Failed proof, well-formed | 264,813 | 264,849 | +36 |
+| Failed proof, malformed | 2,909,308 | 2,909,309 | +1 |
+| `cancelOrder` / forfeit | 86,040 | 86,040 | 0 |
+| `refundExpired` | 56,068 | 56,068 | 0 |
+
+Timing and single-run gas figures should be quoted with min/median/max rather
+than as exact values.
 
 ## 6. Fiat-cost illustration
 
@@ -188,16 +211,16 @@ example uses 30 gwei and ETH/USD 3000:
 |---|---:|---:|
 | Verifier deployment | 445,773 | $40.119570 |
 | Settlement deployment | 1,536,308 | $138.267720 |
-| Verifier call (harness) | 252,497 | $22.724730 |
+| Verifier call (harness) | 252,485 | $22.723650 |
 | `createOrder`, median | 184,266 | $16.583940 |
-| Valid submit, median | 297,745 | $26.797050 |
-| Valid submit, min | 297,709 | $26.793810 |
-| Valid submit, max | 314,845 | $28.336050 |
-| Failed proof, well-formed | 264,813 | $23.833170 |
-| Failed proof, malformed | 2,909,308 | $261.837720 |
+| Valid submit, median | 297,733 | $26.795970 |
+| Valid submit, min | 297,697 | $26.792730 |
+| Valid submit, max | 314,833 | $28.334970 |
+| Failed proof, well-formed | 264,849 | $23.836410 |
+| Failed proof, malformed | 2,909,309 | $261.837810 |
 | Cancel / forfeit | 86,040 | $7.743600 |
 | Refund expired | 56,068 | $5.046120 |
-| 100 successful proofs, marginal | 29,774,500 | $2679.705000 |
+| 100 successful proofs, marginal | 29,773,300 | $2679.597000 |
 
 To use a different assumption:
 
@@ -209,6 +232,12 @@ The output is written to `logs/fiat-cost.json` and `logs/fiat-cost.log`.
 
 ## 7. Cost-of-probing simulation
 
+Amounts in this table are in base units of the payment token. The measured test
+token is an 18-decimal OpenZeppelin ERC-20, so "1 smallest-unit" is
+`paymentAmount = 1` and "1 whole-token" is `1,000,000,000,000,000,000` base
+units. Token decimals are a property of the payment token, not of the settlement
+contract.
+
 `scripts/probing-simulation.js` runs 10 probes per strategy on a fresh local
 chain. Each strategy's gas total includes `createOrder` and the terminal action.
 Token deltas exclude ETH gas.
@@ -217,12 +246,12 @@ Token deltas exclude ETH gas.
 |---|---:|---:|---|---|
 | Cancel before expiry | 10 | 250,104 | buyer −1 deposit; treasury +1 deposit | none |
 | Patient expiry | 10 | 235,522 | none | none |
-| Fulfil, 1-unit payment | 10 | 481,927 | buyer −1 unit; supplier +1 unit | `actual >= threshold` |
-| Fulfil, 1-token payment | 10 | 481,984.6 | buyer −1 token; supplier +1 token | `actual >= threshold` |
+| Fulfil, 1 smallest-unit payment | 10 | 481,929.4 | buyer −1 base unit; supplier +1 base unit | `actual >= threshold` |
+| Fulfil, 1 whole-token payment | 10 | 481,977.4 | buyer −1 whole token; supplier +1 whole token | `actual >= threshold` |
 
 The important result is the third row: the deposit returns to the buyer on a
 successful proof, so a buyer can set `paymentAmount = 1` and learn a comparison
-bit for one smallest unit plus gas. Option A prices active cancellation, not
+bit for one base unit plus gas. Option A prices active cancellation, not
 patient expiry or micro-payment probing. This is stated as a residual weakness in
 `docs/THREAT_MODEL.md`; it is not fixed in v1.
 
@@ -237,9 +266,9 @@ for the v1 implementation.
 | 128 R1CS constraints | Not reproduced for the old circuit; old R1CS has 69 constraints | v1 has 198 total (193 non-linear) |
 | 193 wires | Old R1CS has 71 wires | v1 has 202 wires |
 | 2,850,000 verifier deployment gas | Not traceable; old deployment not reproduced here | v1 verifier deployment is 445,773 gas |
-| 289,096 gas per verification | Not traceable; old deployment not reproduced here | v1 valid submit median is 297,745 gas; harness verifier call is 252,497 gas |
-| ~100 ms off-chain verification | Not traceable | v1 median off-chain verification is 6.811 ms on this host |
-| ~1–2 s proof generation | Not traceable | v1 median proving is 31.662 ms on this host |
+| 289,096 gas per verification | Not traceable; old deployment not reproduced here | v1 valid submit median is 297,733 gas; harness verifier call is 252,485 gas |
+| ~100 ms off-chain verification | Not traceable | v1 median off-chain verification is 7.325 ms on this host |
+| ~1–2 s proof generation | Not traceable | v1 median proving is 32.75 ms on this host |
 | 256-byte proof | Consistent with Groth16/BN254 | 256 bytes canonical; 480 bytes submit calldata |
 | ~$0.87 per verification at 30 gwei | Arithmetic does not follow from the claimed gas; also depends on ETH/USD | At assumed 30 gwei and $3000, v1 median submit is about $26.80 |
 | "Perfect ZK" / "zero information leakage" | Not claimed | Only `actualAmount` is private; metadata is public |
