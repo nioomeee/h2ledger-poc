@@ -1,0 +1,68 @@
+﻿
+
+  H2LedgerSettlement governance and configuration
+    Γ£ö restricts configuration to the owner (50ms)
+    Γ£ö updates the probe deposit for future orders only
+    Γ£ö rejects a zero probe deposit
+    Γ£ö advances the registry epoch and invalidates proofs for the old epoch (491ms)
+    Γ£ö requires the registry epoch to increase monotonically
+    Γ£ö routes future forfeited deposits to the updated treasury (105ms)
+    Γ£ö validates constructor arguments
+
+  H2LedgerSettlement escrow conservation (randomized stateful test)
+    Γ£ö keeps contract balance equal to the sum of open orders (349ms)
+
+  F5: registry epoch bound (epoch < SNARK_SCALAR_FIELD)
+    constructor
+      Γ£ö accepts epoch = r - 1
+      Γ£ö rejects epoch = r
+      Γ£ö rejects epoch = r + 1
+    setRegistryEpoch
+      Γ£ö accepts epoch = r - 1
+      Γ£ö rejects epoch = r
+      Γ£ö rejects epoch = r + 1
+    submissions remain possible after a max valid epoch
+      Γ£ö a proof verifies at epoch r - 1 (111ms)
+
+  F3: expiry boundary (live while now < expiry, expired when now >= expiry)
+    at expiry - 1 (live)
+      Γ£ö submit succeeds
+      Γ£ö cancel succeeds
+      Γ£ö refund reverts with "not expired"
+    at expiry (expired)
+      Γ£ö submit reverts with "order expired"
+      Γ£ö cancel reverts with "expired; use refundExpired"
+      Γ£ö refund succeeds
+    at expiry + 1 (expired)
+      Γ£ö submit reverts with "order expired"
+      Γ£ö cancel reverts with "expired; use refundExpired"
+      Γ£ö refund succeeds
+
+  H2LedgerSettlement proof binding and token handling
+    Γ£ö rejects a proof generated for a different order id (55ms)
+    Γ£ö rejects mutation of each public signal (57ms)
+    Γ£ö rejects a valid proof whose public signals were replaced with another order (56ms)
+    Γ£ö rejects a malformed proof (45ms)
+    Γ£ö direct verifier call proves the generated ABI and signal order (56ms)
+    Γ£ö blocks a reentrant createOrder from a malicious token (55ms)
+    Γ£ö rejects a fee-on-transfer pull (41ms)
+    Γ£ö rejects a fee-on-transfer push and leaves the order open (105ms)
+    Γ£ö rejects a false-returning token (52ms)
+    Γ£ö blocks a blacklisting token (113ms)
+    Γ£ö blocks a pausable token (110ms)
+
+  H2LedgerSettlement core lifecycle
+    Γ£ö fulfils an order with a valid proof and returns the deposit to the buyer (79ms)
+    Γ£ö accepts actualAmount == threshold and the 64-bit boundary (122ms)
+    Γ£ö rejects a second fulfilment of the same order (54ms)
+    Γ£ö refunds payment + deposit after expiry and rejects proof submission after expiry (56ms)
+    Γ£ö cancels before expiry, refunds payment, and forfeits the deposit to treasury
+    Γ£ö rejects cancellation after expiry and refund before expiry
+    Γ£ö rejects cancellation by anyone other than the buyer
+    Γ£ö validates order creation inputs
+    Γ£ö rejects a proof submitted by someone other than the order supplier (59ms)
+    Γ£ö fails with an insufficient gas limit and succeeds on retry (157ms)
+
+
+  45 passing (13s)
+

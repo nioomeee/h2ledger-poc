@@ -1,0 +1,937 @@
+{
+  "timestamp": "2026-12-06T23:33:33.247Z",
+  "meta": {
+    "nPerStrategy": 10,
+    "probeDeposit": "1000000000000000000",
+    "microPayment": "1",
+    "normalPayment": "1000000000000000000",
+    "minimumPaymentSimulated": "1000000000000000000",
+    "microPaymentEffective": "1000000000000000000",
+    "normalPaymentEffective": "1000000000000000000",
+    "chainId": "31337",
+    "hardfork": "cancun",
+    "note": "Local Hardhat network. Token deltas exclude ETH gas; gas is reported separately."
+  },
+  "strategies": [
+    {
+      "strategy": "cancel_before_expiry",
+      "count": 10,
+      "gasUsedTotal": 2501040,
+      "gasUsedAverage": 250104,
+      "tokenDeltaTotals": {
+        "buyer": "-10000000000000000000",
+        "supplier": "0",
+        "treasury": "10000000000000000000",
+        "contract": "0"
+      },
+      "results": [
+        {
+          "index": 0,
+          "orderId": "1",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 81240,
+          "gasUsed": 265494,
+          "learnedProof": false,
+          "note": "deposit forfeited to treasury",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "0",
+            "treasury": "1000000000000000000",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 1,
+          "orderId": "2",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 64140,
+          "gasUsed": 248394,
+          "learnedProof": false,
+          "note": "deposit forfeited to treasury",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "0",
+            "treasury": "1000000000000000000",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 2,
+          "orderId": "3",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 64140,
+          "gasUsed": 248394,
+          "learnedProof": false,
+          "note": "deposit forfeited to treasury",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "0",
+            "treasury": "1000000000000000000",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 3,
+          "orderId": "4",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 64140,
+          "gasUsed": 248394,
+          "learnedProof": false,
+          "note": "deposit forfeited to treasury",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "0",
+            "treasury": "1000000000000000000",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 4,
+          "orderId": "5",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 64140,
+          "gasUsed": 248394,
+          "learnedProof": false,
+          "note": "deposit forfeited to treasury",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "0",
+            "treasury": "1000000000000000000",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 5,
+          "orderId": "6",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 64140,
+          "gasUsed": 248394,
+          "learnedProof": false,
+          "note": "deposit forfeited to treasury",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "0",
+            "treasury": "1000000000000000000",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 6,
+          "orderId": "7",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 64140,
+          "gasUsed": 248394,
+          "learnedProof": false,
+          "note": "deposit forfeited to treasury",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "0",
+            "treasury": "1000000000000000000",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 7,
+          "orderId": "8",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 64140,
+          "gasUsed": 248394,
+          "learnedProof": false,
+          "note": "deposit forfeited to treasury",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "0",
+            "treasury": "1000000000000000000",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 8,
+          "orderId": "9",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 64140,
+          "gasUsed": 248394,
+          "learnedProof": false,
+          "note": "deposit forfeited to treasury",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "0",
+            "treasury": "1000000000000000000",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 9,
+          "orderId": "10",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 64140,
+          "gasUsed": 248394,
+          "learnedProof": false,
+          "note": "deposit forfeited to treasury",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "0",
+            "treasury": "1000000000000000000",
+            "contract": "0"
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "patient_expiry",
+      "count": 10,
+      "gasUsedTotal": 2355220,
+      "gasUsedAverage": 235522,
+      "tokenDeltaTotals": {
+        "buyer": "0",
+        "supplier": "0",
+        "treasury": "0",
+        "contract": "0"
+      },
+      "results": [
+        {
+          "index": 0,
+          "orderId": "11",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 51268,
+          "gasUsed": 235522,
+          "learnedProof": false,
+          "note": "payment and deposit returned; capital was locked until expiry",
+          "tokenDelta": {
+            "buyer": "0",
+            "supplier": "0",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 1,
+          "orderId": "12",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 51268,
+          "gasUsed": 235522,
+          "learnedProof": false,
+          "note": "payment and deposit returned; capital was locked until expiry",
+          "tokenDelta": {
+            "buyer": "0",
+            "supplier": "0",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 2,
+          "orderId": "13",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 51268,
+          "gasUsed": 235522,
+          "learnedProof": false,
+          "note": "payment and deposit returned; capital was locked until expiry",
+          "tokenDelta": {
+            "buyer": "0",
+            "supplier": "0",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 3,
+          "orderId": "14",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 51268,
+          "gasUsed": 235522,
+          "learnedProof": false,
+          "note": "payment and deposit returned; capital was locked until expiry",
+          "tokenDelta": {
+            "buyer": "0",
+            "supplier": "0",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 4,
+          "orderId": "15",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 51268,
+          "gasUsed": 235522,
+          "learnedProof": false,
+          "note": "payment and deposit returned; capital was locked until expiry",
+          "tokenDelta": {
+            "buyer": "0",
+            "supplier": "0",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 5,
+          "orderId": "16",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 51268,
+          "gasUsed": 235522,
+          "learnedProof": false,
+          "note": "payment and deposit returned; capital was locked until expiry",
+          "tokenDelta": {
+            "buyer": "0",
+            "supplier": "0",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 6,
+          "orderId": "17",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 51268,
+          "gasUsed": 235522,
+          "learnedProof": false,
+          "note": "payment and deposit returned; capital was locked until expiry",
+          "tokenDelta": {
+            "buyer": "0",
+            "supplier": "0",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 7,
+          "orderId": "18",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 51268,
+          "gasUsed": 235522,
+          "learnedProof": false,
+          "note": "payment and deposit returned; capital was locked until expiry",
+          "tokenDelta": {
+            "buyer": "0",
+            "supplier": "0",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 8,
+          "orderId": "19",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 51268,
+          "gasUsed": 235522,
+          "learnedProof": false,
+          "note": "payment and deposit returned; capital was locked until expiry",
+          "tokenDelta": {
+            "buyer": "0",
+            "supplier": "0",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 9,
+          "orderId": "20",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 51268,
+          "gasUsed": 235522,
+          "learnedProof": false,
+          "note": "payment and deposit returned; capital was locked until expiry",
+          "tokenDelta": {
+            "buyer": "0",
+            "supplier": "0",
+            "treasury": "0",
+            "contract": "0"
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "fulfil_micro_payment",
+      "count": 10,
+      "gasUsedTotal": 4819282,
+      "gasUsedAverage": 481928.2,
+      "tokenDeltaTotals": {
+        "buyer": "-10",
+        "supplier": "10",
+        "treasury": "0",
+        "contract": "0"
+      },
+      "results": [
+        {
+          "index": 0,
+          "orderId": "21",
+          "threshold": "3000",
+          "paymentAmount": "1",
+          "createGasUsed": 184194,
+          "actionGasUsed": 297745,
+          "gasUsed": 481939,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
+          "tokenDelta": {
+            "buyer": "-1",
+            "supplier": "1",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 1,
+          "orderId": "22",
+          "threshold": "3001",
+          "paymentAmount": "1",
+          "createGasUsed": 184194,
+          "actionGasUsed": 297733,
+          "gasUsed": 481927,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
+          "tokenDelta": {
+            "buyer": "-1",
+            "supplier": "1",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 2,
+          "orderId": "23",
+          "threshold": "3002",
+          "paymentAmount": "1",
+          "createGasUsed": 184194,
+          "actionGasUsed": 297733,
+          "gasUsed": 481927,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
+          "tokenDelta": {
+            "buyer": "-1",
+            "supplier": "1",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 3,
+          "orderId": "24",
+          "threshold": "3003",
+          "paymentAmount": "1",
+          "createGasUsed": 184194,
+          "actionGasUsed": 297733,
+          "gasUsed": 481927,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
+          "tokenDelta": {
+            "buyer": "-1",
+            "supplier": "1",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 4,
+          "orderId": "25",
+          "threshold": "3004",
+          "paymentAmount": "1",
+          "createGasUsed": 184194,
+          "actionGasUsed": 297745,
+          "gasUsed": 481939,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
+          "tokenDelta": {
+            "buyer": "-1",
+            "supplier": "1",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 5,
+          "orderId": "26",
+          "threshold": "3005",
+          "paymentAmount": "1",
+          "createGasUsed": 184194,
+          "actionGasUsed": 297745,
+          "gasUsed": 481939,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
+          "tokenDelta": {
+            "buyer": "-1",
+            "supplier": "1",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 6,
+          "orderId": "27",
+          "threshold": "3006",
+          "paymentAmount": "1",
+          "createGasUsed": 184194,
+          "actionGasUsed": 297709,
+          "gasUsed": 481903,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
+          "tokenDelta": {
+            "buyer": "-1",
+            "supplier": "1",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 7,
+          "orderId": "28",
+          "threshold": "3007",
+          "paymentAmount": "1",
+          "createGasUsed": 184194,
+          "actionGasUsed": 297745,
+          "gasUsed": 481939,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
+          "tokenDelta": {
+            "buyer": "-1",
+            "supplier": "1",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 8,
+          "orderId": "29",
+          "threshold": "3008",
+          "paymentAmount": "1",
+          "createGasUsed": 184194,
+          "actionGasUsed": 297721,
+          "gasUsed": 481915,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
+          "tokenDelta": {
+            "buyer": "-1",
+            "supplier": "1",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 9,
+          "orderId": "30",
+          "threshold": "3009",
+          "paymentAmount": "1",
+          "createGasUsed": 184194,
+          "actionGasUsed": 297733,
+          "gasUsed": 481927,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold; supplier receives 1 smallest unit",
+          "tokenDelta": {
+            "buyer": "-1",
+            "supplier": "1",
+            "treasury": "0",
+            "contract": "0"
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "fulfil_micro_payment_with_minimum",
+      "count": 10,
+      "gasUsedTotal": 4819882,
+      "gasUsedAverage": 481988.2,
+      "tokenDeltaTotals": {
+        "buyer": "-10000000000000000000",
+        "supplier": "10000000000000000000",
+        "treasury": "0",
+        "contract": "0"
+      },
+      "results": [
+        {
+          "index": 0,
+          "orderId": "31",
+          "threshold": "5000",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297745,
+          "gasUsed": 481999,
+          "learnedProof": true,
+          "note": "simulated minimum payment: buyer learns actual >= threshold and pays the simulated minimum",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 1,
+          "orderId": "32",
+          "threshold": "5001",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297745,
+          "gasUsed": 481999,
+          "learnedProof": true,
+          "note": "simulated minimum payment: buyer learns actual >= threshold and pays the simulated minimum",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 2,
+          "orderId": "33",
+          "threshold": "5002",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297745,
+          "gasUsed": 481999,
+          "learnedProof": true,
+          "note": "simulated minimum payment: buyer learns actual >= threshold and pays the simulated minimum",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 3,
+          "orderId": "34",
+          "threshold": "5003",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297745,
+          "gasUsed": 481999,
+          "learnedProof": true,
+          "note": "simulated minimum payment: buyer learns actual >= threshold and pays the simulated minimum",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 4,
+          "orderId": "35",
+          "threshold": "5004",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297733,
+          "gasUsed": 481987,
+          "learnedProof": true,
+          "note": "simulated minimum payment: buyer learns actual >= threshold and pays the simulated minimum",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 5,
+          "orderId": "36",
+          "threshold": "5005",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297721,
+          "gasUsed": 481975,
+          "learnedProof": true,
+          "note": "simulated minimum payment: buyer learns actual >= threshold and pays the simulated minimum",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 6,
+          "orderId": "37",
+          "threshold": "5006",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297745,
+          "gasUsed": 481999,
+          "learnedProof": true,
+          "note": "simulated minimum payment: buyer learns actual >= threshold and pays the simulated minimum",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 7,
+          "orderId": "38",
+          "threshold": "5007",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297721,
+          "gasUsed": 481975,
+          "learnedProof": true,
+          "note": "simulated minimum payment: buyer learns actual >= threshold and pays the simulated minimum",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 8,
+          "orderId": "39",
+          "threshold": "5008",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297733,
+          "gasUsed": 481987,
+          "learnedProof": true,
+          "note": "simulated minimum payment: buyer learns actual >= threshold and pays the simulated minimum",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 9,
+          "orderId": "40",
+          "threshold": "5009",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297709,
+          "gasUsed": 481963,
+          "learnedProof": true,
+          "note": "simulated minimum payment: buyer learns actual >= threshold and pays the simulated minimum",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "fulfil_normal_payment",
+      "count": 10,
+      "gasUsedTotal": 4819858,
+      "gasUsedAverage": 481985.8,
+      "tokenDeltaTotals": {
+        "buyer": "-10000000000000000000",
+        "supplier": "10000000000000000000",
+        "treasury": "0",
+        "contract": "0"
+      },
+      "results": [
+        {
+          "index": 0,
+          "orderId": "41",
+          "threshold": "4000",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297733,
+          "gasUsed": 481987,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold and pays a normal payment",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 1,
+          "orderId": "42",
+          "threshold": "4001",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297745,
+          "gasUsed": 481999,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold and pays a normal payment",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 2,
+          "orderId": "43",
+          "threshold": "4002",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297733,
+          "gasUsed": 481987,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold and pays a normal payment",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 3,
+          "orderId": "44",
+          "threshold": "4003",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297697,
+          "gasUsed": 481951,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold and pays a normal payment",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 4,
+          "orderId": "45",
+          "threshold": "4004",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297697,
+          "gasUsed": 481951,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold and pays a normal payment",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 5,
+          "orderId": "46",
+          "threshold": "4005",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297745,
+          "gasUsed": 481999,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold and pays a normal payment",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 6,
+          "orderId": "47",
+          "threshold": "4006",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297745,
+          "gasUsed": 481999,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold and pays a normal payment",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 7,
+          "orderId": "48",
+          "threshold": "4007",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297745,
+          "gasUsed": 481999,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold and pays a normal payment",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 8,
+          "orderId": "49",
+          "threshold": "4008",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297733,
+          "gasUsed": 481987,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold and pays a normal payment",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        },
+        {
+          "index": 9,
+          "orderId": "50",
+          "threshold": "4009",
+          "paymentAmount": "1000000000000000000",
+          "createGasUsed": 184254,
+          "actionGasUsed": 297745,
+          "gasUsed": 481999,
+          "learnedProof": true,
+          "note": "buyer learns actual >= threshold and pays a normal payment",
+          "tokenDelta": {
+            "buyer": "-1000000000000000000",
+            "supplier": "1000000000000000000",
+            "treasury": "0",
+            "contract": "0"
+          }
+        }
+      ]
+    }
+  ],
+  "minPaymentSimulation": {
+    "applied": true,
+    "contractChanged": false,
+    "minimumPayment": "1000000000000000000",
+    "microProbeTokenCostBefore": "1",
+    "microProbeTokenCostAfter": "1000000000000000000",
+    "attackerTokenCostIncreasePerSuccessfulProbe": "999999999999999999",
+    "microProbeGasAvgBefore": 481928.2,
+    "microProbeGasAvgAfter": 481988.2,
+    "gasChangePerProbe": 60,
+    "note": "Simulation only. H2LedgerSettlement has no minimum-payment rule and was not modified."
+  },
+  "interpretation": {
+    "cancel": "Buyer loses the deposit but gets the payment back. This is the only strategy Option A prices directly.",
+    "expire": "Buyer gets payment and deposit back. Cost is gas plus capital lockup, not the deposit.",
+    "fulfilMicro": "With a simulated minimum payment, the buyer pays the minimum instead of 1 smallest unit and learns one comparison bit. The deposit still returns.",
+    "fulfilNormal": "Same information, but the payment is economically meaningful.",
+    "minPayment": "Simulated only. A minimum payment raises the buyer token cost per successful probe; it does not change gas and the contract was not modified.",
+    "residual": "Option A prices active cancellation, not patient expiry or micro-payment probing. A minimum payment rule or a separate probe fee would be needed to price those paths; v1 does not implement one."
+  }
+}

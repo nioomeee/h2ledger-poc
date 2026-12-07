@@ -1,0 +1,32 @@
+﻿H2Ledger Node version matrix
+recorded=2026-12-07
+node20_version=v20.20.2
+node22_version=v22.23.5
+node24_version=v24.15.0
+
+node20 circuit:
+# tests 19
+# pass 19
+# fail 0
+# skipped 0
+node20 hardhat:
+  45 passing (13s)
+
+node22 circuit:
+# tests 19
+# pass 19
+# fail 0
+# skipped 0
+node22 hardhat:
+  45 passing (4s)
+
+node24 circuit:
+Γä╣ tests 19
+Γä╣ pass 19
+Γä╣ fail 0
+Γä╣ skipped 0
+node24 hardhat:
+  45 passing (4s)
+
+minimum_tested=20
+engines=>=20

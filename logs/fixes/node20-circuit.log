@@ -1,0 +1,127 @@
+﻿TAP version 13
+# Subtest: committed development key material (F1)
+    # Subtest: commits every artifact the test suite reads
+    ok 1 - commits every artifact the test suite reads
+      ---
+      duration_ms: 1.4698
+      ...
+    # Subtest: records matching hashes and committed paths in keys/ceremony.json
+    ok 2 - records matching hashes and committed paths in keys/ceremony.json
+      ---
+      duration_ms: 2.7182
+      ...
+    # Subtest: records the circuit source the key was generated from
+    ok 3 - records the circuit source the key was generated from
+      ---
+      duration_ms: 0.4252
+      ...
+    # Subtest: matches a locally compiled r1cs when build/circuit exists
+    ok 4 - matches a locally compiled r1cs when build/circuit exists
+      ---
+      duration_ms: 0.4589
+      ...
+    # Subtest: embeds the committed verification key in contracts/Verifier.sol
+    ok 5 - embeds the committed verification key in contracts/Verifier.sol
+      ---
+      duration_ms: 0.7293
+      ...
+    # Subtest: proves and verifies using only committed key material
+    ok 6 - proves and verifies using only committed key material
+      ---
+      duration_ms: 501.4663
+      ...
+    1..6
+ok 1 - committed development key material (F1)
+  ---
+  duration_ms: 508.5774
+  type: 'suite'
+  ...
+# Subtest: ThresholdProof circuit
+    # Subtest: has the expected R1CS shape
+    ok 1 - has the expected R1CS shape
+      ---
+      duration_ms: 534.9693
+      ...
+    # Subtest: accepts actual > threshold
+    ok 2 - accepts actual > threshold
+      ---
+      duration_ms: 428.5815
+      ...
+    # Subtest: accepts actual == threshold
+    ok 3 - accepts actual == threshold
+      ---
+      duration_ms: 49.0767
+      ...
+    # Subtest: accepts zero >= zero
+    ok 4 - accepts zero >= zero
+      ---
+      duration_ms: 64.8745
+      ...
+    # Subtest: accepts max64 >= max64
+    ok 5 - accepts max64 >= max64
+      ---
+      duration_ms: 55.9973
+      ...
+# ERROR:  4 Error in template ThresholdProof_3 line: 57
+    # Subtest: rejects at witness generation: actual < threshold (old false statement)
+    ok 6 - rejects at witness generation: actual < threshold (old false statement)
+      ---
+      duration_ms: 9.4539
+      ...
+# ERROR:  4 Error in template Num2Bits_0 line: 38
+# Error in template ThresholdProof_3 line: 46
+    # Subtest: rejects at witness generation: actual = 2^64
+    ok 7 - rejects at witness generation: actual = 2^64
+      ---
+      duration_ms: 16.7634
+      ...
+# ERROR:  4 Error in template Num2Bits_0 line: 38
+# Error in template ThresholdProof_3 line: 49
+    # Subtest: rejects at witness generation: threshold = 2^64
+    ok 8 - rejects at witness generation: threshold = 2^64
+      ---
+      duration_ms: 16.6516
+      ...
+# ERROR:  4 Error in template Num2Bits_0 line: 38
+# Error in template ThresholdProof_3 line: 49
+    # Subtest: rejects at witness generation: threshold = p-1
+    ok 9 - rejects at witness generation: threshold = p-1
+      ---
+      duration_ms: 16.5419
+      ...
+# ERROR:  4 Error in template Num2Bits_0 line: 38
+# Error in template ThresholdProof_3 line: 46
+    # Subtest: rejects at witness generation: actual = p-1
+    ok 10 - rejects at witness generation: actual = p-1
+      ---
+      duration_ms: 17.0243
+      ...
+    # Subtest: rejects every mutated public input
+    ok 11 - rejects every mutated public input
+      ---
+      duration_ms: 111.6043
+      ...
+    # Subtest: rejects a tampered proof
+    ok 12 - rejects a tampered proof
+      ---
+      duration_ms: 47.1478
+      ...
+    # Subtest: rejects a tampered witness binary
+    ok 13 - rejects a tampered witness binary
+      ---
+      duration_ms: 714.9116
+      ...
+    1..13
+ok 2 - ThresholdProof circuit
+  ---
+  duration_ms: 2086.5115
+  type: 'suite'
+  ...
+1..2
+# tests 19
+# suites 2
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

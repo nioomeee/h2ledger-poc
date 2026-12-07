@@ -1,119 +1,121 @@
-
+﻿
 > h2ledger-poc@1.0.0 test
 > node --test --test-force-exit "test/circuit/*.test.js" && hardhat test
 
-▶ committed development key material (F1)
-  ✔ commits every artifact the test suite reads (0.8301ms)
-  ✔ records matching hashes and committed paths in keys/ceremony.json (1.4818ms)
-  ✔ records the circuit source the key was generated from (0.3562ms)
-  ✔ matches a locally compiled r1cs when build/circuit exists (0.3765ms)
-  ✔ embeds the committed verification key in contracts/Verifier.sol (0.6555ms)
-(node:27804) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+Γû╢ committed development key material (F1)
+  Γ£ö commits every artifact the test suite reads (0.9603ms)
+  Γ£ö records matching hashes and committed paths in keys/ceremony.json (1.6152ms)
+  Γ£ö records the circuit source the key was generated from (0.3622ms)
+  Γ£ö matches a locally compiled r1cs when build/circuit exists (0.3904ms)
+  Γ£ö embeds the committed verification key in contracts/Verifier.sol (0.6609ms)
+(node:17712) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ✔ proves and verifies using only committed key material (238.4626ms)
-✔ committed development key material (F1) (243.5289ms)
-▶ ThresholdProof circuit
-  ✔ has the expected R1CS shape (373.1128ms)
-  ✔ accepts actual > threshold (243.4618ms)
-  ✔ accepts actual == threshold (52.5075ms)
-  ✔ accepts zero >= zero (45.9319ms)
-  ✔ accepts max64 >= max64 (46.3064ms)
+  Γ£ö proves and verifies using only committed key material (327.5232ms)
+Γ£ö committed development key material (F1) (332.4161ms)
+Γû╢ ThresholdProof circuit
+  Γ£ö has the expected R1CS shape (482.6036ms)
+  Γ£ö accepts actual > threshold (326.4912ms)
+  Γ£ö accepts actual == threshold (55.8921ms)
+  Γ£ö accepts zero >= zero (52.605ms)
+  Γ£ö accepts max64 >= max64 (52.0926ms)
 ERROR:  4 Error in template ThresholdProof_3 line: 57
 
-  ✔ rejects at witness generation: actual < threshold (old false statement) (6.8522ms)
+  Γ£ö rejects at witness generation: actual < threshold (old false statement) (8.6326ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 46
 
-  ✔ rejects at witness generation: actual = 2^64 (12.6398ms)
+  Γ£ö rejects at witness generation: actual = 2^64 (14.2874ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 49
 
-  ✔ rejects at witness generation: threshold = 2^64 (12.2549ms)
+  Γ£ö rejects at witness generation: threshold = 2^64 (13.9522ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 49
 
-  ✔ rejects at witness generation: threshold = p-1 (11.785ms)
+  Γ£ö rejects at witness generation: threshold = p-1 (13.8764ms)
 ERROR:  4 Error in template Num2Bits_0 line: 38
 Error in template ThresholdProof_3 line: 46
 
-  ✔ rejects at witness generation: actual = p-1 (11.8925ms)
-  ✔ rejects every mutated public input (93.754ms)
-(node:5096) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+  Γ£ö rejects at witness generation: actual = p-1 (13.441ms)
+  Γ£ö rejects every mutated public input (103.6618ms)
+(node:13996) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 22 unpipe listeners added to [Socket]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ✔ rejects a tampered proof (38.6771ms)
-  ✔ rejects a tampered witness binary (482.8457ms)
-✔ ThresholdProof circuit (1433.7851ms)
-ℹ tests 19
-ℹ suites 2
-ℹ pass 19
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 1580.1459
+  Γ£ö rejects a tampered proof (46.435ms)
+  Γ£ö rejects a tampered witness binary (611.9704ms)
+Γ£ö ThresholdProof circuit (1798.0375ms)
+Γä╣ tests 19
+Γä╣ suites 2
+Γä╣ pass 19
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 1975.1579
 
 
   H2LedgerSettlement governance and configuration
-    ✔ restricts configuration to the owner
-    ✔ updates the probe deposit for future orders only
-    ✔ rejects a zero probe deposit
-    ✔ advances the registry epoch and invalidates proofs for the old epoch (293ms)
-    ✔ requires the registry epoch to increase monotonically
-    ✔ routes future forfeited deposits to the updated treasury
-    ✔ validates constructor arguments
+    Γ£ö restricts configuration to the owner
+    Γ£ö updates the probe deposit for future orders only
+    Γ£ö rejects a zero probe deposit
+    Γ£ö advances the registry epoch and invalidates proofs for the old epoch (433ms)
+    Γ£ö requires the registry epoch to increase monotonically
+    Γ£ö routes future forfeited deposits to the updated treasury
+    Γ£ö validates constructor arguments
 
   H2LedgerSettlement escrow conservation (randomized stateful test)
-    ✔ keeps contract balance equal to the sum of open orders (235ms)
+    Γ£ö keeps contract balance equal to the sum of open orders (290ms)
 
   F5: registry epoch bound (epoch < SNARK_SCALAR_FIELD)
     constructor
-      ✔ accepts epoch = r - 1
-      ✔ rejects epoch = r
-      ✔ rejects epoch = r + 1
+      Γ£ö accepts epoch = r - 1
+      Γ£ö rejects epoch = r
+      Γ£ö rejects epoch = r + 1
     setRegistryEpoch
-      ✔ accepts epoch = r - 1
-      ✔ rejects epoch = r
-      ✔ rejects epoch = r + 1
+      Γ£ö accepts epoch = r - 1
+      Γ£ö rejects epoch = r
+      Γ£ö rejects epoch = r + 1
     submissions remain possible after a max valid epoch
-      ✔ a proof verifies at epoch r - 1 (73ms)
+      Γ£ö a proof verifies at epoch r - 1 (94ms)
 
   F3: expiry boundary (live while now < expiry, expired when now >= expiry)
     at expiry - 1 (live)
-      ✔ submit succeeds
-      ✔ cancel succeeds
-      ✔ refund reverts with "not expired"
+      Γ£ö submit succeeds
+      Γ£ö cancel succeeds
+      Γ£ö refund reverts with "not expired"
     at expiry (expired)
-      ✔ submit reverts with "order expired"
-      ✔ cancel reverts with "expired; use refundExpired"
-      ✔ refund succeeds
+      Γ£ö submit reverts with "order expired"
+      Γ£ö cancel reverts with "expired; use refundExpired"
+      Γ£ö refund succeeds
     at expiry + 1 (expired)
-      ✔ submit reverts with "order expired"
-      ✔ cancel reverts with "expired; use refundExpired"
-      ✔ refund succeeds
+      Γ£ö submit reverts with "order expired"
+      Γ£ö cancel reverts with "expired; use refundExpired"
+      Γ£ö refund succeeds
 
   H2LedgerSettlement proof binding and token handling
-    ✔ rejects a proof generated for a different order id (52ms)
-    ✔ rejects mutation of each public signal (50ms)
-    ✔ rejects a valid proof whose public signals were replaced with another order (48ms)
-    ✔ rejects a malformed proof (45ms)
-    ✔ direct verifier call proves the generated ABI and signal order (50ms)
-    ✔ blocks a reentrant createOrder from a malicious token
-    ✔ rejects a fee-on-transfer pull
-    ✔ rejects a fee-on-transfer push and leaves the order open (80ms)
-    ✔ rejects a false-returning token
+    Γ£ö rejects a proof generated for a different order id (61ms)
+    Γ£ö rejects mutation of each public signal (73ms)
+    Γ£ö rejects a valid proof whose public signals were replaced with another order (61ms)
+    Γ£ö rejects a malformed proof (53ms)
+    Γ£ö direct verifier call proves the generated ABI and signal order (66ms)
+    Γ£ö blocks a reentrant createOrder from a malicious token
+    Γ£ö rejects a fee-on-transfer pull
+    Γ£ö rejects a fee-on-transfer push and leaves the order open (110ms)
+    Γ£ö rejects a false-returning token
+    Γ£ö blocks a blacklisting token (99ms)
+    Γ£ö blocks a pausable token (90ms)
 
   H2LedgerSettlement core lifecycle
-    ✔ fulfils an order with a valid proof and returns the deposit to the buyer (52ms)
-    ✔ accepts actualAmount == threshold and the 64-bit boundary (94ms)
-    ✔ rejects a second fulfilment of the same order (48ms)
-    ✔ refunds payment + deposit after expiry and rejects proof submission after expiry (49ms)
-    ✔ cancels before expiry, refunds payment, and forfeits the deposit to treasury
-    ✔ rejects cancellation after expiry and refund before expiry
-    ✔ rejects cancellation by anyone other than the buyer
-    ✔ validates order creation inputs
-    ✔ rejects a proof submitted by someone other than the order supplier (44ms)
-    ✔ fails with an insufficient gas limit and succeeds on retry (113ms)
+    Γ£ö fulfils an order with a valid proof and returns the deposit to the buyer (72ms)
+    Γ£ö accepts actualAmount == threshold and the 64-bit boundary (120ms)
+    Γ£ö rejects a second fulfilment of the same order (62ms)
+    Γ£ö refunds payment + deposit after expiry and rejects proof submission after expiry (61ms)
+    Γ£ö cancels before expiry, refunds payment, and forfeits the deposit to treasury
+    Γ£ö rejects cancellation after expiry and refund before expiry
+    Γ£ö rejects cancellation by anyone other than the buyer
+    Γ£ö validates order creation inputs
+    Γ£ö rejects a proof submitted by someone other than the order supplier (63ms)
+    Γ£ö fails with an insufficient gas limit and succeeds on retry (149ms)
 
 
-  43 passing (3s)
+  45 passing (4s)
 

@@ -76,6 +76,14 @@ The simulation in `logs/probing-simulation.log` quantifies these paths. Possible
 fixes (minimum payment, separate probe fee, rate limit, eligibility gate) are not
 implemented. They need author approval because they change the commercial flow.
 
+A minimum payment of one token was simulated without changing the contract; the
+raw run is `logs/fixes/f11-min-payment-simulation.log`. Per successful micro
+probe the buyer's token cost rises from 1 smallest unit to
+1,000,000,000,000,000,000 smallest units, an increase of
+999,999,999,999,999,999. Measured gas rises by 60 (481,928.2 to 481,988.2) because
+the larger payment amount has fewer zero bytes in calldata. This is a simulation
+of a rule only; v1 still has no minimum payment.
+
 ## 5. Registry and credit semantics
 
 - `registryEpoch` is a governance-set monotonic counter. It is a placeholder, not
