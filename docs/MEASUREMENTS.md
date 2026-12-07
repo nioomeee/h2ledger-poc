@@ -232,6 +232,12 @@ The output is written to `logs/fiat-cost.json` and `logs/fiat-cost.log`.
 
 ## 7. Cost-of-probing simulation
 
+Amounts in this table are in base units of the payment token. The measured test
+token is an 18-decimal OpenZeppelin ERC-20, so "1 smallest-unit" is
+`paymentAmount = 1` and "1 whole-token" is `1,000,000,000,000,000,000` base
+units. Token decimals are a property of the payment token, not of the settlement
+contract.
+
 `scripts/probing-simulation.js` runs 10 probes per strategy on a fresh local
 chain. Each strategy's gas total includes `createOrder` and the terminal action.
 Token deltas exclude ETH gas.
@@ -240,12 +246,12 @@ Token deltas exclude ETH gas.
 |---|---:|---:|---|---|
 | Cancel before expiry | 10 | 250,104 | buyer −1 deposit; treasury +1 deposit | none |
 | Patient expiry | 10 | 235,522 | none | none |
-| Fulfil, 1-unit payment | 10 | 481,929.4 | buyer −1 unit; supplier +1 unit | `actual >= threshold` |
-| Fulfil, 1-token payment | 10 | 481,977.4 | buyer −1 token; supplier +1 token | `actual >= threshold` |
+| Fulfil, 1 smallest-unit payment | 10 | 481,929.4 | buyer −1 base unit; supplier +1 base unit | `actual >= threshold` |
+| Fulfil, 1 whole-token payment | 10 | 481,977.4 | buyer −1 whole token; supplier +1 whole token | `actual >= threshold` |
 
 The important result is the third row: the deposit returns to the buyer on a
 successful proof, so a buyer can set `paymentAmount = 1` and learn a comparison
-bit for one smallest unit plus gas. Option A prices active cancellation, not
+bit for one base unit plus gas. Option A prices active cancellation, not
 patient expiry or micro-payment probing. This is stated as a residual weakness in
 `docs/THREAT_MODEL.md`; it is not fixed in v1.
 

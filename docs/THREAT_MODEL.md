@@ -125,6 +125,12 @@ which is deliberate but also a liveness trade-off.
 
 ### T8. Threshold probing
 
+Amounts in this section are in base units of the payment token. The measured
+test token uses the OpenZeppelin ERC-20 default of 18 decimals, so
+`paymentAmount = 1` is one base unit and one whole token is
+`1,000,000,000,000,000,000` base units. These decimals are a property of the
+token, not of the settlement contract.
+
 **Threat:** A buyer creates many orders at different thresholds to learn the
 supplier's `actualAmount` range.
 
@@ -137,9 +143,9 @@ buyer cancellation before expiry. This prices active cancel-after-probing.
   `refundExpired`; payment and deposit return. The cost is gas plus capital
   lockup, not the deposit.
 - **Micro-payment success:** `paymentAmount` has no minimum. A buyer can set
-  `paymentAmount = 1` smallest unit. If the supplier fulfils, the buyer pays one
-  unit and learns one comparison bit; the deposit returns to the buyer. This is
-  the cheapest probing path in the current design.
+  `paymentAmount = 1`, one base unit. If the supplier fulfils, the buyer pays
+  that one base unit and learns one comparison bit; the deposit returns to the
+  buyer. This is the cheapest probing path in the current design.
 - **No rate limit / sybil resistance:** the contract does not limit orders per
   address, require identity, or charge a protocol fee.
 - **Supplier cooperation:** a proof only reveals a comparison if the supplier
@@ -152,8 +158,8 @@ recorded local gas costs and N=10:
 |---|---:|---|---|
 | Cancel before expiry | 250,104 | buyer −1 deposit; treasury +1 deposit | none |
 | Patient expiry | 235,522 | none | none |
-| Fulfil with 1-unit payment | 481,929.4 | buyer −1 unit; supplier +1 unit | `actual >= threshold` |
-| Fulfil with 1-token payment | 481,977.4 | buyer −1 token; supplier +1 token | `actual >= threshold` |
+| Fulfil with 1 smallest-unit payment | 481,929.4 | buyer −1 base unit; supplier +1 base unit | `actual >= threshold` |
+| Fulfil with 1 whole-token payment | 481,977.4 | buyer −1 whole token; supplier +1 whole token | `actual >= threshold` |
 
 The gas figures include `createOrder` and the terminal action. They are local
 Hardhat numbers, not mainnet. The table shows that the deposit does not price the
