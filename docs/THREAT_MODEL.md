@@ -152,8 +152,8 @@ recorded local gas costs and N=10:
 |---|---:|---|---|
 | Cancel before expiry | 250,104 | buyer −1 deposit; treasury +1 deposit | none |
 | Patient expiry | 235,522 | none | none |
-| Fulfil with 1-unit payment | 481,927 | buyer −1 unit; supplier +1 unit | `actual >= threshold` |
-| Fulfil with 1-token payment | 481,984.6 | buyer −1 token; supplier +1 token | `actual >= threshold` |
+| Fulfil with 1-unit payment | 481,929.4 | buyer −1 unit; supplier +1 unit | `actual >= threshold` |
+| Fulfil with 1-token payment | 481,977.4 | buyer −1 token; supplier +1 token | `actual >= threshold` |
 
 The gas figures include `createOrder` and the terminal action. They are local
 Hardhat numbers, not mainnet. The table shows that the deposit does not price the
@@ -213,10 +213,11 @@ Groth16 construction and the circuit's public/private partition.
 **Threat:** A supplier submits a malformed proof that consumes a large amount of
 gas before reverting.
 
-**Observation:** In the recorded run, a proof with an off-curve G1 coordinate and
-a 3,000,000 gas limit consumed 2,909,308 gas before reverting. A well-formed but
-false proof consumed 264,813 gas. Both are recorded in `logs/measurements.json`;
-the malformed case is a single observation, not a distribution.
+**Observation:** In the recorded run at `68e089b`, a proof with an off-curve G1
+coordinate and a 3,000,000 gas limit consumed 2,909,309 gas before reverting. A
+well-formed but false proof consumed 264,849 gas. Both are recorded in
+`logs/measurements.json`; the malformed case is a single observation, not a
+distribution.
 
 **Residual:** The submitter pays the gas, so this is self-griefing unless the
 submitter is subsidised or a relayer pays. The contract does not cap the gas

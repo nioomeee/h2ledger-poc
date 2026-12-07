@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-03T21:06:38.010Z",
+  "timestamp": "2026-12-07T08:53:47.637Z",
   "source": "logs/measurements.json",
   "assumptions": {
     "gasPriceGwei": 30,
@@ -8,8 +8,8 @@
     "note": "Gas price and ETH/USD are caller-supplied inputs, not observed prices."
   },
   "measurementsMeta": {
-    "timestamp": "2026-12-03T21:06:37.623Z",
-    "gitCommit": "f86d9e70ff8e6219a3031df5054cb08a74ad1293",
+    "timestamp": "2026-12-07T08:53:47.210Z",
+    "gitCommit": "68e089b4511ccd5c48920f9e8c7cc23c461dc4ab",
     "gitDirty": false,
     "gitDirtyPolicy": "tracked files outside logs/; untracked files excluded",
     "node": "v24.15.0",
@@ -44,8 +44,8 @@
     },
     {
       "label": "verifier call (measurement harness)",
-      "gas": 252497,
-      "usd": 22.72473,
+      "gas": 252485,
+      "usd": 22.72365,
       "note": "excludes settlement logic"
     },
     {
@@ -56,32 +56,32 @@
     },
     {
       "label": "submitThresholdProof valid (median)",
-      "gas": 297745,
-      "usd": 26.79705,
+      "gas": 297733,
+      "usd": 26.79597,
       "note": "n=32"
     },
     {
       "label": "submitThresholdProof valid (min)",
-      "gas": 297709,
-      "usd": 26.79381,
+      "gas": 297697,
+      "usd": 26.79273,
       "note": ""
     },
     {
       "label": "submitThresholdProof valid (max)",
-      "gas": 314845,
-      "usd": 28.33605,
+      "gas": 314833,
+      "usd": 28.33497,
       "note": ""
     },
     {
       "label": "failed proof revert (well-formed)",
-      "gas": 264813,
-      "usd": 23.83317,
+      "gas": 264849,
+      "usd": 23.83641,
       "note": "VM Exception while processing transaction: reverted with reason string 'invalid proof'"
     },
     {
       "label": "failed proof revert (malformed)",
-      "gas": 2909308,
-      "usd": 261.83772,
+      "gas": 2909309,
+      "usd": 261.83781,
       "note": "VM Exception while processing transaction: reverted with reason string 'invalid proof'"
     },
     {
@@ -98,8 +98,8 @@
     },
     {
       "label": "100 successful proofs (marginal)",
-      "gas": 29774500,
-      "usd": 2679.705,
+      "gas": 29773300,
+      "usd": 2679.597,
       "note": "excludes deployment and order creation"
     }
   ]
